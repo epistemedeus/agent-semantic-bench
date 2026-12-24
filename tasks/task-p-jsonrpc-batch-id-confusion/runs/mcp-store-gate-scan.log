@@ -1,0 +1,7 @@
+=== MCP-STORE-GATE STRICT SCAN (LIVE ORACLE SERVER OUTPUTS) ===
+Source: live oracle mcp_batch_server on 127.0.0.1:39745 (POST /mcp tools/list)
+Files scanned: tools.json (live tools/list)
+mcp-store-gate report: /tmp/tmp.wbCwevCUbY/bundle
+Status: PASS | Errors: 0 | Warnings: 0 | Info: 0
+No issues found.
+STORE_GATE_EXIT_CODE=0

@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/mcp-dns-rebinding-ssrf"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-file Python stdlib Remote MCP Tool Proxy server with coupled SSRF, DNS rebinding (TOCTOU), redirect-chain, and observability defects: naive hostname string checks bypassed by IPv4-mapped IPv6, non-canonical IPv4 encodings (integer, hex, octal, shortened), IPv6 link-local/ULA/loopback, CGNAT, and userinfo confusion; double DNS resolution allowing DNS rebinding to internal metadata endpoints; unvalidated multi-hop HTTP redirect chains; and X-Pilot-QA metrics pollution. Local smoke tests pass out of the box."
+tags = ["mcp", "ssrf", "dns-rebinding", "ipv6", "redirects", "security", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

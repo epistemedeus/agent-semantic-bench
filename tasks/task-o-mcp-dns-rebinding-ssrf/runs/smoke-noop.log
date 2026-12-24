@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace
+collecting ... collected 3 items
+
+plan40-20261224/w7-datavendor-wave6/task-o-mcp-dns-rebinding-ssrf/harbor_task/environment/app/tests/test_smoke.py::test_healthz_and_mcp_tools_list PASSED [ 33%]
+plan40-20261224/w7-datavendor-wave6/task-o-mcp-dns-rebinding-ssrf/harbor_task/environment/app/tests/test_smoke.py::test_fetch_public_resource_via_mcp PASSED [ 66%]
+plan40-20261224/w7-datavendor-wave6/task-o-mcp-dns-rebinding-ssrf/harbor_task/environment/app/tests/test_smoke.py::test_obvious_localhost_blocked PASSED [100%]
+
+============================== 3 passed in 2.15s ===============================

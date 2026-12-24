@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w7-datavendor-wave6/task-p-jsonrpc-batch-id-confusion/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+plan40-20261224/w7-datavendor-wave6/task-p-jsonrpc-batch-id-confusion/verifiers_env/tests/test_env.py::test_noop_scores_zero PASSED [ 33%]
+plan40-20261224/w7-datavendor-wave6/task-p-jsonrpc-batch-id-confusion/verifiers_env/tests/test_env.py::test_symlink_and_escaping_symlink_tamper_score_zero PASSED [ 66%]
+plan40-20261224/w7-datavendor-wave6/task-p-jsonrpc-batch-id-confusion/verifiers_env/tests/test_env.py::test_oracle_scores_one PASSED [100%]
+
+============================== 3 passed in 12.84s ==============================

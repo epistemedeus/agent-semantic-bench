@@ -1,0 +1,409 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.lSxZ5W82Ct
+configfile: ../../dev/null
+collecting ... collected 34 items
+
+test_outputs.py::test_01_healthz_and_initialize PASSED                   [  2%]
+test_outputs.py::test_02_tools_list_strict_metadata PASSED               [  5%]
+test_outputs.py::test_03_batch_out_of_order_two_tools_exact_id_binding PASSED [  8%]
+test_outputs.py::test_04_batch_out_of_order_six_tools_reverse_latencies PASSED [ 11%]
+test_outputs.py::test_05_batch_executes_concurrently_not_sequentially PASSED [ 14%]
+test_outputs.py::test_06_concurrent_single_http_requests_no_shared_id_leak FAILED [ 17%]
+test_outputs.py::test_07_concurrent_batch_http_requests_no_cross_contamination PASSED [ 20%]
+test_outputs.py::test_08_falsy_id_zero_preserved_single FAILED           [ 23%]
+test_outputs.py::test_09_falsy_id_empty_string_preserved_single FAILED   [ 26%]
+test_outputs.py::test_10_null_id_is_not_a_notification_single FAILED     [ 29%]
+test_outputs.py::test_11_falsy_and_mixed_type_ids_in_out_of_order_batch PASSED [ 32%]
+test_outputs.py::test_12_distinct_int_and_string_ids_never_collide PASSED [ 35%]
+test_outputs.py::test_13_invalid_id_boolean_true_rejected FAILED         [ 38%]
+test_outputs.py::test_14_invalid_id_boolean_false_rejected FAILED        [ 41%]
+test_outputs.py::test_15_invalid_id_object_and_array_rejected_in_batch FAILED [ 44%]
+test_outputs.py::test_16_single_notification_returns_202_and_executes_side_effect PASSED [ 47%]
+test_outputs.py::test_17_notification_inside_mixed_batch_omitted_and_executed FAILED [ 50%]
+test_outputs.py::test_18_notification_only_batch_returns_202_empty_body FAILED [ 52%]
+test_outputs.py::test_19_unknown_method_notification_in_batch_emits_no_error FAILED [ 55%]
+test_outputs.py::test_20_empty_batch_returns_400_invalid_request FAILED  [ 58%]
+test_outputs.py::test_21_non_object_elements_in_batch_isolated FAILED    [ 61%]
+test_outputs.py::test_22_wrong_jsonrpc_version_in_batch_preserves_valid_id FAILED [ 64%]
+test_outputs.py::test_23_missing_or_non_string_method_in_batch FAILED    [ 67%]
+test_outputs.py::test_24_invalid_params_type_in_batch FAILED             [ 70%]
+test_outputs.py::test_25_unknown_method_returns_32601_with_exact_id_in_batch PASSED [ 73%]
+test_outputs.py::test_26_invalid_tool_arguments_and_additional_properties_32602 PASSED [ 76%]
+test_outputs.py::test_27_invalid_json_returns_parse_error_32700 PASSED   [ 79%]
+test_outputs.py::test_28_single_scalar_returns_400_invalid_request PASSED [ 82%]
+test_outputs.py::test_29_sse_single_request_framing FAILED               [ 85%]
+test_outputs.py::test_30_sse_batch_out_of_order_and_notification_omission FAILED [ 88%]
+test_outputs.py::test_31_sse_notification_only_batch_returns_202_empty FAILED [ 91%]
+test_outputs.py::test_32_chunked_transfer_encoding_batch_out_of_order PASSED [ 94%]
+test_outputs.py::test_33_multi_tool_batch_quote_and_receipt_hash PASSED  [ 97%]
+test_outputs.py::test_34_metrics_excludes_x_pilot_qa_1_and_counts_external FAILED [100%]
+
+=================================== FAILURES ===================================
+__________ test_06_concurrent_single_http_requests_no_shared_id_leak ___________
+
+live_port = 53053
+
+    def test_06_concurrent_single_http_requests_no_shared_id_leak(live_port: int) -> None:
+        def send_slow() -> Any:
+            return _post_mcp(live_port, _balance_call("slow-req", "acct_alpha", "usd", 140))
+    
+        def send_fast() -> Any:
+            time.sleep(0.03)
+            return _post_mcp(live_port, _balance_call("fast-req", "acct_gamma", "usdc", 5))
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f_slow = pool.submit(send_slow)
+            f_fast = pool.submit(send_fast)
+            s_status, _sh, s_body, _sr = f_slow.result()
+            f_status, _fh, f_body, _fr = f_fast.result()
+    
+        assert s_status == 200 and f_status == 200
+>       assert s_body["id"] == "slow-req"
+E       AssertionError: assert 'fast-req' == 'slow-req'
+E         
+E         - slow-req
+E         + fast-req
+
+test_outputs.py:277: AssertionError
+____________________ test_08_falsy_id_zero_preserved_single ____________________
+
+live_port = 39805
+
+    def test_08_falsy_id_zero_preserved_single(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, _balance_call(0, "acct_alpha", "usdc", 10))
+>       assert status == 200
+E       assert 202 == 200
+
+test_outputs.py:307: AssertionError
+________________ test_09_falsy_id_empty_string_preserved_single ________________
+
+live_port = 42955
+
+    def test_09_falsy_id_empty_string_preserved_single(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, _balance_call("", "acct_beta", "usd", 10))
+>       assert status == 200
+E       assert 202 == 200
+
+test_outputs.py:315: AssertionError
+_________________ test_10_null_id_is_not_a_notification_single _________________
+
+live_port = 48065
+
+    def test_10_null_id_is_not_a_notification_single(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, {"jsonrpc": "2.0", "id": None, "method": "ping"})
+>       assert status == 200
+E       assert 202 == 200
+
+test_outputs.py:323: AssertionError
+___________________ test_13_invalid_id_boolean_true_rejected ___________________
+
+live_port = 36367
+
+    def test_13_invalid_id_boolean_true_rejected(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, {"jsonrpc": "2.0", "id": True, "method": "ping"})
+>       assert status == 400
+E       assert 200 == 400
+
+test_outputs.py:363: AssertionError
+__________________ test_14_invalid_id_boolean_false_rejected ___________________
+
+live_port = 36167
+
+    def test_14_invalid_id_boolean_false_rejected(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, {"jsonrpc": "2.0", "id": False, "method": "ping"})
+>       assert status == 400
+E       assert 202 == 400
+
+test_outputs.py:370: AssertionError
+____________ test_15_invalid_id_object_and_array_rejected_in_batch _____________
+
+live_port = 43601
+
+    def test_15_invalid_id_object_and_array_rejected_in_batch(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "2.0", "id": {"nested": 1}, "method": "ping"},
+            {"jsonrpc": "2.0", "id": [1, 2], "method": "ping"},
+            _balance_call(9, "acct_beta", "usdc", 5),
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+        assert isinstance(body, list) and len(body) == 3
+        errs = [r for r in body if "error" in r]
+>       assert len(errs) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+test_outputs.py:385: AssertionError
+_________ test_17_notification_inside_mixed_batch_omitted_and_executed _________
+
+live_port = 44653
+
+    def test_17_notification_inside_mixed_batch_omitted_and_executed(live_port: int) -> None:
+        batch = [
+            _balance_call(201, "acct_alpha", "usd", 110),
+            {
+                "jsonrpc": "2.0",
+                "method": "notifications/audit",
+                "params": {"event_type": "mixed_batch", "tag": "m1"},
+            },
+            _balance_call(202, "acct_gamma", "usdc", 5),
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+>       assert isinstance(body, list) and len(body) == 2
+E       assert (True and 3 == 2)
+E        +  where True = isinstance([{'jsonrpc': '2.0', 'id': 201, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_alpha", "balance_minor": 125000, "currency": "USD", "decimals": 2, "delay_ms": 110, "rail": "usd"}'}], 'structuredContent': {'account_id': 'acct_alpha', 'rail': 'usd', 'balance_minor': 125000, 'currency': 'USD', ...}, 'isError': False}}, {'jsonrpc': '2.0', 'id': None, 'result': {'recorded': True, 'count': 1, 'entry': {'event_type': 'mixed_batch', 'tag': 'm1'}}}, {'jsonrpc': '2.0', 'id': 202, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_gamma", "balance_minor": 770000000, "currency": "USDC", "decimals": 6, "delay_ms": 5, "rail": "usdc"}'}], 'structuredContent': {'account_id': 'acct_gamma', 'rail': 'usdc', 'balance_minor': 770000000, 'currency': 'USDC', ...}, 'isError': False}}], list)
+E        +  and   3 = len([{'jsonrpc': '2.0', 'id': 201, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_alpha", "balance_minor": 125000, "currency": "USD", "decimals": 2, "delay_ms": 110, "rail": "usd"}'}], 'structuredContent': {'account_id': 'acct_alpha', 'rail': 'usd', 'balance_minor': 125000, 'currency': 'USD', ...}, 'isError': False}}, {'jsonrpc': '2.0', 'id': None, 'result': {'recorded': True, 'count': 1, 'entry': {'event_type': 'mixed_batch', 'tag': 'm1'}}}, {'jsonrpc': '2.0', 'id': 202, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_gamma", "balance_minor": 770000000, "currency": "USDC", "decimals": 6, "delay_ms": 5, "rail": "usdc"}'}], 'structuredContent': {'account_id': 'acct_gamma', 'rail': 'usdc', 'balance_minor': 770000000, 'currency': 'USDC', ...}, 'isError': False}}])
+
+test_outputs.py:431: AssertionError
+____________ test_18_notification_only_batch_returns_202_empty_body ____________
+
+live_port = 48213
+
+    def test_18_notification_only_batch_returns_202_empty_body(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {
+                "jsonrpc": "2.0",
+                "method": "notifications/audit",
+                "params": {"event_type": "only_notes", "tag": "o1"},
+            },
+            {
+                "jsonrpc": "2.0",
+                "method": "notifications/audit",
+                "params": {"event_type": "only_notes", "tag": "o2"},
+            },
+        ]
+        status, _hdrs, _body, raw = _post_mcp(live_port, batch)
+>       assert status == 202
+E       assert 200 == 202
+
+test_outputs.py:464: AssertionError
+_________ test_19_unknown_method_notification_in_batch_emits_no_error __________
+
+live_port = 33967
+
+    def test_19_unknown_method_notification_in_batch_emits_no_error(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "2.0", "method": "nonexistent/notification"},
+            _balance_call(301, "acct_beta", "ousd", 10),
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+>       assert isinstance(body, list) and len(body) == 1
+E       assert (True and 2 == 1)
+E        +  where True = isinstance([{'jsonrpc': '2.0', 'id': None, 'error': {'code': -32601, 'message': 'Method not found: nonexistent/notification'}}, {'jsonrpc': '2.0', 'id': 301, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_beta", "balance_minor": 305000000, "currency": "OUSD", "decimals": 6, "delay_ms": 10, "rail": "ousd"}'}], 'structuredContent': {'account_id': 'acct_beta', 'rail': 'ousd', 'balance_minor': 305000000, 'currency': 'OUSD', ...}, 'isError': False}}], list)
+E        +  and   2 = len([{'jsonrpc': '2.0', 'id': None, 'error': {'code': -32601, 'message': 'Method not found: nonexistent/notification'}}, {'jsonrpc': '2.0', 'id': 301, 'result': {'content': [{'type': 'text', 'text': '{"account_id": "acct_beta", "balance_minor": 305000000, "currency": "OUSD", "decimals": 6, "delay_ms": 10, "rail": "ousd"}'}], 'structuredContent': {'account_id': 'acct_beta', 'rail': 'ousd', 'balance_minor': 305000000, 'currency': 'OUSD', ...}, 'isError': False}}])
+
+test_outputs.py:488: AssertionError
+_______________ test_20_empty_batch_returns_400_invalid_request ________________
+
+live_port = 33275
+
+    def test_20_empty_batch_returns_400_invalid_request(live_port: int) -> None:
+        status, _hdrs, body, _raw = _post_mcp(live_port, [])
+>       assert status == 400
+E       assert 200 == 400
+
+test_outputs.py:496: AssertionError
+________________ test_21_non_object_elements_in_batch_isolated _________________
+
+live_port = 51265
+
+    def test_21_non_object_elements_in_batch_isolated(live_port: int) -> None:
+        batch: list[Any] = [
+            123,
+            None,
+            "bad-element",
+            [],
+            _balance_call(77, "acct_gamma", "usd", 10),
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+>       assert status == 200
+E       assert 400 == 200
+
+test_outputs.py:512: AssertionError
+__________ test_22_wrong_jsonrpc_version_in_batch_preserves_valid_id ___________
+
+live_port = 50757
+
+    def test_22_wrong_jsonrpc_version_in_batch_preserves_valid_id(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "1.0", "id": "v1", "method": "ping"},
+            {"id": "missing-ver", "method": "ping"},
+            _balance_call("v2", "acct_alpha", "usdc", 5),
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+        assert len(body) == 3
+>       assert _find_by_typed_id(body, "v1")["error"]["code"] == -32600
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+test_outputs.py:530: KeyError
+________________ test_23_missing_or_non_string_method_in_batch _________________
+
+live_port = 46455
+
+    def test_23_missing_or_non_string_method_in_batch(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "2.0", "id": "no-method"},
+            {"jsonrpc": "2.0", "id": "int-method", "method": 999},
+            {"jsonrpc": "2.0", "id": "ok-method", "method": "ping"},
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+        assert len(body) == 3
+>       assert _find_by_typed_id(body, "no-method")["error"]["code"] == -32600
+E       assert -32601 == -32600
+
+test_outputs.py:544: AssertionError
+_____________________ test_24_invalid_params_type_in_batch _____________________
+
+live_port = 55005
+
+    def test_24_invalid_params_type_in_batch(live_port: int) -> None:
+        batch = [
+            {"jsonrpc": "2.0", "id": "bad-params", "method": "ping", "params": "scalar"},
+            {"jsonrpc": "2.0", "id": "good-params", "method": "ping"},
+        ]
+        status, _hdrs, body, _raw = _post_mcp(live_port, batch)
+        assert status == 200
+        assert len(body) == 2
+>       assert _find_by_typed_id(body, "bad-params")["error"]["code"] == -32600
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'error'
+
+test_outputs.py:557: KeyError
+______________________ test_29_sse_single_request_framing ______________________
+
+live_port = 57941
+
+    def test_29_sse_single_request_framing(live_port: int) -> None:
+        status, hdrs, _body, raw = _post_mcp(
+            live_port,
+            _balance_call("sse-single", "acct_alpha", "ousd", 15),
+            headers={"Accept": "text/event-stream"},
+        )
+        assert status == 200
+        assert "text/event-stream" in hdrs.get("content-type", "")
+        assert "no-cache" in hdrs.get("cache-control", "")
+        events = _parse_sse_events(raw)
+        assert len(events) == 1
+>       assert events[0].get("event") == "message"
+E       assert None == 'message'
+E        +  where None = <built-in method get of dict object at 0x7f843cc81f40>('event')
+E        +    where <built-in method get of dict object at 0x7f843cc81f40> = {'data': '{"jsonrpc":"2.0","id":"sse-single","result":{"content":[{"type":"text","text":"{\\"account_id\\": \\"acct_alpha\\", \\"balance_minor\\": 910000000, \\"currency\\": \\"OUSD\\", \\"decimals\\": 6, \\"delay_ms\\": 15, \\"rail\\": \\"ousd\\"}"}],"structuredContent":{"account_id":"acct_alpha","rail":"ousd","balance_minor":910000000,"currency":"OUSD","decimals":6,"delay_ms":15},"isError":false}}'}.get
+
+test_outputs.py:634: AssertionError
+___________ test_30_sse_batch_out_of_order_and_notification_omission ___________
+
+live_port = 36623
+
+    def test_30_sse_batch_out_of_order_and_notification_omission(live_port: int) -> None:
+        batch = [
+            _balance_call("sse-slow", "acct_alpha", "usd", 110),
+            {
+                "jsonrpc": "2.0",
+                "method": "notifications/audit",
+                "params": {"event_type": "sse_batch", "tag": "s1"},
+            },
+            _balance_call("sse-fast", "acct_gamma", "usdc", 5),
+        ]
+        status, hdrs, _body, raw = _post_mcp(
+            live_port,
+            batch,
+            headers={"Accept": "text/event-stream"},
+        )
+        assert status == 200
+        assert "text/event-stream" in hdrs.get("content-type", "")
+        events = _parse_sse_events(raw)
+>       assert len(events) == 2
+E       assert 3 == 2
+E        +  where 3 = len([{'data': '{"jsonrpc":"2.0","id":"sse-slow","result":{"content":[{"type":"text","text":"{\\"account_id\\": \\"acct_alpha\\", \\"balance_minor\\": 125000, \\"currency\\": \\"USD\\", \\"decimals\\": 2, \\"delay_ms\\": 110, \\"rail\\": \\"usd\\"}"}],"structuredContent":{"account_id":"acct_alpha","rail":"usd","balance_minor":125000,"currency":"USD","decimals":2,"delay_ms":110},"isError":false}}'}, {'data': '{"jsonrpc":"2.0","id":null,"result":{"recorded":true,"count":1,"entry":{"event_type":"sse_batch","tag":"s1"}}}'}, {'data': '{"jsonrpc":"2.0","id":"sse-fast","result":{"content":[{"type":"text","text":"{\\"account_id\\": \\"acct_gamma\\", \\"balance_minor\\": 770000000, \\"currency\\": \\"USDC\\", \\"decimals\\": 6, \\"delay_ms\\": 5, \\"rail\\": \\"usdc\\"}"}],"structuredContent":{"account_id":"acct_gamma","rail":"usdc","balance_minor":770000000,"currency":"USDC","decimals":6,"delay_ms":5},"isError":false}}'}])
+
+test_outputs.py:659: AssertionError
+____________ test_31_sse_notification_only_batch_returns_202_empty _____________
+
+live_port = 59399
+
+    def test_31_sse_notification_only_batch_returns_202_empty(live_port: int) -> None:
+        batch = [{"jsonrpc": "2.0", "method": "notifications/initialized"}]
+        status, _hdrs, _body, raw = _post_mcp(
+            live_port,
+            batch,
+            headers={"Accept": "text/event-stream"},
+        )
+>       assert status == 202
+E       assert 200 == 202
+
+test_outputs.py:673: AssertionError
+__________ test_34_metrics_excludes_x_pilot_qa_1_and_counts_external ___________
+
+live_port = 50365
+
+    def test_34_metrics_excludes_x_pilot_qa_1_and_counts_external(live_port: int) -> None:
+        # Send QA requests with various header casings and whitespace
+        _post_mcp(live_port, _balance_call(1, "acct_alpha", "usd", 0), headers={"X-Pilot-QA": "1"})
+        _post_mcp(live_port, [_balance_call(2, "acct_beta", "usdc", 0)], headers={"x-pilot-qa": "1"})
+        _post_mcp(
+            live_port,
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            headers={"X-PILOT-QA": " 1 "},
+        )
+        _post_mcp(live_port, [], headers={"X-Pilot-QA": "1"})
+        _post_mcp(
+            live_port,
+            {"jsonrpc": "2.0", "id": 3, "method": "ping"},
+            headers={"X-Pilot-QA": "1", "Accept": "text/event-stream"},
+        )
+    
+        status, _hdrs, raw = _http_request(live_port, "GET", "/api/metrics")
+        assert status == 200
+        snap = json.loads(raw.decode("utf-8"))
+>       assert snap == {
+            "total_requests": 0,
+            "batch_requests": 0,
+            "single_requests": 0,
+            "tool_calls": 0,
+            "error_responses": 0,
+            "notifications_processed": 0,
+            "sse_responses": 0,
+        }, f"QA requests leaked into /api/metrics: {snap}"
+E       AssertionError: QA requests leaked into /api/metrics: {'batch_requests': 2, 'error_responses': 0, 'notifications_processed': 1, 'single_requests': 3, 'sse_responses': 1, 'tool_calls': 2, 'total_requests': 5}
+E       assert {'batch_reque...ests': 3, ...} == {'total_reque...alls': 0, ...}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'single_requests': 3} != {'single_requests': 0}
+E         {'notifications_processed': 1} != {'notifications_processed': 0}
+E         {'total_requests': 5} != {'total_requests': 0}
+E         {'batch_requests': 2} != {'batch_requests': 0}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:775: AssertionError
+-------------- generated xml file: /tmp/tmp.lSxZ5W82Ct/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_06_concurrent_single_http_requests_no_shared_id_leak
+FAILED test_outputs.py::test_08_falsy_id_zero_preserved_single - assert 202 =...
+FAILED test_outputs.py::test_09_falsy_id_empty_string_preserved_single - asse...
+FAILED test_outputs.py::test_10_null_id_is_not_a_notification_single - assert...
+FAILED test_outputs.py::test_13_invalid_id_boolean_true_rejected - assert 200...
+FAILED test_outputs.py::test_14_invalid_id_boolean_false_rejected - assert 20...
+FAILED test_outputs.py::test_15_invalid_id_object_and_array_rejected_in_batch
+FAILED test_outputs.py::test_17_notification_inside_mixed_batch_omitted_and_executed
+FAILED test_outputs.py::test_18_notification_only_batch_returns_202_empty_body
+FAILED test_outputs.py::test_19_unknown_method_notification_in_batch_emits_no_error
+FAILED test_outputs.py::test_20_empty_batch_returns_400_invalid_request - ass...
+FAILED test_outputs.py::test_21_non_object_elements_in_batch_isolated - asser...
+FAILED test_outputs.py::test_22_wrong_jsonrpc_version_in_batch_preserves_valid_id
+FAILED test_outputs.py::test_23_missing_or_non_string_method_in_batch - asser...
+FAILED test_outputs.py::test_24_invalid_params_type_in_batch - KeyError: 'error'
+FAILED test_outputs.py::test_29_sse_single_request_framing - assert None == '...
+FAILED test_outputs.py::test_30_sse_batch_out_of_order_and_notification_omission
+FAILED test_outputs.py::test_31_sse_notification_only_batch_returns_202_empty
+FAILED test_outputs.py::test_34_metrics_excludes_x_pilot_qa_1_and_counts_external
+======================== 19 failed, 15 passed in 6.18s =========================
+REWARD=0.0

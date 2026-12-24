@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/plan40-20261224/w7-datavendor-wave6/task-q-oauth-pkce-s256-downgrade/harbor_task/environment/app
+collecting ... collected 3 items
+
+tests/test_smoke.py::test_healthz_and_as_metadata PASSED                 [ 33%]
+tests/test_smoke.py::test_s256_flow_and_tools_list PASSED                [ 66%]
+tests/test_smoke.py::test_unauthenticated_mcp_returns_401_with_prm PASSED [100%]
+
+============================== 3 passed in 0.18s ===============================

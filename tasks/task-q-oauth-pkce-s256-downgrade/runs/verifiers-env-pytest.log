@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w7-datavendor-wave6/task-q-oauth-pkce-s256-downgrade/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_env.py::test_noop_starter_scores_zero PASSED                  [ 33%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [ 66%]
+tests/test_env.py::test_symlink_app_dir_and_tamper_files_rejected PASSED [100%]
+
+============================== 3 passed in 19.23s ==============================

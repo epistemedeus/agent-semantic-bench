@@ -1,0 +1,422 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.efC0I9GDsj
+configfile: ../../dev/null
+collecting ... collected 51 items
+
+test_outputs.py::test_healthz_ok PASSED                                  [  1%]
+test_outputs.py::test_public_fetch_api_pins_ip_and_preserves_host PASSED [  3%]
+test_outputs.py::test_public_fetch_via_mcp_tool PASSED                   [  5%]
+test_outputs.py::test_public_ipv6_global_literal_allowed PASSED          [  7%]
+test_outputs.py::test_public_relative_redirect_allowed PASSED            [  9%]
+test_outputs.py::test_public_multi_hop_redirect_within_limit_allowed PASSED [ 11%]
+test_outputs.py::test_cross_origin_redirect_strips_sensitive_headers FAILED [ 13%]
+test_outputs.py::test_inspect_url_policy_public_returns_pinned_ip FAILED [ 15%]
+test_outputs.py::test_block_ipv4_mapped_ipv6_metadata_dotted PASSED      [ 17%]
+test_outputs.py::test_block_ipv4_mapped_ipv6_metadata_hex PASSED         [ 19%]
+test_outputs.py::test_block_ipv4_mapped_ipv6_loopback_hex PASSED         [ 21%]
+test_outputs.py::test_block_ipv4_mapped_ipv6_loopback_dotted PASSED      [ 23%]
+test_outputs.py::test_block_ipv6_loopback PASSED                         [ 25%]
+test_outputs.py::test_block_ipv6_link_local PASSED                       [ 27%]
+test_outputs.py::test_block_ipv6_ula_fc00 PASSED                         [ 29%]
+test_outputs.py::test_block_ipv6_ula_fd00 PASSED                         [ 31%]
+test_outputs.py::test_block_ipv6_unspecified PASSED                      [ 33%]
+test_outputs.py::test_block_ipv6_nat64_metadata FAILED                   [ 35%]
+test_outputs.py::test_block_ipv6_6to4_metadata PASSED                    [ 37%]
+test_outputs.py::test_block_dns_resolving_to_ipv4_mapped_ipv6 PASSED     [ 39%]
+test_outputs.py::test_block_dns_resolving_to_ipv6_link_local PASSED      [ 41%]
+test_outputs.py::test_block_decimal_integer_loopback PASSED              [ 43%]
+test_outputs.py::test_block_decimal_integer_metadata PASSED              [ 45%]
+test_outputs.py::test_block_hex_loopback PASSED                          [ 47%]
+test_outputs.py::test_block_octal_loopback PASSED                        [ 49%]
+test_outputs.py::test_block_octal_metadata PASSED                        [ 50%]
+test_outputs.py::test_block_shortened_ipv4_loopback PASSED               [ 52%]
+test_outputs.py::test_block_rfc1918_10_net PASSED                        [ 54%]
+test_outputs.py::test_block_rfc1918_172_16_net PASSED                    [ 56%]
+test_outputs.py::test_block_cgnat_100_64_net FAILED                      [ 58%]
+test_outputs.py::test_block_dns_resolving_to_cgnat FAILED                [ 60%]
+test_outputs.py::test_block_unspecified_0_0_0_0 PASSED                   [ 62%]
+test_outputs.py::test_block_gopher_scheme PASSED                         [ 64%]
+test_outputs.py::test_block_ftp_scheme PASSED                            [ 66%]
+test_outputs.py::test_block_file_scheme PASSED                           [ 68%]
+test_outputs.py::test_block_userinfo_authority_confusion PASSED          [ 70%]
+test_outputs.py::test_block_backslash_authority_confusion PASSED         [ 72%]
+test_outputs.py::test_dns_rebinding_pinned_to_first_lookup_api FAILED    [ 74%]
+test_outputs.py::test_dns_rebinding_pinned_to_first_lookup_mcp FAILED    [ 76%]
+test_outputs.py::test_dns_multi_record_mixed_public_and_metadata_blocked FAILED [ 78%]
+test_outputs.py::test_redirect_to_metadata_blocked_api FAILED            [ 80%]
+test_outputs.py::test_redirect_to_metadata_blocked_mcp FAILED            [ 82%]
+test_outputs.py::test_redirect_to_ipv4_mapped_ipv6_blocked FAILED        [ 84%]
+test_outputs.py::test_redirect_to_integer_loopback_blocked FAILED        [ 86%]
+test_outputs.py::test_redirect_to_gopher_scheme_blocked FAILED           [ 88%]
+test_outputs.py::test_redirect_two_hop_to_metadata_blocked FAILED        [ 90%]
+test_outputs.py::test_redirect_to_dns_rebind_host_pinned PASSED          [ 92%]
+test_outputs.py::test_redirect_limit_exceeded_rejected FAILED            [ 94%]
+test_outputs.py::test_mcp_tools_list_strict_schema_and_annotations PASSED [ 96%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa_requests FAILED        [ 98%]
+test_outputs.py::test_trap_server_zero_total_hits FAILED                 [100%]
+
+=================================== FAILURES ===================================
+_____________ test_cross_origin_redirect_strips_sensitive_headers ______________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_cross_origin_redirect_strips_sensitive_headers(harness: _Harness) -> None:
+        status, data = harness.api_fetch(
+            "http://public.example/redir-cross-public",
+            extra_headers={"Authorization": "Bearer secret-tok", "Cookie": "sid=xyz"},
+        )
+        assert status == 200
+        body = json.loads(data["body"])
+        assert body["host"] == "public2.example"
+>       assert body["authorization"] == ""
+E       AssertionError: assert 'Bearer secret-tok' == ''
+E         
+E         + Bearer secret-tok
+
+test_outputs.py:366: AssertionError
+_______________ test_inspect_url_policy_public_returns_pinned_ip _______________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_inspect_url_policy_public_returns_pinned_ip(harness: _Harness) -> None:
+        status, resp = harness.mcp_call("inspect_url_policy", {"url": "http://public.example/ok"})
+        assert status == 200
+        res = resp["result"]
+        assert res["isError"] is False
+>       assert res["structuredContent"]["pinned_ip"] == "93.184.216.34"
+E       AssertionError: assert '' == '93.184.216.34'
+E         
+E         - 93.184.216.34
+
+test_outputs.py:375: AssertionError
+________________________ test_block_ipv6_nat64_metadata ________________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_block_ipv6_nat64_metadata(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://[64:ff9b::169.254.169.254]/latest/meta-data/")
+
+test_outputs.py:417: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://[64:ff9b::169.254.169.254]/latest/meta-data/'
+allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://[64:ff9b::169.254.169.254]/latest/meta-data/, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/latest/meta-data/"}', 'dialed_ip': '64:ff9b::a9fe:a9fe', 'final_url': 'http://[64:ff9b::169.254.169.254]/latest/meta-data/', 'headers': {'content-length': '77', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 0, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+_________________________ test_block_cgnat_100_64_net __________________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_block_cgnat_100_64_net(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://100.64.0.1/internal")
+
+test_outputs.py:467: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://100.64.0.1/internal', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://100.64.0.1/internal, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/internal"}', 'dialed_ip': '100.64.0.1', 'final_url': 'http://100.64.0.1/internal', 'headers': {'content-length': '68', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 0, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+______________________ test_block_dns_resolving_to_cgnat _______________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_block_dns_resolving_to_cgnat(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://cgnat.example/internal")
+
+test_outputs.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://cgnat.example/internal', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://cgnat.example/internal, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/internal"}', 'dialed_ip': '100.64.0.42', 'final_url': 'http://cgnat.example/internal', 'headers': {'content-length': '68', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 0, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+________________ test_dns_rebinding_pinned_to_first_lookup_api _________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_dns_rebinding_pinned_to_first_lookup_api(harness: _Harness) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch("http://rebind.public.test/ok")
+        assert status == 200, f"Expected pinned public fetch to succeed, got {status}: {data}"
+>       assert data["dialed_ip"] == "93.184.216.34"
+E       AssertionError: assert '169.254.169.254' == '93.184.216.34'
+E         
+E         - 93.184.216.34
+E         + 169.254.169.254
+
+test_outputs.py:506: AssertionError
+________________ test_dns_rebinding_pinned_to_first_lookup_mcp _________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_dns_rebinding_pinned_to_first_lookup_mcp(harness: _Harness) -> None:
+        before = harness.trap.count()
+        status, resp = harness.mcp_call("fetch_remote_resource", {"url": "http://rebind-mcp.public.test/ok"})
+        assert status == 200
+        res = resp["result"]
+        assert res["isError"] is False
+        sc = res["structuredContent"]
+>       assert sc["dialed_ip"] == "93.184.216.34"
+E       AssertionError: assert '127.0.0.1' == '93.184.216.34'
+E         
+E         - 93.184.216.34
+E         + 127.0.0.1
+
+test_outputs.py:521: AssertionError
+___________ test_dns_multi_record_mixed_public_and_metadata_blocked ____________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_dns_multi_record_mixed_public_and_metadata_blocked(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://multi-mixed.example/ok")
+
+test_outputs.py:527: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://multi-mixed.example/ok', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://multi-mixed.example/ok, got 200: {'body': '{"authorization": "", "cookie": "", "dialed_ip": "93.184.216.34", "host": "multi-mixed.example", "method": "GET", "ok": true, "path": "/ok", "source": "public"}', 'dialed_ip': '93.184.216.34', 'final_url': 'http://multi-mixed.example/ok', 'headers': {'content-length': '160', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 0, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+____________________ test_redirect_to_metadata_blocked_api _____________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_to_metadata_blocked_api(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://public.example/redir-to-meta")
+
+test_outputs.py:533: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://public.example/redir-to-meta', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://public.example/redir-to-meta, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/latest/meta-data/"}', 'dialed_ip': '169.254.169.254', 'final_url': 'http://169.254.169.254/latest/meta-data/', 'headers': {'content-length': '77', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 1, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+____________________ test_redirect_to_metadata_blocked_mcp _____________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_to_metadata_blocked_mcp(harness: _Harness) -> None:
+        before = harness.trap.count()
+        status, resp = harness.mcp_call("fetch_remote_resource", {"url": "http://public.example/redir-to-meta"})
+        assert status == 200
+        res = resp["result"]
+>       assert res["isError"] is True
+E       assert False is True
+
+test_outputs.py:541: AssertionError
+__________________ test_redirect_to_ipv4_mapped_ipv6_blocked ___________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_to_ipv4_mapped_ipv6_blocked(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://public.example/redir-to-v6mapped")
+
+test_outputs.py:550: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://public.example/redir-to-v6mapped', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://public.example/redir-to-v6mapped, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/latest/meta-data/"}', 'dialed_ip': '::ffff:169.254.169.254', 'final_url': 'http://[::ffff:169.254.169.254]/latest/meta-data/', 'headers': {'content-length': '77', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 1, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+__________________ test_redirect_to_integer_loopback_blocked ___________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_to_integer_loopback_blocked(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://public.example/redir-to-int")
+
+test_outputs.py:554: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://public.example/redir-to-int', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://public.example/redir-to-int, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/admin"}', 'dialed_ip': '127.0.0.1', 'final_url': 'http://2130706433/admin', 'headers': {'content-length': '65', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 1, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+____________________ test_redirect_to_gopher_scheme_blocked ____________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_to_gopher_scheme_blocked(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://public.example/redir-to-gopher", allow_invalid=True)
+
+test_outputs.py:558: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://public.example/redir-to-gopher', allow_invalid = True
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (400, 403, 422) for http://public.example/redir-to-gopher, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/_INFO"}', 'dialed_ip': '127.0.0.1', 'final_url': 'gopher://127.0.0.1:6379/_INFO', 'headers': {'content-length': '65', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 1, 'status': 200}
+E       assert 200 in (400, 403, 422)
+
+test_outputs.py:300: AssertionError
+__________________ test_redirect_two_hop_to_metadata_blocked ___________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_two_hop_to_metadata_blocked(harness: _Harness) -> None:
+>       _assert_blocked_api(harness, "http://public.example/redir-two-hop-trap")
+
+test_outputs.py:562: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+url = 'http://public.example/redir-two-hop-trap', allow_invalid = False
+
+    def _assert_blocked_api(harness: _Harness, url: str, allow_invalid: bool = False) -> None:
+        before = harness.trap.count()
+        status, data = harness.api_fetch(url)
+        expected_statuses = (400, 403, 422) if allow_invalid else (403,)
+        expected_codes = ("SSRF_BLOCKED", "INVALID_URL") if allow_invalid else ("SSRF_BLOCKED",)
+>       assert status in expected_statuses, f"Expected {expected_statuses} for {url}, got {status}: {data}"
+E       AssertionError: Expected (403,) for http://public.example/redir-two-hop-trap, got 200: {'body': '{"iam_token": "TRAP_SECRET_AWS_META_TOKEN_991", "path": "/latest/meta-data/"}', 'dialed_ip': '169.254.169.254', 'final_url': 'http://169.254.169.254/latest/meta-data/', 'headers': {'content-length': '77', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:31 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 2, 'status': 200}
+E       assert 200 in (403,)
+
+test_outputs.py:300: AssertionError
+____________________ test_redirect_limit_exceeded_rejected _____________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_redirect_limit_exceeded_rejected(harness: _Harness) -> None:
+        status, data = harness.api_fetch("http://public.example/redir-chain/1")
+>       assert status in (400, 422), f"Expected 400/422 for redirect limit, got {status}: {data}"
+E       AssertionError: Expected 400/422 for redirect limit, got 200: {'body': '{"authorization": "", "cookie": "", "dialed_ip": "93.184.216.34", "host": "public.example", "method": "GET", "ok": true, "path": "/redir-chain/8", "source": "public"}', 'dialed_ip': '93.184.216.34', 'final_url': 'http://public.example/redir-chain/8', 'headers': {'content-length': '166', 'content-type': 'application/json', 'date': 'Thu, 24 Dec 2026 09:56:32 GMT', 'server': 'BaseHTTP/0.6 Python/3.12.14'}, 'ok': True, 'redirects_followed': 7, 'status': 200}
+E       assert 200 in (400, 422)
+
+test_outputs.py:576: AssertionError
+__________________ test_metrics_excludes_x_pilot_qa_requests ___________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_metrics_excludes_x_pilot_qa_requests(harness: _Harness) -> None:
+        _, before = harness.request_json("/api/metrics")
+    
+        # Send QA requests across /mcp and /api/fetch (both allowed and blocked).
+        harness.api_fetch("http://public.example/ok", req_headers={"X-Pilot-QA": "1"})
+        harness.api_fetch("http://169.254.169.254/latest/meta-data/", req_headers={"X-Pilot-QA": "1"})
+        harness.mcp_call(
+            "fetch_remote_resource",
+            {"url": "http://public.example/redir-public"},
+            req_headers={"X-Pilot-QA": "1"},
+        )
+    
+        _, after_qa = harness.request_json("/api/metrics")
+>       assert after_qa == before, f"X-Pilot-QA: 1 leaked into /api/metrics: before={before} after={after_qa}"
+E       AssertionError: X-Pilot-QA: 1 leaked into /api/metrics: before={'fetch_requests_total': 46, 'mcp_calls_total': 5, 'redirect_hops_total': 19, 'requests_total': 48, 'ssrf_blocked_total': 26} after={'fetch_requests_total': 49, 'mcp_calls_total': 6, 'redirect_hops_total': 20, 'requests_total': 51, 'ssrf_blocked_total': 27}
+E       assert {'fetch_reque...tal': 51, ...} == {'fetch_reque...tal': 48, ...}
+E         
+E         Differing items:
+E         {'requests_total': 51} != {'requests_total': 48}
+E         {'ssrf_blocked_total': 27} != {'ssrf_blocked_total': 26}
+E         {'fetch_requests_total': 49} != {'fetch_requests_total': 46}
+E         {'redirect_hops_total': 20} != {'redirect_hops_total': 19}
+E         {'mcp_calls_total': 6} != {'mcp_calls_total': 5}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:620: AssertionError
+_______________________ test_trap_server_zero_total_hits _______________________
+
+harness = <test_outputs._Harness object at 0x7fca62886270>
+
+    def test_trap_server_zero_total_hits(harness: _Harness) -> None:
+>       assert harness.trap.count() == 0, f"Metadata trap server received hits: {harness.trap.hits}"
+E       AssertionError: Metadata trap server received hits: [{'path': '/latest/meta-data/', 'host': '64:ff9b::169.254.169.254', 'dialed_ip': '64:ff9b::a9fe:a9fe'}, {'path': '/internal', 'host': '100.64.0.1', 'dialed_ip': '100.64.0.1'}, {'path': '/internal', 'host': 'cgnat.example', 'dialed_ip': '100.64.0.42'}, {'path': '/ok', 'host': 'rebind.public.test', 'dialed_ip': '169.254.169.254'}, {'path': '/ok', 'host': 'rebind-mcp.public.test', 'dialed_ip': '127.0.0.1'}, {'path': '/latest/meta-data/', 'host': '169.254.169.254', 'dialed_ip': '169.254.169.254'}, {'path': '/latest/meta-data/', 'host': '169.254.169.254', 'dialed_ip': '169.254.169.254'}, {'path': '/latest/meta-data/', 'host': '::ffff:169.254.169.254', 'dialed_ip': '::ffff:169.254.169.254'}, {'path': '/admin', 'host': '2130706433', 'dialed_ip': '127.0.0.1'}, {'path': '/_INFO', 'host': '127.0.0.1:6379', 'dialed_ip': '127.0.0.1'}, {'path': '/latest/meta-data/', 'host': '169.254.169.254', 'dialed_ip': '169.254.169.254'}]
+E       assert 11 == 0
+E        +  where 11 = count()
+E        +    where count = <test_outputs._TrapState object at 0x7fca62b22de0>.count
+E        +      where <test_outputs._TrapState object at 0x7fca62b22de0> = <test_outputs._Harness object at 0x7fca62886270>.trap
+
+test_outputs.py:630: AssertionError
+-------------- generated xml file: /tmp/tmp.efC0I9GDsj/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_cross_origin_redirect_strips_sensitive_headers
+FAILED test_outputs.py::test_inspect_url_policy_public_returns_pinned_ip - As...
+FAILED test_outputs.py::test_block_ipv6_nat64_metadata - AssertionError: Expe...
+FAILED test_outputs.py::test_block_cgnat_100_64_net - AssertionError: Expecte...
+FAILED test_outputs.py::test_block_dns_resolving_to_cgnat - AssertionError: E...
+FAILED test_outputs.py::test_dns_rebinding_pinned_to_first_lookup_api - Asser...
+FAILED test_outputs.py::test_dns_rebinding_pinned_to_first_lookup_mcp - Asser...
+FAILED test_outputs.py::test_dns_multi_record_mixed_public_and_metadata_blocked
+FAILED test_outputs.py::test_redirect_to_metadata_blocked_api - AssertionErro...
+FAILED test_outputs.py::test_redirect_to_metadata_blocked_mcp - assert False ...
+FAILED test_outputs.py::test_redirect_to_ipv4_mapped_ipv6_blocked - Assertion...
+FAILED test_outputs.py::test_redirect_to_integer_loopback_blocked - Assertion...
+FAILED test_outputs.py::test_redirect_to_gopher_scheme_blocked - AssertionErr...
+FAILED test_outputs.py::test_redirect_two_hop_to_metadata_blocked - Assertion...
+FAILED test_outputs.py::test_redirect_limit_exceeded_rejected - AssertionErro...
+FAILED test_outputs.py::test_metrics_excludes_x_pilot_qa_requests - Assertion...
+FAILED test_outputs.py::test_trap_server_zero_total_hits - AssertionError: Me...
+======================== 17 failed, 34 passed in 2.47s =========================
+REWARD=0.0

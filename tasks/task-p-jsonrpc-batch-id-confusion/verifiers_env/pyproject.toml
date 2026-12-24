@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-p-jsonrpc-batch-id-confusion"
+version = "0.1.0"
+description = "Harbor 1.4 and verifiers environment for async Streamable HTTP MCP JSON-RPC 2.0 batch ID confusion debugging."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

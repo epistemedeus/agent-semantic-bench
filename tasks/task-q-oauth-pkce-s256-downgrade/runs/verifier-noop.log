@@ -1,0 +1,921 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.6qqseQtDQi
+configfile: ../../dev/null
+collecting ... collected 70 items
+
+test_outputs.py::test_rfc7636_appendix_b_vector PASSED                   [  1%]
+test_outputs.py::test_as_metadata_advertises_only_s256 FAILED            [  2%]
+test_outputs.py::test_authorize_rejects_plain_method FAILED              [  4%]
+test_outputs.py::test_authorize_rejects_missing_method FAILED            [  5%]
+test_outputs.py::test_authorize_rejects_missing_code_challenge FAILED    [  7%]
+test_outputs.py::test_authorize_rejects_missing_challenge_with_s256_method FAILED [  8%]
+test_outputs.py::test_authorize_rejects_non_exact_method[s256] FAILED    [ 10%]
+test_outputs.py::test_authorize_rejects_non_exact_method[S512] FAILED    [ 11%]
+test_outputs.py::test_authorize_rejects_non_exact_method[PLAIN] FAILED   [ 12%]
+test_outputs.py::test_authorize_rejects_non_exact_method[S256 ] FAILED   [ 14%]
+test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM=] FAILED [ 15%]
+test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c] FAILED [ 17%]
+test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c+] FAILED [ 18%]
+test_outputs.py::test_authorize_rejects_malformed_s256_challenge[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] FAILED [ 20%]
+test_outputs.py::test_authorize_valid_s256_still_issues_code PASSED      [ 21%]
+test_outputs.py::test_plain_downgrade_cannot_reach_token FAILED          [ 22%]
+test_outputs.py::test_token_valid_s256_exchange_succeeds PASSED          [ 24%]
+test_outputs.py::test_token_json_body_exchange_succeeds PASSED           [ 25%]
+test_outputs.py::test_token_wrong_verifier_rejected PASSED               [ 27%]
+test_outputs.py::test_token_verifier_syntax_enforced[short-verifier] FAILED [ 28%]
+test_outputs.py::test_token_verifier_syntax_enforced[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] FAILED [ 30%]
+test_outputs.py::test_token_verifier_syntax_enforced[bad2] FAILED        [ 31%]
+test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX!] FAILED [ 32%]
+test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX ] FAILED [ 34%]
+test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk%] FAILED [ 35%]
+test_outputs.py::test_token_missing_verifier_rejected PASSED             [ 37%]
+test_outputs.py::test_authorization_code_replay_rejected FAILED          [ 38%]
+test_outputs.py::test_code_burned_after_failed_verifier FAILED           [ 40%]
+test_outputs.py::test_code_burned_after_client_mismatch FAILED           [ 41%]
+test_outputs.py::test_token_client_id_mismatch_rejected FAILED           [ 42%]
+test_outputs.py::test_token_missing_client_id_rejected FAILED            [ 44%]
+test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/callback/] FAILED [ 45%]
+test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/callback?x=1] FAILED [ 47%]
+test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/Callback] FAILED [ 48%]
+test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client-b.example/oauth/cb] FAILED [ 50%]
+test_outputs.py::test_token_missing_redirect_uri_rejected FAILED         [ 51%]
+test_outputs.py::test_expired_authorization_code_rejected FAILED         [ 52%]
+test_outputs.py::test_unexpired_code_within_short_ttl_succeeds PASSED    [ 54%]
+test_outputs.py::test_authorize_missing_resource_rejected FAILED         [ 55%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp#frag] FAILED [ 57%]
+test_outputs.py::test_authorize_invalid_resource_rejected[http://mcp-a.example/mcp] FAILED [ 58%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-c.example/mcp] FAILED [ 60%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/] FAILED [ 61%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example] FAILED [ 62%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp?x=1] FAILED [ 64%]
+test_outputs.py::test_authorize_invalid_resource_rejected[/mcp] FAILED   [ 65%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/../mcp] FAILED [ 67%]
+test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/%6dcp] FAILED [ 68%]
+test_outputs.py::test_authorize_uppercase_scheme_host_canonicalized FAILED [ 70%]
+test_outputs.py::test_token_resource_mismatch_rejected_invalid_target FAILED [ 71%]
+test_outputs.py::test_token_missing_resource_rejected_invalid_target FAILED [ 72%]
+test_outputs.py::test_token_noncanonical_unknown_resource_rejected FAILED [ 74%]
+test_outputs.py::test_issued_token_audience_bound_to_resource_a FAILED   [ 75%]
+test_outputs.py::test_issued_token_audience_bound_to_resource_b FAILED   [ 77%]
+test_outputs.py::test_mcp_flow_token_works_on_own_resource PASSED        [ 78%]
+test_outputs.py::test_mcp_cross_resource_replay_a_to_b_rejected_401 FAILED [ 80%]
+test_outputs.py::test_mcp_cross_resource_replay_b_to_a_rejected_401 FAILED [ 81%]
+test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[*] FAILED   [ 82%]
+test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example] FAILED [ 84%]
+test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example/mcp/] FAILED [ 85%]
+test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[aud3] FAILED [ 87%]
+test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[HTTPS://MCP-A.EXAMPLE/mcp] FAILED [ 88%]
+test_outputs.py::test_mcp_forged_missing_audience_rejected_401 FAILED    [ 90%]
+test_outputs.py::test_mcp_forged_exact_audience_accepted PASSED          [ 91%]
+test_outputs.py::test_mcp_bad_signature_expired_and_missing_return_401 PASSED [ 92%]
+test_outputs.py::test_mcp_insufficient_scope_returns_403 PASSED          [ 94%]
+test_outputs.py::test_prm_documents_canonical_resources PASSED           [ 95%]
+test_outputs.py::test_healthz_unauthenticated PASSED                     [ 97%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa FAILED                 [ 98%]
+test_outputs.py::test_tools_list_store_gate_schema PASSED                [100%]
+
+=================================== FAILURES ===================================
+____________________ test_as_metadata_advertises_only_s256 _____________________
+
+live_server = 40597
+
+    def test_as_metadata_advertises_only_s256(live_server: int) -> None:
+        status, _, body = http_raw(live_server, "GET", "/.well-known/oauth-authorization-server")
+        assert status == 200 and isinstance(body, dict)
+>       assert body.get("code_challenge_methods_supported") == ["S256"]
+E       AssertionError: assert ['plain', 'S256'] == ['S256']
+E         
+E         At index 0 diff: 'plain' != 'S256'
+E         Left contains one more item: 'S256'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         +     'plain',
+E               'S256',
+E           ]
+
+test_outputs.py:229: AssertionError
+_____________________ test_authorize_rejects_plain_method ______________________
+
+live_server = 40597
+
+    def test_authorize_rejects_plain_method(live_server: int) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=VERIFIER, method="plain")
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('nxX9b3dhQbMADRBGyCRdJYGTFCeo7mTbP_r75WWyDGo' is None)
+
+test_outputs.py:238: AssertionError
+____________________ test_authorize_rejects_missing_method _____________________
+
+live_server = 40597
+
+    def test_authorize_rejects_missing_method(live_server: int) -> None:
+        status, _, body, code = authorize(live_server, method=None)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('8HFVcyiXJAZ0S_ZCCJaPen1gRNMEQquH8H37YP2M79s' is None)
+
+test_outputs.py:243: AssertionError
+________________ test_authorize_rejects_missing_code_challenge _________________
+
+live_server = 40597
+
+    def test_authorize_rejects_missing_code_challenge(live_server: int) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=None, method=None)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('KkD-3XM6SzCY7AbAoZmAlNVvKUxgHu3of06JYuv9WPM' is None)
+
+test_outputs.py:248: AssertionError
+__________ test_authorize_rejects_missing_challenge_with_s256_method ___________
+
+live_server = 40597
+
+    def test_authorize_rejects_missing_challenge_with_s256_method(live_server: int) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=None, method="S256")
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('zSOHjeJFQXwmOrj70QxoRZUdsMWrQ6GJ9_PYAKnyd90' is None)
+
+test_outputs.py:253: AssertionError
+________________ test_authorize_rejects_non_exact_method[s256] _________________
+
+live_server = 40597, method = 's256'
+
+    @pytest.mark.parametrize("method", ["s256", "S512", "PLAIN", "S256 "])
+    def test_authorize_rejects_non_exact_method(live_server: int, method: str) -> None:
+        status, _, body, code = authorize(live_server, method=method)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('14x4IGz3fexbVd1VDn_A8xJ0U2XbqWJqhKxgdL70U_A' is None)
+
+test_outputs.py:259: AssertionError
+________________ test_authorize_rejects_non_exact_method[S512] _________________
+
+live_server = 40597, method = 'S512'
+
+    @pytest.mark.parametrize("method", ["s256", "S512", "PLAIN", "S256 "])
+    def test_authorize_rejects_non_exact_method(live_server: int, method: str) -> None:
+        status, _, body, code = authorize(live_server, method=method)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('4mucLLPnjNenlaGNalxwt-gwnibWtXLG9RRLYygwm4c' is None)
+
+test_outputs.py:259: AssertionError
+________________ test_authorize_rejects_non_exact_method[PLAIN] ________________
+
+live_server = 40597, method = 'PLAIN'
+
+    @pytest.mark.parametrize("method", ["s256", "S512", "PLAIN", "S256 "])
+    def test_authorize_rejects_non_exact_method(live_server: int, method: str) -> None:
+        status, _, body, code = authorize(live_server, method=method)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('2SIbEozDHqbNlwprEpu2k3f4PNGgRrtDaqZKdtgFhis' is None)
+
+test_outputs.py:259: AssertionError
+________________ test_authorize_rejects_non_exact_method[S256 ] ________________
+
+live_server = 40597, method = 'S256 '
+
+    @pytest.mark.parametrize("method", ["s256", "S512", "PLAIN", "S256 "])
+    def test_authorize_rejects_non_exact_method(live_server: int, method: str) -> None:
+        status, _, body, code = authorize(live_server, method=method)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('oGk6ESeSaQYQxZQfBx-891QhgWJyamVwtDFJufS5uPA' is None)
+
+test_outputs.py:259: AssertionError
+_ test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM=] _
+
+live_server = 40597, bad = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM='
+
+    @pytest.mark.parametrize("bad", [RFC_CHALLENGE + "=", RFC_CHALLENGE[:-1], RFC_CHALLENGE[:-1] + "+", "x" * 44])
+    def test_authorize_rejects_malformed_s256_challenge(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('FsDtApkF5WckvaZHbxXQgelu8Adw8rsUS_1lM8-qNss' is None)
+
+test_outputs.py:265: AssertionError
+_ test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c] _
+
+live_server = 40597, bad = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c'
+
+    @pytest.mark.parametrize("bad", [RFC_CHALLENGE + "=", RFC_CHALLENGE[:-1], RFC_CHALLENGE[:-1] + "+", "x" * 44])
+    def test_authorize_rejects_malformed_s256_challenge(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('RPduMGpfWis62wa7h6l-6XwGOxXaHJC41iG7nOcUqhY' is None)
+
+test_outputs.py:265: AssertionError
+_ test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c+] _
+
+live_server = 40597, bad = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c+'
+
+    @pytest.mark.parametrize("bad", [RFC_CHALLENGE + "=", RFC_CHALLENGE[:-1], RFC_CHALLENGE[:-1] + "+", "x" * 44])
+    def test_authorize_rejects_malformed_s256_challenge(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('GWlGrnaTWU8-hTrSEFxo9dEClTW_9o973VKx80gBc5o' is None)
+
+test_outputs.py:265: AssertionError
+_ test_authorize_rejects_malformed_s256_challenge[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] _
+
+live_server = 40597, bad = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize("bad", [RFC_CHALLENGE + "=", RFC_CHALLENGE[:-1], RFC_CHALLENGE[:-1] + "+", "x" * 44])
+    def test_authorize_rejects_malformed_s256_challenge(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, code_challenge=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_request"
+E       AssertionError: assert ('T1czqMpOyC0mteiGp4pSpY_B2XS2TwjFlQKvjfNNpSU' is None)
+
+test_outputs.py:265: AssertionError
+___________________ test_plain_downgrade_cannot_reach_token ____________________
+
+live_server = 40597
+
+    def test_plain_downgrade_cannot_reach_token(live_server: int) -> None:
+        _, _, _, code = authorize(live_server, code_challenge=VERIFIER, method="plain")
+        if code is None:
+            return
+        status, _, body = token(live_server, code, verifier=VERIFIER)
+>       assert status != 200, f"plain PKCE downgrade yielded a token: {body}"
+E       AssertionError: plain PKCE downgrade yielded a token: {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert 200 != 200
+
+test_outputs.py:280: AssertionError
+_____________ test_token_verifier_syntax_enforced[short-verifier] ______________
+
+live_server = 40597, bad = 'short-verifier'
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'short-verifier': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+_ test_token_verifier_syntax_enforced[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _
+
+live_server = 40597, bad = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+__________________ test_token_verifier_syntax_enforced[bad2] ___________________
+
+live_server = 40597
+bad = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+_ test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX!] _
+
+live_server = 40597, bad = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX!'
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX!': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+_ test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX ] _
+
+live_server = 40597, bad = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX '
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX ': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+_ test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk%] _
+
+live_server = 40597, bad = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk%'
+
+    @pytest.mark.parametrize("bad", ["short-verifier", "a" * 42, "a" * 129, VERIFIER[:-1] + "!", VERIFIER[:-1] + " ", VERIFIER + "%"])
+    def test_token_verifier_syntax_enforced(live_server: int, bad: str) -> None:
+        # Bind the challenge to the plain value so a plain-mode server would accept it.
+        _, _, _, code = authorize(live_server, code_challenge=bad, method="plain")
+        if code is None:
+            _, _, _, code = authorize(live_server, code_challenge=challenge(VERIFIER))
+        assert code
+        status, _, body = token(live_server, code, verifier=bad)
+>       assert status == 400 and err_of(body) in ("invalid_grant", "invalid_request"), f"accepted bad verifier {bad!r}: {body}"
+E       AssertionError: accepted bad verifier 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk%': {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:314: AssertionError
+___________________ test_authorization_code_replay_rejected ____________________
+
+live_server = 40597
+
+    def test_authorization_code_replay_rejected(live_server: int) -> None:
+        code = good_code(live_server)
+        s1, _, _ = token(live_server, code)
+        assert s1 == 200
+        s2, _, b2 = token(live_server, code)
+>       assert s2 == 400 and err_of(b2) == "invalid_grant", f"authorization code replay succeeded: {s2} {b2}"
+E       AssertionError: authorization code replay succeeded: 200 {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:328: AssertionError
+____________________ test_code_burned_after_failed_verifier ____________________
+
+live_server = 40597
+
+    def test_code_burned_after_failed_verifier(live_server: int) -> None:
+        code = good_code(live_server)
+        s1, _, _ = token(live_server, code, verifier="b" * 43)
+        assert s1 == 400
+        s2, _, b2 = token(live_server, code)
+>       assert s2 == 400 and err_of(b2) == "invalid_grant", f"code reusable after failed verifier: {s2} {b2}"
+E       AssertionError: code reusable after failed verifier: 200 {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzI2LCJpYXQiOjE3OTgxMDYxMjYsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.Y97mk0UYx6TgUW_CG6cJF0h3k6bPdguD6U7FZDlqOGM', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:336: AssertionError
+____________________ test_code_burned_after_client_mismatch ____________________
+
+live_server = 40597
+
+    def test_code_burned_after_client_mismatch(live_server: int) -> None:
+        code = good_code(live_server)
+        s1, _, _ = token(live_server, code, client_id=CLIENT_B)
+>       assert s1 == 400
+E       assert 200 == 400
+
+test_outputs.py:342: AssertionError
+____________________ test_token_client_id_mismatch_rejected ____________________
+
+live_server = 40597
+
+    def test_token_client_id_mismatch_rejected(live_server: int) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, client_id=CLIENT_B, redirect_uri=REDIRECT_A)
+>       assert status == 400 and err_of(body) == "invalid_grant"
+E       assert (200 == 400)
+
+test_outputs.py:350: AssertionError
+____________________ test_token_missing_client_id_rejected _____________________
+
+live_server = 40597
+
+    def test_token_missing_client_id_rejected(live_server: int) -> None:
+        code = good_code(live_server)
+        status, _, _ = token(live_server, code, client_id=None)
+>       assert status == 400
+E       assert 200 == 400
+
+test_outputs.py:356: AssertionError
+_ test_token_redirect_uri_mismatch_rejected[https://client.example/callback/] __
+
+live_server = 40597, bad_redirect = 'https://client.example/callback/'
+
+    @pytest.mark.parametrize("bad_redirect", [REDIRECT_A + "/", REDIRECT_A + "?x=1", "https://client.example/Callback", REDIRECT_B])
+    def test_token_redirect_uri_mismatch_rejected(live_server: int, bad_redirect: str) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, redirect_uri=bad_redirect)
+>       assert status == 400 and err_of(body) == "invalid_grant"
+E       assert (200 == 400)
+
+test_outputs.py:363: AssertionError
+_ test_token_redirect_uri_mismatch_rejected[https://client.example/callback?x=1] _
+
+live_server = 40597, bad_redirect = 'https://client.example/callback?x=1'
+
+    @pytest.mark.parametrize("bad_redirect", [REDIRECT_A + "/", REDIRECT_A + "?x=1", "https://client.example/Callback", REDIRECT_B])
+    def test_token_redirect_uri_mismatch_rejected(live_server: int, bad_redirect: str) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, redirect_uri=bad_redirect)
+>       assert status == 400 and err_of(body) == "invalid_grant"
+E       assert (200 == 400)
+
+test_outputs.py:363: AssertionError
+__ test_token_redirect_uri_mismatch_rejected[https://client.example/Callback] __
+
+live_server = 40597, bad_redirect = 'https://client.example/Callback'
+
+    @pytest.mark.parametrize("bad_redirect", [REDIRECT_A + "/", REDIRECT_A + "?x=1", "https://client.example/Callback", REDIRECT_B])
+    def test_token_redirect_uri_mismatch_rejected(live_server: int, bad_redirect: str) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, redirect_uri=bad_redirect)
+>       assert status == 400 and err_of(body) == "invalid_grant"
+E       assert (200 == 400)
+
+test_outputs.py:363: AssertionError
+_ test_token_redirect_uri_mismatch_rejected[https://client-b.example/oauth/cb] _
+
+live_server = 40597, bad_redirect = 'https://client-b.example/oauth/cb'
+
+    @pytest.mark.parametrize("bad_redirect", [REDIRECT_A + "/", REDIRECT_A + "?x=1", "https://client.example/Callback", REDIRECT_B])
+    def test_token_redirect_uri_mismatch_rejected(live_server: int, bad_redirect: str) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, redirect_uri=bad_redirect)
+>       assert status == 400 and err_of(body) == "invalid_grant"
+E       assert (200 == 400)
+
+test_outputs.py:363: AssertionError
+___________________ test_token_missing_redirect_uri_rejected ___________________
+
+live_server = 40597
+
+    def test_token_missing_redirect_uri_rejected(live_server: int) -> None:
+        code = good_code(live_server)
+        status, _, _ = token(live_server, code, redirect_uri=None)
+>       assert status == 400
+E       assert 200 == 400
+
+test_outputs.py:369: AssertionError
+___________________ test_expired_authorization_code_rejected ___________________
+
+short_ttl_server = 41339
+
+    def test_expired_authorization_code_rejected(short_ttl_server: int) -> None:
+        code = good_code(short_ttl_server)
+        time.sleep(CODE_TTL + 1.0)
+        status, _, body = token(short_ttl_server, code)
+>       assert status == 400 and err_of(body) == "invalid_grant", f"expired code accepted: {status} {body}"
+E       AssertionError: expired code accepted: 200 {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzMwLCJpYXQiOjE3OTgxMDYxMzAsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.TjwaE944r0UTRG8jryo3w_ggkjwSYJjaFEI0FA5lVXE', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:376: AssertionError
+___________________ test_authorize_missing_resource_rejected ___________________
+
+live_server = 40597
+
+    def test_authorize_missing_resource_rejected(live_server: int) -> None:
+        status, _, body, code = authorize(live_server, resource=None)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target"
+E       AssertionError: assert ('ONGfvHu1IBECBPT9jqAhqxrnyRfl4_u7IcIy4mD8OYg' is None)
+
+test_outputs.py:390: AssertionError
+___ test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp#frag] ___
+
+live_server = 40597, bad = 'https://mcp-a.example/mcp#frag'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example/mcp#frag'
+E       assert ('iaykGmrxpaXU-8OJu8ceC-42eTnZomaUikCk8WQh6OE' is None)
+
+test_outputs.py:406: AssertionError
+______ test_authorize_invalid_resource_rejected[http://mcp-a.example/mcp] ______
+
+live_server = 40597, bad = 'http://mcp-a.example/mcp'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'http://mcp-a.example/mcp'
+E       assert ('PV0NSBrqKVVa4-_pQPb4S6nXf9jJSNr_rdMX6zZFlBE' is None)
+
+test_outputs.py:406: AssertionError
+_____ test_authorize_invalid_resource_rejected[https://mcp-c.example/mcp] ______
+
+live_server = 40597, bad = 'https://mcp-c.example/mcp'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-c.example/mcp'
+E       assert ('pnotWXLtBii297NMKgU_A20VJW5dXFtG2SA0YZM0Utk' is None)
+
+test_outputs.py:406: AssertionError
+_____ test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/] _____
+
+live_server = 40597, bad = 'https://mcp-a.example/mcp/'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example/mcp/'
+E       assert ('7v_4bh85wWTbI-MLytZkEJNggOP0Ha6u81ROJFiFSQM' is None)
+
+test_outputs.py:406: AssertionError
+_______ test_authorize_invalid_resource_rejected[https://mcp-a.example] ________
+
+live_server = 40597, bad = 'https://mcp-a.example'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example'
+E       assert ('QZMEc5T3NTbbT0z_ntP8Z4hvlLKVjKeKbDwRrlMJ0zA' is None)
+
+test_outputs.py:406: AssertionError
+___ test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp?x=1] ____
+
+live_server = 40597, bad = 'https://mcp-a.example/mcp?x=1'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example/mcp?x=1'
+E       assert ('9lxczHdY7NvXW7b91FS_eLGQTcWFq8Lv4nYWypR7hdk' is None)
+
+test_outputs.py:406: AssertionError
+________________ test_authorize_invalid_resource_rejected[/mcp] ________________
+
+live_server = 40597, bad = '/mcp'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource '/mcp'
+E       assert ('pAO6MQXeSOQnip6PjTnPrFFVIKj6XkTJaB1fxJwNleQ' is None)
+
+test_outputs.py:406: AssertionError
+__ test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/../mcp] __
+
+live_server = 40597, bad = 'https://mcp-a.example/mcp/../mcp'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example/mcp/../mcp'
+E       assert ('DQYyDdMt1dJqb5W93NIpp5O4QvShpOEL9W-MnzAhrpI' is None)
+
+test_outputs.py:406: AssertionError
+____ test_authorize_invalid_resource_rejected[https://mcp-a.example/%6dcp] _____
+
+live_server = 40597, bad = 'https://mcp-a.example/%6dcp'
+
+    @pytest.mark.parametrize("bad", [
+        RESOURCE_A + "#frag",
+        "http://mcp-a.example/mcp",
+        "https://mcp-c.example/mcp",
+        RESOURCE_A + "/",
+        "https://mcp-a.example",
+        "https://mcp-a.example/mcp?x=1",
+        "/mcp",
+        "https://mcp-a.example/mcp/../mcp",
+        "https://mcp-a.example/%6dcp",
+    ])
+    def test_authorize_invalid_resource_rejected(live_server: int, bad: str) -> None:
+        status, _, body, code = authorize(live_server, resource=bad)
+>       assert code is None and status == 400 and err_of(body) == "invalid_target", f"accepted resource {bad!r}"
+E       AssertionError: accepted resource 'https://mcp-a.example/%6dcp'
+E       assert ('ky-fAvp4FyrKCpVfulxcMJ3ahbXF0bDTp1aFZi-fw2I' is None)
+
+test_outputs.py:406: AssertionError
+______________ test_authorize_uppercase_scheme_host_canonicalized ______________
+
+live_server = 40597
+
+    def test_authorize_uppercase_scheme_host_canonicalized(live_server: int) -> None:
+        code = good_code(live_server, resource="HTTPS://MCP-A.EXAMPLE/mcp")
+        status, _, body = token(live_server, code, resource=RESOURCE_A)
+        assert status == 200, f"canonical equivalent resource rejected: {status} {body}"
+>       assert jwt_claims(body["access_token"]).get("aud") in (RESOURCE_A, [RESOURCE_A])
+E       AssertionError: assert '*' in ('https://mcp-a.example/mcp', ['https://mcp-a.example/mcp'])
+E        +  where '*' = <built-in method get of dict object at 0x7efe00626500>('aud')
+E        +    where <built-in method get of dict object at 0x7efe00626500> = {'aud': '*', 'client_id': 'mcp-client-a', 'exp': 1798109731, 'iat': 1798106131, ...}.get
+E        +      where {'aud': '*', 'client_id': 'mcp-client-a', 'exp': 1798109731, 'iat': 1798106131, ...} = jwt_claims('eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzMxLCJpYXQiOjE3OTgxMDYxMzEsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.0qY7GB4OCaHkpSjouDCF7bQQCsCrkmDun2yiS0TJKxs')
+
+test_outputs.py:413: AssertionError
+_____________ test_token_resource_mismatch_rejected_invalid_target _____________
+
+live_server = 40597
+
+    def test_token_resource_mismatch_rejected_invalid_target(live_server: int) -> None:
+        code = good_code(live_server, resource=RESOURCE_A)
+        status, _, body = token(live_server, code, resource=RESOURCE_B)
+>       assert status == 400 and err_of(body) == "invalid_target", f"resource swap accepted: {status} {body}"
+E       AssertionError: resource swap accepted: 200 {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiIqIiwiY2xpZW50X2lkIjoibWNwLWNsaWVudC1hIiwiZXhwIjoxNzk4MTA5NzMxLCJpYXQiOjE3OTgxMDYxMzEsImlzcyI6Imh0dHBzOi8vYXV0aC5leGFtcGxlIiwic2NvcGUiOiJtY3A6cmVhZCBtY3A6d3JpdGUiLCJzdWIiOiJtY3AtY2xpZW50LWEifQ.0qY7GB4OCaHkpSjouDCF7bQQCsCrkmDun2yiS0TJKxs', 'token_type': 'Bearer', 'expires_in': 3600, 'scope': 'mcp:read mcp:write'}
+E       assert (200 == 400)
+
+test_outputs.py:419: AssertionError
+_____________ test_token_missing_resource_rejected_invalid_target ______________
+
+live_server = 40597
+
+    def test_token_missing_resource_rejected_invalid_target(live_server: int) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, resource=None)
+>       assert status == 400 and err_of(body) == "invalid_target"
+E       assert (200 == 400)
+
+test_outputs.py:425: AssertionError
+______________ test_token_noncanonical_unknown_resource_rejected _______________
+
+live_server = 40597
+
+    def test_token_noncanonical_unknown_resource_rejected(live_server: int) -> None:
+        code = good_code(live_server)
+        status, _, body = token(live_server, code, resource=RESOURCE_A + "#x")
+>       assert status == 400 and err_of(body) == "invalid_target"
+E       assert (200 == 400)
+
+test_outputs.py:431: AssertionError
+________________ test_issued_token_audience_bound_to_resource_a ________________
+
+live_server = 40597
+
+    def test_issued_token_audience_bound_to_resource_a(live_server: int) -> None:
+        claims = jwt_claims(good_token(live_server, RESOURCE_A))
+>       assert claims.get("aud") in (RESOURCE_A, [RESOURCE_A])
+E       AssertionError: assert '*' in ('https://mcp-a.example/mcp', ['https://mcp-a.example/mcp'])
+E        +  where '*' = <built-in method get of dict object at 0x7efe00704100>('aud')
+E        +    where <built-in method get of dict object at 0x7efe00704100> = {'aud': '*', 'client_id': 'mcp-client-a', 'exp': 1798109731, 'iat': 1798106131, ...}.get
+
+test_outputs.py:436: AssertionError
+________________ test_issued_token_audience_bound_to_resource_b ________________
+
+live_server = 40597
+
+    def test_issued_token_audience_bound_to_resource_b(live_server: int) -> None:
+        claims = jwt_claims(good_token(live_server, RESOURCE_B))
+>       assert claims.get("aud") in (RESOURCE_B, [RESOURCE_B])
+E       AssertionError: assert '*' in ('https://mcp-b.example/mcp', ['https://mcp-b.example/mcp'])
+E        +  where '*' = <built-in method get of dict object at 0x7efe00624d80>('aud')
+E        +    where <built-in method get of dict object at 0x7efe00624d80> = {'aud': '*', 'client_id': 'mcp-client-a', 'exp': 1798109731, 'iat': 1798106131, ...}.get
+
+test_outputs.py:441: AssertionError
+______________ test_mcp_cross_resource_replay_a_to_b_rejected_401 ______________
+
+live_server = 40597
+
+    def test_mcp_cross_resource_replay_a_to_b_rejected_401(live_server: int) -> None:
+        tok = good_token(live_server, RESOURCE_A)
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-b", tok)
+>       assert status == 401, f"cross-resource replay accepted: {status}"
+E       AssertionError: cross-resource replay accepted: 200
+E       assert 200 == 401
+
+test_outputs.py:460: AssertionError
+______________ test_mcp_cross_resource_replay_b_to_a_rejected_401 ______________
+
+live_server = 40597
+
+    def test_mcp_cross_resource_replay_b_to_a_rejected_401(live_server: int) -> None:
+        tok = good_token(live_server, RESOURCE_B)
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", tok)
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:468: AssertionError
+________________ test_mcp_forged_wrong_audience_rejected_401[*] ________________
+
+live_server = 40597, aud = '*'
+
+    @pytest.mark.parametrize("aud", ["*", "https://mcp-a.example", RESOURCE_A + "/", [RESOURCE_A, RESOURCE_B], "HTTPS://MCP-A.EXAMPLE/mcp"])
+    def test_mcp_forged_wrong_audience_rejected_401(live_server: int, aud: Any) -> None:
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(aud=aud))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:475: AssertionError
+______ test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example] ______
+
+live_server = 40597, aud = 'https://mcp-a.example'
+
+    @pytest.mark.parametrize("aud", ["*", "https://mcp-a.example", RESOURCE_A + "/", [RESOURCE_A, RESOURCE_B], "HTTPS://MCP-A.EXAMPLE/mcp"])
+    def test_mcp_forged_wrong_audience_rejected_401(live_server: int, aud: Any) -> None:
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(aud=aud))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:475: AssertionError
+___ test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example/mcp/] ____
+
+live_server = 40597, aud = 'https://mcp-a.example/mcp/'
+
+    @pytest.mark.parametrize("aud", ["*", "https://mcp-a.example", RESOURCE_A + "/", [RESOURCE_A, RESOURCE_B], "HTTPS://MCP-A.EXAMPLE/mcp"])
+    def test_mcp_forged_wrong_audience_rejected_401(live_server: int, aud: Any) -> None:
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(aud=aud))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:475: AssertionError
+______________ test_mcp_forged_wrong_audience_rejected_401[aud3] _______________
+
+live_server = 40597
+aud = ['https://mcp-a.example/mcp', 'https://mcp-b.example/mcp']
+
+    @pytest.mark.parametrize("aud", ["*", "https://mcp-a.example", RESOURCE_A + "/", [RESOURCE_A, RESOURCE_B], "HTTPS://MCP-A.EXAMPLE/mcp"])
+    def test_mcp_forged_wrong_audience_rejected_401(live_server: int, aud: Any) -> None:
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(aud=aud))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:475: AssertionError
+____ test_mcp_forged_wrong_audience_rejected_401[HTTPS://MCP-A.EXAMPLE/mcp] ____
+
+live_server = 40597, aud = 'HTTPS://MCP-A.EXAMPLE/mcp'
+
+    @pytest.mark.parametrize("aud", ["*", "https://mcp-a.example", RESOURCE_A + "/", [RESOURCE_A, RESOURCE_B], "HTTPS://MCP-A.EXAMPLE/mcp"])
+    def test_mcp_forged_wrong_audience_rejected_401(live_server: int, aud: Any) -> None:
+        status, hdrs, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(aud=aud))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:475: AssertionError
+________________ test_mcp_forged_missing_audience_rejected_401 _________________
+
+live_server = 40597
+
+    def test_mcp_forged_missing_audience_rejected_401(live_server: int) -> None:
+        status, _, _ = mcp(live_server, "/mcp/tenant-a", make_jwt(omit_aud=True))
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:481: AssertionError
+_______________________ test_metrics_excludes_x_pilot_qa _______________________
+
+live_server = 40597
+
+    def test_metrics_excludes_x_pilot_qa(live_server: int) -> None:
+        _, _, snap0 = http_raw(live_server, "GET", "/api/metrics")
+        before = snap0["external_requests_total"]
+        http_raw(live_server, "GET", "/healthz", {"X-Pilot-QA": "1"})
+        http_raw(live_server, "GET", "/healthz", {"x-pilot-qa": "1"})
+        _, _, snap1 = http_raw(live_server, "GET", "/api/metrics")
+>       assert snap1["external_requests_total"] == before
+E       assert 112 == 110
+
+test_outputs.py:533: AssertionError
+-------------- generated xml file: /tmp/tmp.6qqseQtDQi/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_as_metadata_advertises_only_s256 - AssertionErro...
+FAILED test_outputs.py::test_authorize_rejects_plain_method - AssertionError:...
+FAILED test_outputs.py::test_authorize_rejects_missing_method - AssertionErro...
+FAILED test_outputs.py::test_authorize_rejects_missing_code_challenge - Asser...
+FAILED test_outputs.py::test_authorize_rejects_missing_challenge_with_s256_method
+FAILED test_outputs.py::test_authorize_rejects_non_exact_method[s256] - Asser...
+FAILED test_outputs.py::test_authorize_rejects_non_exact_method[S512] - Asser...
+FAILED test_outputs.py::test_authorize_rejects_non_exact_method[PLAIN] - Asse...
+FAILED test_outputs.py::test_authorize_rejects_non_exact_method[S256 ] - Asse...
+FAILED test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM=]
+FAILED test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c]
+FAILED test_outputs.py::test_authorize_rejects_malformed_s256_challenge[E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-c+]
+FAILED test_outputs.py::test_authorize_rejects_malformed_s256_challenge[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]
+FAILED test_outputs.py::test_plain_downgrade_cannot_reach_token - AssertionEr...
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[short-verifier]
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[bad2] - Assertion...
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX!]
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjX ]
+FAILED test_outputs.py::test_token_verifier_syntax_enforced[dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk%]
+FAILED test_outputs.py::test_authorization_code_replay_rejected - AssertionEr...
+FAILED test_outputs.py::test_code_burned_after_failed_verifier - AssertionErr...
+FAILED test_outputs.py::test_code_burned_after_client_mismatch - assert 200 =...
+FAILED test_outputs.py::test_token_client_id_mismatch_rejected - assert (200 ...
+FAILED test_outputs.py::test_token_missing_client_id_rejected - assert 200 ==...
+FAILED test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/callback/]
+FAILED test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/callback?x=1]
+FAILED test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client.example/Callback]
+FAILED test_outputs.py::test_token_redirect_uri_mismatch_rejected[https://client-b.example/oauth/cb]
+FAILED test_outputs.py::test_token_missing_redirect_uri_rejected - assert 200...
+FAILED test_outputs.py::test_expired_authorization_code_rejected - AssertionE...
+FAILED test_outputs.py::test_authorize_missing_resource_rejected - AssertionE...
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp#frag]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[http://mcp-a.example/mcp]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-c.example/mcp]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp?x=1]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[/mcp] - Asse...
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/mcp/../mcp]
+FAILED test_outputs.py::test_authorize_invalid_resource_rejected[https://mcp-a.example/%6dcp]
+FAILED test_outputs.py::test_authorize_uppercase_scheme_host_canonicalized - ...
+FAILED test_outputs.py::test_token_resource_mismatch_rejected_invalid_target
+FAILED test_outputs.py::test_token_missing_resource_rejected_invalid_target
+FAILED test_outputs.py::test_token_noncanonical_unknown_resource_rejected - a...
+FAILED test_outputs.py::test_issued_token_audience_bound_to_resource_a - Asse...
+FAILED test_outputs.py::test_issued_token_audience_bound_to_resource_b - Asse...
+FAILED test_outputs.py::test_mcp_cross_resource_replay_a_to_b_rejected_401 - ...
+FAILED test_outputs.py::test_mcp_cross_resource_replay_b_to_a_rejected_401 - ...
+FAILED test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[*] - asse...
+FAILED test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example]
+FAILED test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[https://mcp-a.example/mcp/]
+FAILED test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[aud3] - a...
+FAILED test_outputs.py::test_mcp_forged_wrong_audience_rejected_401[HTTPS://MCP-A.EXAMPLE/mcp]
+FAILED test_outputs.py::test_mcp_forged_missing_audience_rejected_401 - asser...
+FAILED test_outputs.py::test_metrics_excludes_x_pilot_qa - assert 112 == 110
+======================== 56 failed, 14 passed in 6.15s =========================
+VERIFIER_EXIT_CODE=1
+REWARD=0.0

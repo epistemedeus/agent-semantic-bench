@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.kyNKAeFpqy
+configfile: ../../dev/null
+collecting ... collected 34 items
+
+test_outputs.py::test_01_healthz_and_initialize PASSED                   [  2%]
+test_outputs.py::test_02_tools_list_strict_metadata PASSED               [  5%]
+test_outputs.py::test_03_batch_out_of_order_two_tools_exact_id_binding PASSED [  8%]
+test_outputs.py::test_04_batch_out_of_order_six_tools_reverse_latencies PASSED [ 11%]
+test_outputs.py::test_05_batch_executes_concurrently_not_sequentially PASSED [ 14%]
+test_outputs.py::test_06_concurrent_single_http_requests_no_shared_id_leak PASSED [ 17%]
+test_outputs.py::test_07_concurrent_batch_http_requests_no_cross_contamination PASSED [ 20%]
+test_outputs.py::test_08_falsy_id_zero_preserved_single PASSED           [ 23%]
+test_outputs.py::test_09_falsy_id_empty_string_preserved_single PASSED   [ 26%]
+test_outputs.py::test_10_null_id_is_not_a_notification_single PASSED     [ 29%]
+test_outputs.py::test_11_falsy_and_mixed_type_ids_in_out_of_order_batch PASSED [ 32%]
+test_outputs.py::test_12_distinct_int_and_string_ids_never_collide PASSED [ 35%]
+test_outputs.py::test_13_invalid_id_boolean_true_rejected PASSED         [ 38%]
+test_outputs.py::test_14_invalid_id_boolean_false_rejected PASSED        [ 41%]
+test_outputs.py::test_15_invalid_id_object_and_array_rejected_in_batch PASSED [ 44%]
+test_outputs.py::test_16_single_notification_returns_202_and_executes_side_effect PASSED [ 47%]
+test_outputs.py::test_17_notification_inside_mixed_batch_omitted_and_executed PASSED [ 50%]
+test_outputs.py::test_18_notification_only_batch_returns_202_empty_body PASSED [ 52%]
+test_outputs.py::test_19_unknown_method_notification_in_batch_emits_no_error PASSED [ 55%]
+test_outputs.py::test_20_empty_batch_returns_400_invalid_request PASSED  [ 58%]
+test_outputs.py::test_21_non_object_elements_in_batch_isolated PASSED    [ 61%]
+test_outputs.py::test_22_wrong_jsonrpc_version_in_batch_preserves_valid_id PASSED [ 64%]
+test_outputs.py::test_23_missing_or_non_string_method_in_batch PASSED    [ 67%]
+test_outputs.py::test_24_invalid_params_type_in_batch PASSED             [ 70%]
+test_outputs.py::test_25_unknown_method_returns_32601_with_exact_id_in_batch PASSED [ 73%]
+test_outputs.py::test_26_invalid_tool_arguments_and_additional_properties_32602 PASSED [ 76%]
+test_outputs.py::test_27_invalid_json_returns_parse_error_32700 PASSED   [ 79%]
+test_outputs.py::test_28_single_scalar_returns_400_invalid_request PASSED [ 82%]
+test_outputs.py::test_29_sse_single_request_framing PASSED               [ 85%]
+test_outputs.py::test_30_sse_batch_out_of_order_and_notification_omission PASSED [ 88%]
+test_outputs.py::test_31_sse_notification_only_batch_returns_202_empty PASSED [ 91%]
+test_outputs.py::test_32_chunked_transfer_encoding_batch_out_of_order PASSED [ 94%]
+test_outputs.py::test_33_multi_tool_batch_quote_and_receipt_hash PASSED  [ 97%]
+test_outputs.py::test_34_metrics_excludes_x_pilot_qa_1_and_counts_external PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.kyNKAeFpqy/report.xml --------------
+============================== 34 passed in 6.51s ==============================
+REWARD=1.0

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-d-x402-replay-guard"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for HTTP 402 payment verification and replay-guard security debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "x402",
+    "http402",
+    "usdc",
+    "security",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-d-x402-replay-guard = "task_d_x402_replay_guard:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_d_x402_replay_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

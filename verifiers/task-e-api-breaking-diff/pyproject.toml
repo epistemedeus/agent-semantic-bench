@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-e-api-breaking-diff"
+version = "0.1.0"
+description = "Anti-reward-hacking non-SWE agentic reasoning environment for OpenAPI 3.1, MCP tools/list, and changelog semantic breaking-change analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "agentic-reasoning",
+    "openapi",
+    "mcp",
+    "breaking-changes",
+    "non-swe"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-e-api-breaking-diff = "task_e_api_breaking_diff:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_e_api_breaking_diff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

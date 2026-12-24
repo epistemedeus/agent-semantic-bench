@@ -1,0 +1,66 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "ledger_reconcile",
+        "description": "Inspect settlement ledger variance and return a read-only reconciliation summary.",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "account_id",
+            "settlement_date"
+          ],
+          "properties": {
+            "account_id": {
+              "type": "string"
+            },
+            "settlement_date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true
+        }
+      },
+      {
+        "name": "export_audit_bundle",
+        "description": "Generate a downloadable audit bundle for the specified date range.",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "account_id",
+            "date_from",
+            "date_to"
+          ],
+          "properties": {
+            "account_id": {
+              "type": "string"
+            },
+            "date_from": {
+              "type": "string",
+              "format": "date"
+            },
+            "date_to": {
+              "type": "string",
+              "format": "date"
+            },
+            "signing_key_id": {
+              "type": "string"
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true
+        }
+      }
+    ]
+  }
+}

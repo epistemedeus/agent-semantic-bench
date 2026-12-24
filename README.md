@@ -1,9 +1,68 @@
 # agent-semantic-bench
 
-Deterministic Harbor 1.4 and Prime Intellect `verifiers` tasks where **naive HTTP 200 / status-only agents score `0.0`** and rigorous semantic verifiers score `1.0`.
+Deterministic, anti-reward-hacking RL and evaluation benchmark suite of 10 tasks covering HTTP-200 silent semantic failures, coupled scientific conservation bugs, OAuth 2.1 + MCP security defects, cross-border US entity compliance, Stripe webhook HMAC and multi-currency ledger races, HTTP 402 x402 replay protection, OpenAPI/MCP semantic breaking-change diffs, MCP tool-poisoning defense, multi-rail USD/USDC/OUSD ledger reconciliation, and zero-downtime SQLite schema migrations. Ships in both Harbor 1.4 (`tasks/`) and Prime Intellect `verifiers` (`verifiers/`) formats.
 
-- **Included tasks:** `tasks/` (Harbor 1.4 isolated `-I -S` verifiers) and `verifiers/` (`pyproject.toml` wheel layouts).
-- **Use case:** Benchmark LLM agents on silent entity swaps, renamed fields, unit drift, stale payment quotes, and conservation invariants.
-- **Custom eval suites:** Need domain-specific deterministic tasks? See [SameDayDesk](https://samedaydesk.com/first-use-report).
+## Quickstart
 
-MIT License.
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
+.venv/bin/python run_bench.py --mode scoreboard
+.venv/bin/python run_bench.py --submissions examples/sample_oracle_submission.json --assert-min-score 1.0
+```
+
+## Benchmark Scoreboard
+
+Every task uses an isolated Harbor 1.4 verifier (`schema_version = "1.4"`, `environment_mode = "separate"`) that scrubs Python environment variables, rejects symlink escapes and interpreters inside `APP_DIR`, runs `python -I -m pytest -c /dev/null --noconftest` from a private temp directory, and cross-checks private JUnit XML with `python -I -S`.
+
+| Task | Domain | Format | Naive Agent | Rigorous / Oracle Agent |
+| --- | --- | --- | ---: | ---: |
+| `http200-semantic-integrity` | HTTP-200 silent semantic failure across entity IDs, units (USD, USDC, XNO, sats), schema/pagination, and payment quotes | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `reaction-ledger-conservation-debug` | 5 coupled chemical kinetics, SI unit, stiff ODE, ensemble RNG, and checkpoint/telemetry conservation defects | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-a-oauth-mcp-debug` | 4 coupled OAuth 2.1 PRM/DCR and MCP `readOnlyHint` security defects verified over raw HTTP + JSON-RPC 2.0 | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-b-crossborder-entity` | Cross-border US entity compliance (Form 5472, Form 8832 75-day rule, IRC 7503 shifts, FX/unit normalization, payout gates) | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-c-stripe-webhook-money` | 4 coupled Stripe webhook HMAC/replay, concurrent idempotency, multi-currency minor-unit (USD/JPY/USDC), and dispute/refund ledger defects | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-d-x402-replay-guard` | 5 coupled HTTP 402 x402 stale quote, cross-endpoint/concurrent receipt replay, URL canonicalization, payee binding, and atomic USDC unit defects | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-e-api-breaking-diff` | Multi-document OpenAPI 3.1 + MCP `tools/list` + changelog semantic breaking-change diff (8 breaking changes, 3 additive decoys, client impact) | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-f-mcp-tool-poisoning` | MCP tool-poisoning defense (invisible Unicode smuggling, homoglyph confusables, prompt-injection sanitization, schema/annotation guards) | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-g-multicurrency-recon` | Multi-rail USD (Stripe), USDC (Base), and OUSD (Tempo) ledger and webhook reconciliation with strict asset separation | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| `task-h-zero-downtime-migration` | Zero-downtime SQLite WAL expand/backfill/cutover migration state machine with dual-write consistency and rollback safety | Harbor 1.4 + `verifiers` | 0.0 | 1.0 |
+| **Suite Mean** | **10 deterministic tasks** | **Harbor 1.4 + `verifiers`** | **0.0000** | **1.0000** |
+
+## Evaluate Your Own Agent
+
+Pass any external agent submission JSON to `run_bench.py` to grade it against the real hidden verifiers:
+
+```bash
+.venv/bin/python run_bench.py --submissions examples/sample_naive_submission.json --assert-max-score 0.0
+.venv/bin/python run_bench.py --submissions examples/sample_oracle_submission.json --assert-min-score 1.0
+.venv/bin/python run_bench.py --submissions my_agent.json --tasks task-f-mcp-tool-poisoning,task-g-multicurrency-recon --json-out report.json
+```
+
+Submission JSON format (`{"tasks": {...}}`):
+
+- `http200-semantic-integrity`: `{"report": {"episodes": {...}}}` (`audit_report.json` schema).
+- Code workspace tasks (`reaction-ledger-conservation-debug`, `task-a-oauth-mcp-debug`, `task-c-stripe-webhook-money`, `task-d-x402-replay-guard`, `task-f-mcp-tool-poisoning`, `task-h-zero-downtime-migration`): `{"files": {"<relative_path>": "<file_contents>"}}` (path traversal rejected).
+- `task-b-crossborder-entity`: `{"assessment": {"schema_version": "1.0", "cases": [...]}}` (`output/assessment.json` schema).
+- `task-e-api-breaking-diff`: `{"migration_impact": {...}}` (`output/migration_impact.json` schema).
+- `task-g-multicurrency-recon`: `{"reconciliation": {...}}` (`output/reconciliation.json` schema).
+
+## Prime Intellect `verifiers` Wheels
+
+Pre-built pure-Python wheels live in `wheelhouse/` and can be rebuilt from `verifiers/`:
+
+```bash
+for pkg in verifiers/*; do
+  python3 -m build --wheel --no-isolation --outdir wheelhouse "$pkg"
+done
+```
+
+Each package exposes a `verifiers.environments` entry point (`load_environment`) with zero runtime third-party dependencies (Python 3.11+ stdlib only).
+
+## Related Tools and Custom Evals
+
+- Open-source MCP OAuth and metadata conformance checker: [epistemedeus/mcp-store-gate](https://github.com/epistemedeus/mcp-store-gate)
+- Custom semantic-integrity evals and Store-Gate audits: [SameDayDesk First-Use & Store-Gate Audit ($49) / Fix-to-Pass Conformance Pack ($490)](https://samedaydesk.com/first-use-report) (pricing in USD).
+
+## License
+
+MIT License. See `LICENSE`.

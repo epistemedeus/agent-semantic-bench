@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/zero-downtime-migration-debug"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "database-concurrency-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-file Python stdlib SQLite + HTTP zero-downtime expand/contract schema migration service with 5 coupled defects: backfill stale-read version clobber and deleted-row resurrection, non-atomic dual-write split-brain and lost deletes, rollback data loss after cutover mutations, non-idempotent DDL and missing UNIQUE/CHECK/NOT NULL constraint and email normalization parity, and SQLite lock contention / lost-update races on concurrent transfers. Sequential smoke tests pass out of the box."
+tags = ["sqlite", "migrations", "zero-downtime", "dual-write", "concurrency", "rollback", "transactions", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

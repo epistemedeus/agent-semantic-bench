@@ -1,0 +1,6 @@
+tx_hash,block_time,direction,order_id,gross_atomic,fee_atomic,notes
+0xbase2001a1b2c3d4e5f60001,2026-11-04T11:02:11Z,inbound,ORD-2001,1500000000,750125,order_settlement
+0xbase2002a1b2c3d4e5f60002,2026-11-09T15:18:45Z,inbound,ORD-2002,842125001,421063,order_settlement_with_micro_dust
+0xbase2003a1b2c3d4e5f60003,2026-11-15T18:30:00Z,inbound,ORD-2003,600000000,300000,order_settlement
+0xbase2003ref0000000000003,2026-11-17T09:42:10Z,refund,ORD-2003,125500005,150000,partial_onchain_refund
+0xbase9999orphan0000000009,2026-11-23T04:11:33Z,inbound,,73250007,0,direct_transfer_no_internal_order

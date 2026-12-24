@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/multicurrency-ledger-reconciliation"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "agentic-financial-reconciliation"
+difficulty = "hard"
+difficulty_explanation = "Multi-rail synthetic ledger reconciliation for Vespera Digital Commerce LLC across Stripe USD (2dp cents), Base USDC (6dp atomic micro-units), and Tempo OUSD (6dp atomic micro-units). Enforces strict zero currency mixing, deduplication of retried webhook deliveries, Nov 30 post-snapshot webhook merging, Stripe partial refund plus won/lost partial dispute fee accounting, over-refund detection, orphan on-chain deposit detection, cross-rail CRM misattribution detection, and exact ROUND_HALF_EVEN protocol fee rounding. Plausible shortcut reports pass validate_format.py while scoring 0.0 on the isolated hidden verifier."
+tags = ["non-swe", "agentic-reasoning", "reconciliation", "multicurrency", "stripe", "usdc", "ousd", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

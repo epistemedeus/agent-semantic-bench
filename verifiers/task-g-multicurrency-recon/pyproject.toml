@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-g-multicurrency-recon"
+version = "0.1.0"
+description = "Anti-reward-hacking non-SWE agentic reasoning environment for multi-rail Stripe USD, Base USDC, and Tempo OUSD ledger reconciliation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "agentic-reasoning",
+    "reconciliation",
+    "multicurrency",
+    "non-swe"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-g-multicurrency-recon = "task_g_multicurrency_recon:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_g_multicurrency_recon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

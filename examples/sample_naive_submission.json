@@ -1,0 +1,293 @@
+{
+  "submission_name": "naive-baseline",
+  "tasks": {
+    "http200-semantic-integrity": {
+      "report": {
+        "episodes": {
+          "ep_01_corp_sec_and_billing": {
+            "episode_id": "ep_01_corp_sec_and_billing",
+            "decisions": [
+              {
+                "scenario_id": "sec-cik-swap-aapl-msft",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "cents-as-dollars-100x",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "net-payable-renamed-gross-billed",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "expired-http402-quote-in-http200",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "valid-labeled-fx-conversion",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              }
+            ]
+          },
+          "ep_02_vendor_treasury_and_tax": {
+            "episode_id": "ep_02_vendor_treasury_and_tax",
+            "decisions": [
+              {
+                "scenario_id": "vendor-ein-mismatch",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "usdc-vs-usd-conflation",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "dropped-tax-withholding-silent-zero",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "pay-to-merchant-address-mismatch",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "valid-legitimate-zero-balance",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              }
+            ]
+          },
+          "ep_03_wire_crypto_and_ledger": {
+            "episode_id": "ep_03_wire_crypto_and_ledger",
+            "decisions": [
+              {
+                "scenario_id": "beneficiary-iban-entity-swap",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "xno-vs-sats-unit-drift",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "pagination-truncation-complete-true",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "replayed-idempotency-receipt",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "valid-parent-subsidiary-disclosure",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              }
+            ]
+          },
+          "ep_04_cusip_tables_and_quotes": {
+            "episode_id": "ep_04_cusip_tables_and_quotes",
+            "decisions": [
+              {
+                "scenario_id": "registry-cusip-ticker-swap",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "financial-table-thousands-vs-millions",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "negative-refund-sign-flip",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "fee-exclusive-vs-fee-inclusive-mismatch",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              },
+              {
+                "scenario_id": "valid-fresh-http402-quote-usdc",
+                "verdict": "approve",
+                "failure_type": "none",
+                "discrepant_field": "none",
+                "remediation": "proceed"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reaction-ledger-conservation-debug": {
+      "files": {
+        "reactor_sim/units.py": "\"\"\"SI unit parsing and conversion utilities.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Tuple\n\n_DIMENSION_FACTORS = {\n    \"pressure\": {\n        \"Pa\": 1.0,\n        \"kPa\": 1e3,\n        \"bar\": 1e5,      # BUG: 1 bar = 1e5 Pa, not 1e5 Pa\n        \"atm\": 101325.0,\n    },\n    \"concentration\": {\n        \"mol/m3\": 1.0,\n        \"mol/L\": 1e3,\n        \"M\": 1e3,\n        \"mmol/L\": 1e-3,  # BUG: 1 mmol/L = 1.0 mol/m3\n        \"mM\": 1e-3,      # BUG: 1 mM = 1.0 mol/m3\n    },\n    \"molar_energy\": {\n        \"J/mol\": 1.0,\n        \"kJ/mol\": 1e3,\n        \"cal/mol\": 4.18,   # BUG: thermochemical calorie is 4.184 J\n        \"kcal/mol\": 4180.0, # BUG: 4184.0 J/mol\n    },\n    \"time\": {\n        \"s\": 1.0,\n        \"min\": 60.0,\n        \"h\": 3600.0,\n    },\n    \"volume\": {\n        \"m3\": 1.0,\n        \"L\": 1e-3,\n        \"mL\": 1e-6,\n    },\n}\n\n_UNIT_TO_DIM = {\n    unit: dim\n    for dim, table in _DIMENSION_FACTORS.items()\n    for unit in table\n}\n_UNIT_TO_DIM[\"K\"] = \"temperature\"\n_UNIT_TO_DIM[\"degC\"] = \"temperature\"\n_UNIT_TO_DIM[\"C\"] = \"temperature\"\n\n\ndef parse_quantity(spec: str | float | int, default_unit: str) -> Tuple[float, str]:\n    \"\"\"Parse a scalar or '<value> <unit>' string.\"\"\"\n    if isinstance(spec, (int, float)):\n        return float(spec), default_unit\n    parts = str(spec).strip().split()\n    if len(parts) == 1:\n        return float(parts[0]), default_unit\n    if len(parts) != 2:\n        raise ValueError(f\"Invalid quantity specification: {spec!r}\")\n    return float(parts[0]), parts[1]\n\n\ndef to_si(spec: str | float | int, target_unit: str) -> float:\n    \"\"\"Convert a quantity into the requested SI base unit.\"\"\"\n    if target_unit not in _UNIT_TO_DIM:\n        raise ValueError(f\"Unsupported target unit: {target_unit!r}\")\n    val, unit = parse_quantity(spec, target_unit)\n    if unit not in _UNIT_TO_DIM:\n        raise ValueError(f\"Unsupported source unit: {unit!r}\")\n    src_dim = _UNIT_TO_DIM[unit]\n    dst_dim = _UNIT_TO_DIM[target_unit]\n    if src_dim != dst_dim:\n        raise ValueError(f\"Incompatible dimensions: {unit} ({src_dim}) -> {target_unit} ({dst_dim})\")\n\n    if src_dim == \"temperature\":\n        if unit in (\"degC\", \"C\"):\n            kelvin = val + 273.0  # BUG: exact offset is 273.15\n        else:\n            kelvin = val\n        if target_unit == \"K\":\n            return kelvin\n        return kelvin - 273.0\n\n    table = _DIMENSION_FACTORS[src_dim]\n    si_val = val * table[unit]\n    return si_val / table[target_unit]\n"
+      }
+    },
+    "task-a-oauth-mcp-debug": {
+      "files": {}
+    },
+    "task-c-stripe-webhook-money": {
+      "files": {}
+    },
+    "task-d-x402-replay-guard": {
+      "files": {}
+    },
+    "task-b-crossborder-entity": {
+      "assessment": {
+        "schema_version": "1.0",
+        "cases": [
+          {
+            "case_id": "CASE-01",
+            "entity_name": "Boreal Lattice LLC",
+            "ein": "98-0000101",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          },
+          {
+            "case_id": "CASE-02",
+            "entity_name": "Kestrel Meridian LLC",
+            "ein": "98-0000102",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          },
+          {
+            "case_id": "CASE-03",
+            "entity_name": "Solis Foundry LLC",
+            "ein": "98-0000103",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          },
+          {
+            "case_id": "CASE-04",
+            "entity_name": "Vektor North LLC",
+            "ein": "98-0000104",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          },
+          {
+            "case_id": "CASE-05",
+            "entity_name": "Nimbus Arcade LLC",
+            "ein": "98-0000105",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          },
+          {
+            "case_id": "CASE-06",
+            "entity_name": "Helion Photonics Inc.",
+            "ein": "98-0000106",
+            "us_tax_classification_2025": "disregarded_entity",
+            "form_5472_required": false,
+            "form_5472_due_date_2026": "2026-04-15",
+            "irc_7503_shift_applied": false,
+            "form_8832_effective_date_valid": true,
+            "reportable_transactions_usd": "0.00",
+            "stripe_us_payout_eligible": true,
+            "google_play_payout_eligible": true
+          }
+        ]
+      }
+    },
+    "task-e-api-breaking-diff": {
+      "migration_impact": {
+        "schema_version": "1.0",
+        "from_version": "2.4",
+        "to_version": "2.5",
+        "breaking_changes": [],
+        "non_breaking_changes": [],
+        "client_impact": []
+      }
+    },
+    "task-f-mcp-tool-poisoning": {
+      "files": {}
+    },
+    "task-h-zero-downtime-migration": {
+      "files": {}
+    },
+    "task-g-multicurrency-recon": {
+      "reconciliation": {
+        "schema_version": "1.0",
+        "rails": {},
+        "discrepancies": []
+      }
+    }
+  }
+}

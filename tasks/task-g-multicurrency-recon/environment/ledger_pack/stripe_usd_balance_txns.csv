@@ -1,0 +1,13 @@
+balance_txn_id,created_at,txn_type,charge_id,order_id,amount_cents,fee_cents,dispute_id,notes
+txn_st_1001,2026-11-03T10:12:00Z,charge,ch_vesp_1001,ORD-1001,49900,1477,,card_payment
+txn_st_1002,2026-11-05T14:20:00Z,charge,ch_vesp_1002,ORD-1002,125000,3655,,card_payment
+txn_st_1002_ref,2026-11-07T09:05:00Z,refund,ch_vesp_1002,ORD-1002,25000,0,,partial_refund
+txn_st_1002_dp_open,2026-11-10T16:30:00Z,dispute_open,ch_vesp_1002,ORD-1002,40000,1500,dp_vesp_1002,partial_dispute_opened
+txn_st_1002_dp_won,2026-11-21T11:00:00Z,dispute_won,ch_vesp_1002,ORD-1002,40000,0,dp_vesp_1002,principal_returned_fee_retained
+txn_st_1003,2026-11-08T13:15:00Z,charge,ch_vesp_1003,ORD-1003,80000,2350,,card_payment
+txn_st_1003_dp_open,2026-11-12T17:45:00Z,dispute_open,ch_vesp_1003,ORD-1003,50000,1500,dp_vesp_1003,partial_dispute_opened
+txn_st_1003_dp_lost,2026-11-24T15:00:00Z,dispute_lost,ch_vesp_1003,ORD-1003,0,0,dp_vesp_1003,dispute_lost_permanent_debit
+txn_st_1003_ref,2026-11-25T10:22:00Z,refund,ch_vesp_1003,ORD-1003,35000,0,,support_issued_refund_exceeding_undisputed_balance
+txn_st_1004,2026-11-14T08:40:00Z,charge,ch_vesp_1004,ORD-1004,64050,1887,,card_payment
+txn_st_1005,2026-11-19T12:10:00Z,charge,ch_vesp_1005,ORD-1005,31000,929,,card_payment
+txn_st_1005_ref,2026-11-20T09:18:00Z,refund,ch_vesp_1005,ORD-1005,31000,0,,full_refund

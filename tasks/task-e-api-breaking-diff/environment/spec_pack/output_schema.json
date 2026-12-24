@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Helios API v2.4 to v2.5 Migration Impact Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "from_version",
+    "to_version",
+    "breaking_changes",
+    "non_breaking_decoys_verified",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.4"
+    },
+    "from_version": {
+      "type": "string",
+      "const": "2.4.0"
+    },
+    "to_version": {
+      "type": "string",
+      "const": "2.5.0"
+    },
+    "breaking_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "surface",
+          "target_path",
+          "severity",
+          "affected_clients",
+          "source_docs",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "enum_value_removed",
+              "optional_to_required",
+              "unit_changed",
+              "pagination_semantics_changed",
+              "mcp_annotation_safety_regression",
+              "constraint_tightened",
+              "nullable_removed",
+              "error_contract_changed"
+            ]
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "openapi",
+              "mcp",
+              "changelog"
+            ]
+          },
+          "target_path": {
+            "type": "string",
+            "minLength": 3
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium"
+            ]
+          },
+          "affected_clients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_docs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "non_breaking_decoys_verified": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_breaking_changes",
+        "by_severity",
+        "by_surface",
+        "total_non_breaking_decoys_verified",
+        "unique_affected_clients"
+      ],
+      "properties": {
+        "total_breaking_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_severity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "critical",
+            "high",
+            "medium"
+          ],
+          "properties": {
+            "critical": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "high": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "medium": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "by_surface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "openapi",
+            "mcp",
+            "changelog"
+          ],
+          "properties": {
+            "openapi": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mcp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "changelog": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "total_non_breaking_decoys_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_affected_clients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

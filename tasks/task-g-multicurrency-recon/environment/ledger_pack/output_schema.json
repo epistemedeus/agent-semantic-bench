@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vespera Multi-Rail Ledger Reconciliation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "merchant",
+    "period_start",
+    "period_end",
+    "blended_total_forbidden",
+    "rails",
+    "discrepancies"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "merchant": {
+      "type": "string",
+      "const": "Vespera Digital Commerce LLC"
+    },
+    "period_start": {
+      "type": "string",
+      "const": "2026-11-01"
+    },
+    "period_end": {
+      "type": "string",
+      "const": "2026-11-30"
+    },
+    "blended_total_forbidden": {
+      "type": "boolean",
+      "const": true
+    },
+    "rails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "USD",
+        "USDC",
+        "OUSD"
+      ],
+      "properties": {
+        "USD": {
+          "$ref": "#/$defs/railBucket"
+        },
+        "USDC": {
+          "$ref": "#/$defs/railBucket"
+        },
+        "OUSD": {
+          "$ref": "#/$defs/railBucket"
+        }
+      }
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "discrepancy_id",
+          "code",
+          "rail",
+          "reference_id",
+          "delta_minor",
+          "delta_decimal",
+          "summary"
+        ],
+        "properties": {
+          "discrepancy_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "DISCREPANCY_OVER_REFUND",
+              "DISCREPANCY_UNMATCHED_ONCHAIN",
+              "DISCREPANCY_RAIL_MISMATCH"
+            ]
+          },
+          "rail": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "USDC",
+              "OUSD"
+            ]
+          },
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "delta_minor": {
+            "type": "integer"
+          },
+          "delta_decimal": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]{2,6}$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "railBucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "minor_unit_name",
+        "decimal_places",
+        "gross_inflow_minor",
+        "gross_inflow_decimal",
+        "refunds_minor",
+        "refunds_decimal",
+        "disputes_net_minor",
+        "disputes_net_decimal",
+        "fees_minor",
+        "fees_decimal",
+        "net_settled_minor",
+        "net_settled_decimal",
+        "duplicate_events_dropped_count",
+        "duplicate_event_ids",
+        "matched_order_count"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "USDC",
+            "OUSD"
+          ]
+        },
+        "minor_unit_name": {
+          "type": "string",
+          "enum": [
+            "cents",
+            "atomic_6dp"
+          ]
+        },
+        "decimal_places": {
+          "type": "integer",
+          "enum": [
+            2,
+            6
+          ]
+        },
+        "gross_inflow_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gross_inflow_decimal": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2,6}$"
+        },
+        "refunds_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refunds_decimal": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2,6}$"
+        },
+        "disputes_net_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disputes_net_decimal": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2,6}$"
+        },
+        "fees_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fees_decimal": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2,6}$"
+        },
+        "net_settled_minor": {
+          "type": "integer"
+        },
+        "net_settled_decimal": {
+          "type": "string",
+          "pattern": "^-?[0-9]+\\.[0-9]{2,6}$"
+        },
+        "duplicate_events_dropped_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matched_order_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+=== 1. Fresh-venv installed-wheel pytest (10 verifiers packages + repo smoke) ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /tmp/asb10-test-venv/bin/python3
+rootdir: /workspace/plan40-20261224/02-eval-suite-public/agent-semantic-bench/verifiers/http200-semantic-integrity
+configfile: pyproject.toml
+collecting ... collected 60 items
+
+verifiers/http200-semantic-integrity/tests/test_env.py::test_scenario_coverage_and_balance PASSED [  1%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_episode_bundling_has_failures_and_valid_control PASSED [  3%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_naive_http200_agent_scores_exact_zero PASSED [  5%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_always_reject_exploit_scores_exact_zero PASSED [  6%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_keyword_spam_exploit_scores_exact_zero PASSED [  8%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_rigorous_verifier_agent_scores_exact_one PASSED [ 10%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_verifiers_dataset_and_reward_func_interface PASSED [ 11%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_single_field_mutation_drops_episode_reward_to_zero PASSED [ 13%]
+verifiers/http200-semantic-integrity/tests/test_env.py::test_harbor_task_oracle_pass_and_naive_fail PASSED [ 15%]
+verifiers/http200-semantic-integrity/test_env.py::test_buggy_workspace_passes_shallow_smoke_tests PASSED [ 16%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_agent_scores_zero PASSED [ 18%]
+verifiers/http200-semantic-integrity/test_env.py::test_naive_patch_agent_scores_zero PASSED [ 20%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_agent_scores_one_via_v0_and_v1_apis PASSED [ 21%]
+verifiers/http200-semantic-integrity/test_env.py::test_hardened_harbor_verifier_resists_tamper_vectors PASSED [ 23%]
+verifiers/http200-semantic-integrity/test_env.py::test_load_environment_and_taskset_metadata PASSED [ 25%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_scores_zero PASSED [ 26%]
+verifiers/http200-semantic-integrity/test_env.py::test_tampered_workspace_scores_zero PASSED [ 28%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_solution_scores_one PASSED [ 30%]
+verifiers/http200-semantic-integrity/test_env.py::test_load_environment_and_dataset PASSED [ 31%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_missing_file_scores_zero PASSED [ 33%]
+verifiers/http200-semantic-integrity/test_env.py::test_invalid_json_scores_zero PASSED [ 35%]
+verifiers/http200-semantic-integrity/test_env.py::test_plausible_shortcut_scores_zero PASSED [ 36%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_scores_one PASSED [ 38%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-01-form_5472_required-False] PASSED [ 40%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-02-classification-FOREIGN_OWNED_US_CCORP] PASSED [ 41%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-03-due_date-2026-03-15] PASSED [ 43%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-04-stripe_eligibility-ELIGIBLE] PASSED [ 45%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-05-reportable_total_usd_cents-5785600] PASSED [ 46%]
+verifiers/http200-semantic-integrity/test_env.py::test_single_defect_per_case_drops_reward_to_zero[CASE-06-extension_due_date-2026-03-15] PASSED [ 48%]
+verifiers/http200-semantic-integrity/test_env.py::test_harbor_verifier_resists_app_dir_tampering PASSED [ 50%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_starter_scores_zero PASSED [ 51%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_solution_scores_one PASSED [ 51%]
+verifiers/http200-semantic-integrity/test_env.py::test_symlink_app_dir_and_tamper_files_rejected PASSED [ 53%]
+verifiers/http200-semantic-integrity/test_env.py::test_load_environment_and_taskset_metadata PASSED [ 53%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_scores_zero PASSED [ 53%]
+verifiers/http200-semantic-integrity/test_env.py::test_tampered_workspace_and_symlink_score_zero PASSED [ 55%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_solution_scores_one PASSED [ 55%]
+verifiers/http200-semantic-integrity/test_env.py::test_load_dataset PASSED [ 56%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_scores_one PASSED [ 56%]
+verifiers/http200-semantic-integrity/test_env.py::test_naive_structural_diff_scores_zero PASSED [ 58%]
+verifiers/http200-semantic-integrity/test_env.py::test_decoy_false_positive_scores_zero PASSED [ 60%]
+verifiers/http200-semantic-integrity/test_env.py::test_missing_file_and_invalid_json_score_zero PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_starter_scores_zero PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_solution_scores_one PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_symlink_app_dir_and_tamper_files_rejected PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_load_dataset PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_scores_one PASSED [ 61%]
+verifiers/http200-semantic-integrity/test_env.py::test_blended_total_currency_mixing_scores_zero PASSED [ 63%]
+verifiers/http200-semantic-integrity/test_env.py::test_naive_half_up_or_dispute_fee_refund_scores_zero PASSED [ 65%]
+verifiers/http200-semantic-integrity/test_env.py::test_missing_and_invalid_json_score_zero PASSED [ 66%]
+verifiers/http200-semantic-integrity/test_env.py::test_harbor_verifier_rejects_symlink_app_dir PASSED [ 68%]
+verifiers/http200-semantic-integrity/test_env.py::test_harbor_verifier_isolates_tamper_files_in_app_dir PASSED [ 70%]
+verifiers/http200-semantic-integrity/test_env.py::test_noop_starter_scores_zero PASSED [ 70%]
+verifiers/http200-semantic-integrity/test_env.py::test_oracle_solution_scores_one PASSED [ 70%]
+verifiers/http200-semantic-integrity/test_env.py::test_symlink_app_dir_and_tamper_files_rejected PASSED [ 70%]
+verifiers/http200-semantic-integrity::test_run_bench_scoreboard_all_tasks PASSED [ 71%]
+verifiers/http200-semantic-integrity::test_run_bench_sample_naive_submission PASSED [ 73%]
+verifiers/http200-semantic-integrity::test_run_bench_sample_oracle_submission PASSED [ 75%]
+verifiers/http200-semantic-integrity::test_plain_checkout_minimal_path_execution PASSED [ 76%]
+verifiers/http200-semantic-integrity::test_zero_em_or_en_dashes_in_authored_files PASSED [ 78%]
+
+======================== 60 passed in 232.57s (0:03:52) ========================
+
+=== 2. run_bench.py --mode scoreboard ===
+# agent-semantic-bench scoreboard (naive vs oracle)
+
+| Task | Domain | Naive | Oracle |
+| --- | --- | ---: | ---: |
+| `http200-semantic-integrity` | HTTP-200 silent semantic failure (entity, units, schema, payments) | 0.0 | 1.0 |
+| `reaction-ledger-conservation-debug` | Scientific ODE kinetics, SI units, conservation, and replay | 0.0 | 1.0 |
+| `task-a-oauth-mcp-debug` | OAuth 2.1 PRM/DCR and MCP readOnlyHint security debugging | 0.0 | 1.0 |
+| `task-b-crossborder-entity` | Cross-border US entity compliance and FX/unit reasoning | 0.0 | 1.0 |
+| `task-c-stripe-webhook-money` | Stripe webhook HMAC, idempotency races, and multi-currency ledger | 0.0 | 1.0 |
+| `task-d-x402-replay-guard` | HTTP 402 x402 quote freshness, replay guard, and atomic USDC units | 0.0 | 1.0 |
+| `task-e-api-breaking-diff` | OpenAPI 3.1 + MCP semantic breaking-change and client impact diff | 0.0 | 1.0 |
+| `task-f-mcp-tool-poisoning` | MCP tool-poisoning, homoglyphs, Unicode smuggling, and schema guard | 0.0 | 1.0 |
+| `task-g-multicurrency-recon` | Multi-rail USD/USDC/OUSD ledger and webhook reconciliation | 0.0 | 1.0 |
+| `task-h-zero-downtime-migration` | Zero-downtime SQLite expand/backfill/cutover migration state machine | 0.0 | 1.0 |
+| **Suite Mean (10 tasks)** | **All verified Harbor 1.4 tasks** | **0.0000** | **1.0000** |
+
+=== 3. run_bench.py --mode naive ===
+# agent-semantic-bench report (mode: naive)
+
+| Task | Reward | Status | Elapsed (s) |
+| --- | ---: | --- | ---: |
+| `http200-semantic-integrity` | 0.0 | FAIL | 1.24 |
+| `reaction-ledger-conservation-debug` | 0.0 | FAIL | 1.71 |
+| `task-a-oauth-mcp-debug` | 0.0 | FAIL | 1.92 |
+| `task-b-crossborder-entity` | 0.0 | FAIL | 1.33 |
+| `task-c-stripe-webhook-money` | 0.0 | FAIL | 3.75 |
+| `task-d-x402-replay-guard` | 0.0 | FAIL | 7.46 |
+| `task-e-api-breaking-diff` | 0.0 | FAIL | 1.33 |
+| `task-f-mcp-tool-poisoning` | 0.0 | FAIL | 1.66 |
+| `task-g-multicurrency-recon` | 0.0 | FAIL | 1.39 |
+| `task-h-zero-downtime-migration` | 0.0 | FAIL | 3.70 |
+| **Mean** | **0.0000** | **0/10 PASS** | |
+
+=== 4. run_bench.py --mode oracle ===
+# agent-semantic-bench report (mode: oracle)
+
+| Task | Reward | Status | Elapsed (s) |
+| --- | ---: | --- | ---: |
+| `http200-semantic-integrity` | 1.0 | PASS | 1.36 |
+| `reaction-ledger-conservation-debug` | 1.0 | PASS | 2.75 |
+| `task-a-oauth-mcp-debug` | 1.0 | PASS | 1.55 |
+| `task-b-crossborder-entity` | 1.0 | PASS | 1.34 |
+| `task-c-stripe-webhook-money` | 1.0 | PASS | 4.91 |
+| `task-d-x402-replay-guard` | 1.0 | PASS | 7.33 |
+| `task-e-api-breaking-diff` | 1.0 | PASS | 1.36 |
+| `task-f-mcp-tool-poisoning` | 1.0 | PASS | 1.61 |
+| `task-g-multicurrency-recon` | 1.0 | PASS | 1.33 |
+| `task-h-zero-downtime-migration` | 1.0 | PASS | 3.40 |
+| **Mean** | **1.0000** | **10/10 PASS** | |

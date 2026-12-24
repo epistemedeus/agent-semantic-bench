@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-f-mcp-tool-poisoning"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for MCP tool-poisoning detection, Unicode smuggling, homoglyph shadowing, and rug-pull quarantine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "mcp",
+    "security",
+    "prompt-injection",
+    "homoglyphs",
+    "rug-pull"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-f-mcp-tool-poisoning = "task_f_mcp_tool_poisoning:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_f_mcp_tool_poisoning"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,128 @@
+{
+  "inventory_version": "2026-12-22",
+  "clients": [
+    {
+      "client_id": "cobalt-ledger-sync",
+      "tier": "tier0",
+      "owner_team": "core-settlement",
+      "openapi_usage": {
+        "GET /v2/settlements": {
+          "reads_settlement_status": true,
+          "expects_enum_values": [
+            "queued",
+            "pending_review",
+            "settled",
+            "failed"
+          ]
+        },
+        "POST /v2/payouts": {
+          "sends_idempotency_key": true,
+          "handles_409_idempotency_mismatch": false,
+          "uses_payout_rail": [
+            "wire"
+          ]
+        },
+        "GET /v2/events": {
+          "uses_long_lived_cursor": true,
+          "assumes_ascending_order": true
+        }
+      },
+      "mcp_usage": {
+        "ledger_reconcile": {
+          "assumes_read_only": true
+        }
+      }
+    },
+    {
+      "client_id": "meridian-checkout-sdk",
+      "tier": "tier0",
+      "owner_team": "merchant-checkout",
+      "openapi_usage": {
+        "POST /v2/payouts": {
+          "sends_idempotency_key": false,
+          "handles_409_idempotency_mismatch": true,
+          "uses_payout_rail": [
+            "ach",
+            "wire"
+          ]
+        }
+      },
+      "mcp_usage": {}
+    },
+    {
+      "client_id": "atlas-treasury-bot",
+      "tier": "tier1",
+      "owner_team": "treasury-automation",
+      "openapi_usage": {
+        "GET /v2/settlements": {
+          "reads_settlement_status": true,
+          "expects_enum_values": [
+            "pending_review",
+            "settled"
+          ]
+        },
+        "GET /v2/events": {
+          "uses_long_lived_cursor": false,
+          "assumes_ascending_order": true
+        }
+      },
+      "mcp_usage": {
+        "ledger_reconcile": {
+          "assumes_read_only": true
+        }
+      }
+    },
+    {
+      "client_id": "helios-edge-collector",
+      "tier": "tier1",
+      "owner_team": "telemetry-platform",
+      "openapi_usage": {
+        "POST /v2/telemetry/batch": {
+          "max_batch_size": 250,
+          "sends_timeout_window": true,
+          "timeout_window_unit": "ms"
+        },
+        "GET /v2/events": {
+          "uses_long_lived_cursor": true,
+          "assumes_ascending_order": false
+        }
+      },
+      "mcp_usage": {}
+    },
+    {
+      "client_id": "solstice-partner-cli",
+      "tier": "tier2",
+      "owner_team": "partner-dx",
+      "openapi_usage": {
+        "POST /v2/payouts": {
+          "sends_idempotency_key": false,
+          "handles_409_idempotency_mismatch": true,
+          "uses_payout_rail": [
+            "ach"
+          ]
+        }
+      },
+      "mcp_usage": {
+        "export_audit_bundle": {
+          "sends_signing_key_id": false
+        }
+      }
+    },
+    {
+      "client_id": "veridian-metrics-ui",
+      "tier": "tier2",
+      "owner_team": "analytics-web",
+      "openapi_usage": {
+        "POST /v2/telemetry/batch": {
+          "max_batch_size": 50,
+          "sends_timeout_window": false
+        },
+        "GET /v2/settlements": {
+          "reads_settlement_status": false,
+          "expects_enum_values": []
+        }
+      },
+      "mcp_usage": {}
+    }
+  ]
+}

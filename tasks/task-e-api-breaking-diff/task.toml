@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/api-mcp-semantic-breaking-diff"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "agentic-spec-diff-reasoning"
+difficulty = "hard"
+difficulty_explanation = "Multi-document OpenAPI 3.1, MCP tools/list, engineering changelog, and client usage inventory comparison for Helios Telemetry and Settlement API v2.4 to v2.5. Requires catching 8 breaking changes (including silent semantic regressions such as ms-to-s unit flip, pagination cursor TTL and sort order flip, MCP readOnlyHint/destructiveHint safety regression, and duplicate idempotency HTTP 200-to-409 error contract change), excluding 3 benign additive decoys, and computing deterministic affected clients and severities. Structural diff outputs pass validate_format.py while scoring 0.0 on the isolated hidden verifier."
+tags = ["non-swe", "agentic-reasoning", "openapi", "mcp", "breaking-changes", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

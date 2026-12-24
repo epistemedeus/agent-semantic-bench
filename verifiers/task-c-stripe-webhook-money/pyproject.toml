@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-c-stripe-webhook-money"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for billing webhook HMAC, concurrency idempotency, multi-currency precision, and partial-dispute ledger debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "webhooks",
+    "hmac",
+    "idempotency",
+    "ledger",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-c-stripe-webhook-money = "task_c_stripe_webhook_money:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_c_stripe_webhook_money"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

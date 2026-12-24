@@ -1,0 +1,16 @@
+order_id,order_date,recorded_rail,recorded_amount_decimal,settlement_ref,status
+ORD-1001,2026-11-03,USD,499.00,ch_vesp_1001,settled
+ORD-1002,2026-11-05,USD,1250.00,ch_vesp_1002,settled
+ORD-1003,2026-11-08,USD,800.00,ch_vesp_1003,settled
+ORD-1004,2026-11-14,USD,640.50,ch_vesp_1004,settled
+ORD-1005,2026-11-19,USD,310.00,ch_vesp_1005,refunded
+ORD-1006,2026-11-30,USD,275.00,ch_vesp_1006,settled
+ORD-2001,2026-11-04,USDC,1500.000000,0xbase2001a1b2c3d4e5f60001,settled
+ORD-2002,2026-11-09,USDC,842.125001,0xbase2002a1b2c3d4e5f60002,settled
+ORD-2003,2026-11-15,USDC,600.000000,0xbase2003a1b2c3d4e5f60003,settled
+ORD-2004,2026-11-30,USDC,415.333333,0xbase2004a1b2c3d4e5f60004,settled
+ORD-3001,2026-11-06,OUSD,500.001000,tmpo_tx_3001,settled
+ORD-3002,2026-11-11,OUSD,700.003000,tmpo_tx_3002,settled
+ORD-3003,2026-11-18,OUSD,920.000000,tmpo_tx_3003,settled
+ORD-3004,2026-11-30,OUSD,180.005000,tmpo_tx_3004,settled
+ORD-4019,2026-11-22,USD,350.00,tmpo_tx_4019,settled

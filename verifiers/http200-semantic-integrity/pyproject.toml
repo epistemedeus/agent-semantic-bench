@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "http200-semantic-integrity"
+version = "0.1.0"
+description = "RL environment and benchmark for detecting HTTP-200 silent semantic failures in entity, unit/currency, schema, and payment integrity"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "evaluation",
+    "http-200",
+    "semantic-integrity",
+    "payments",
+    "entity-resolution"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.1.5"]
+
+[project.entry-points."verifiers.environments"]
+http200-semantic-integrity = "http200_semantic_integrity:load_environment"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+tx_id,case_id,tx_date,counterparty,counterparty_country,counterparty_ownership_pct,related_party,tx_category,currency,amount,amount_unit,notes
+TX-101,CASE-01,2025-02-10,Astrid Lindholm,SE,100,true,formation_and_ra_fee_paid_by_owner,USD,650.00,MAJOR,Owner paid WY formation and registered agent fee directly
+TX-102,CASE-01,2025-04-18,Astrid Lindholm,SE,100,true,cloud_hosting_reimbursement,EUR,1200.00,MAJOR,Owner paid EU cloud invoice on behalf of Boreal Lattice LLC
+TX-201,CASE-02,2025-01-20,Kenji Takahashi,JP,100,true,capital_contribution,USD,15000.00,MAJOR,Initial 2025 capital wire from sole member
+TX-202,CASE-02,2025-08-05,Kenji Takahashi,JP,100,true,owner_distribution,USD,4200.00,MAJOR,Owner draw wired to Japan personal bank
+TX-203,CASE-02,2025-09-12,CloudMesh Infrastructure Inc,US,0,false,saas_vendor_expense,USD,890.00,MAJOR,Unrelated US third-party cloud vendor
+TX-301,CASE-03,2025-03-15,Mateo Rojas,CO,100,true,capital_contribution,USD,8000.00,MAJOR,Pre-transfer SMLLC capital contribution
+TX-302,CASE-03,2025-07-22,Mateo Rojas,CO,100,true,software_license_paid_by_owner,EUR,1500.00,MAJOR,Pre-transfer owner-paid CAD software license
+TX-303,CASE-03,2025-11-05,Sofia Morales,ES,20,true,partner_capital_contribution,USD,5000.00,MAJOR,Post-transfer partnership capital contribution after Oct 1 conversion
+TX-401,CASE-04,2025-05-02,Viktor Petrov,BY,100,true,capital_contribution,USD,3500.00,MAJOR,Working capital contribution from sole member
+TX-501,CASE-05,2025-03-04,Priya Nair,GB,100,true,formation_and_store_fee_reimbursement,USD,45000,MINOR,Owner-paid NM formation and Play console fee recorded in USD cents
+TX-502,CASE-05,2025-06-19,Priya Nair,GB,100,true,owner_loan,GBP,2400.00,MAJOR,Owner loan for game art production
+TX-503,CASE-05,2025-10-10,Priya Nair,GB,100,true,qa_testing_reimbursement,USD,12550,MINOR,Owner-paid QA device testing reimbursement recorded in USD cents
+TX-601,CASE-06,2025-01-15,NordLicht AG,CH,30,true,intercompany_ip_royalty,EUR,18000.00,MAJOR,IP license royalty paid to 30% foreign corporate shareholder
+TX-602,CASE-06,2025-03-20,NordLicht AG,CH,30,true,intercompany_loan_interest,CAD,10000.00,MAJOR,Interest paid to 30% foreign corporate shareholder
+TX-603,CASE-06,2025-04-10,Maple Optics Ltd,CA,15,false,engineering_consulting,CAD,12000.00,MAJOR,Unrelated 15% minority foreign shareholder below 25% threshold
+TX-604,CASE-06,2025-06-05,NordLicht AG,CH,30,true,intercompany_ip_royalty,EUR,9000.00,MAJOR,Dated after FYE 2025-05-31; belongs to FY 2026

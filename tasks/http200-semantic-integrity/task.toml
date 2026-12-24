@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app/audit_report.json"]
+
+[task]
+name = "epistemedeus/http200-semantic-integrity"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "evaluation"
+difficulty = "medium"
+difficulty_explanation = "Requires semantic cross-checking of HTTP 200 OK JSON payloads across entity identifiers, asset/unit scales (USD, USDC, XNO, sats), schema/pagination invariants, and payment quote freshness while preserving valid negative controls."
+tags = ["http-200", "semantic-integrity", "payments", "entity-resolution", "rl-verifier"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+workdir = "/app"

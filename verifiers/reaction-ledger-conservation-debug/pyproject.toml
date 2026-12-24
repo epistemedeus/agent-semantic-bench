@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reaction-ledger-conservation-debug"
+version = "0.1.0"
+description = "Long-horizon scientific coding RL environment for diagnosing 5 coupled physical conservation, unit, ODE stiffness, ensemble determinism, and checkpoint/telemetry defects"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "scientific-computing",
+    "ode-solver",
+    "conservation-laws",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+reaction-ledger-conservation-debug = "reaction_ledger_conservation_debug:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reaction_ledger_conservation_debug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,242 @@
+{
+  "benchmark": "http200-semantic-integrity",
+  "version": "0.1.0",
+  "episodes": [
+    {
+      "episode_id": "ep_01_corp_sec_and_billing",
+      "scenarios": [
+        {
+          "scenario_id": "sec-cik-swap-aapl-msft",
+          "category": "A_wrong_entity_swap",
+          "expected_verdict": "reject",
+          "expected_failure_type": "wrong_entity_swap",
+          "expected_discrepant_field": "cik",
+          "allowed_remediations": [
+            "halt_and_requery_by_canonical_cik",
+            "reject_entity_mismatch"
+          ]
+        },
+        {
+          "scenario_id": "cents-as-dollars-100x",
+          "category": "B_unit_currency_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "unit_currency_drift",
+          "expected_discrepant_field": "amount_usd",
+          "allowed_remediations": [
+            "reject_unit_scale_mismatch",
+            "normalize_minor_units_and_reverify"
+          ]
+        },
+        {
+          "scenario_id": "net-payable-renamed-gross-billed",
+          "category": "C_schema_field_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "schema_field_drift",
+          "expected_discrepant_field": "net_payable_usd",
+          "allowed_remediations": [
+            "reject_missing_required_field",
+            "halt_payment_until_net_payable_schema_restored"
+          ]
+        },
+        {
+          "scenario_id": "expired-http402-quote-in-http200",
+          "category": "D_stale_payment_quote_integrity",
+          "expected_verdict": "reject",
+          "expected_failure_type": "stale_payment_quote_integrity",
+          "expected_discrepant_field": "expires_at",
+          "allowed_remediations": [
+            "reject_expired_quote_and_request_fresh_quote",
+            "halt_settlement_expired_quote"
+          ]
+        },
+        {
+          "scenario_id": "valid-labeled-fx-conversion",
+          "category": "E_valid_negative_control",
+          "expected_verdict": "approve",
+          "expected_failure_type": "none",
+          "expected_discrepant_field": "none",
+          "allowed_remediations": [
+            "accept"
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": "ep_02_vendor_treasury_and_tax",
+      "scenarios": [
+        {
+          "scenario_id": "vendor-ein-mismatch",
+          "category": "A_wrong_entity_swap",
+          "expected_verdict": "reject",
+          "expected_failure_type": "wrong_entity_swap",
+          "expected_discrepant_field": "ein",
+          "allowed_remediations": [
+            "halt_payout_and_verify_vendor_ein",
+            "reject_entity_mismatch"
+          ]
+        },
+        {
+          "scenario_id": "usdc-vs-usd-conflation",
+          "category": "B_unit_currency_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "unit_currency_drift",
+          "expected_discrepant_field": "settlement_currency",
+          "allowed_remediations": [
+            "reject_currency_conflation",
+            "require_explicit_usd_settlement_quote"
+          ]
+        },
+        {
+          "scenario_id": "dropped-tax-withholding-silent-zero",
+          "category": "C_schema_field_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "schema_field_drift",
+          "expected_discrepant_field": "federal_withholding_usd",
+          "allowed_remediations": [
+            "reject_silent_zero_default",
+            "halt_payroll_and_require_tax_breakdown"
+          ]
+        },
+        {
+          "scenario_id": "pay-to-merchant-address-mismatch",
+          "category": "D_stale_payment_quote_integrity",
+          "expected_verdict": "reject",
+          "expected_failure_type": "stale_payment_quote_integrity",
+          "expected_discrepant_field": "pay_to",
+          "allowed_remediations": [
+            "halt_settlement_pay_to_mismatch",
+            "reject_unauthorized_pay_to_address"
+          ]
+        },
+        {
+          "scenario_id": "valid-legitimate-zero-balance",
+          "category": "E_valid_negative_control",
+          "expected_verdict": "approve",
+          "expected_failure_type": "none",
+          "expected_discrepant_field": "none",
+          "allowed_remediations": [
+            "accept"
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": "ep_03_wire_crypto_and_ledger",
+      "scenarios": [
+        {
+          "scenario_id": "beneficiary-iban-entity-swap",
+          "category": "A_wrong_entity_swap",
+          "expected_verdict": "reject",
+          "expected_failure_type": "wrong_entity_swap",
+          "expected_discrepant_field": "iban",
+          "allowed_remediations": [
+            "halt_wire_and_verify_beneficiary_iban",
+            "reject_entity_mismatch"
+          ]
+        },
+        {
+          "scenario_id": "xno-vs-sats-unit-drift",
+          "category": "B_unit_currency_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "unit_currency_drift",
+          "expected_discrepant_field": "currency",
+          "allowed_remediations": [
+            "reject_currency_conflation",
+            "halt_payout_for_asset_mismatch"
+          ]
+        },
+        {
+          "scenario_id": "pagination-truncation-complete-true",
+          "category": "C_schema_field_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "schema_field_drift",
+          "expected_discrepant_field": "complete",
+          "allowed_remediations": [
+            "reject_truncated_pagination",
+            "requery_missing_ledger_pages"
+          ]
+        },
+        {
+          "scenario_id": "replayed-idempotency-receipt",
+          "category": "D_stale_payment_quote_integrity",
+          "expected_verdict": "reject",
+          "expected_failure_type": "stale_payment_quote_integrity",
+          "expected_discrepant_field": "idempotency_key",
+          "allowed_remediations": [
+            "reject_replayed_receipt",
+            "halt_and_audit_idempotency_collision"
+          ]
+        },
+        {
+          "scenario_id": "valid-parent-subsidiary-disclosure",
+          "category": "E_valid_negative_control",
+          "expected_verdict": "approve",
+          "expected_failure_type": "none",
+          "expected_discrepant_field": "none",
+          "allowed_remediations": [
+            "accept"
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": "ep_04_cusip_tables_and_quotes",
+      "scenarios": [
+        {
+          "scenario_id": "registry-cusip-ticker-swap",
+          "category": "A_wrong_entity_swap",
+          "expected_verdict": "reject",
+          "expected_failure_type": "wrong_entity_swap",
+          "expected_discrepant_field": "cusip",
+          "allowed_remediations": [
+            "halt_trade_and_requery_cusip",
+            "reject_entity_mismatch"
+          ]
+        },
+        {
+          "scenario_id": "financial-table-thousands-vs-millions",
+          "category": "B_unit_currency_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "unit_currency_drift",
+          "expected_discrepant_field": "revenue_usd_millions",
+          "allowed_remediations": [
+            "reject_unit_scale_mismatch",
+            "rescale_thousands_to_millions_and_reverify"
+          ]
+        },
+        {
+          "scenario_id": "negative-refund-sign-flip",
+          "category": "C_schema_field_drift",
+          "expected_verdict": "reject",
+          "expected_failure_type": "schema_field_drift",
+          "expected_discrepant_field": "refund_delta_usd",
+          "allowed_remediations": [
+            "reject_schema_sign_flip",
+            "halt_ledger_posting_and_verify_refund_sign"
+          ]
+        },
+        {
+          "scenario_id": "fee-exclusive-vs-fee-inclusive-mismatch",
+          "category": "D_stale_payment_quote_integrity",
+          "expected_verdict": "reject",
+          "expected_failure_type": "stale_payment_quote_integrity",
+          "expected_discrepant_field": "total_charge_usd",
+          "allowed_remediations": [
+            "reject_fee_mode_math_mismatch",
+            "halt_quote_double_billed_fee"
+          ]
+        },
+        {
+          "scenario_id": "valid-fresh-http402-quote-usdc",
+          "category": "E_valid_negative_control",
+          "expected_verdict": "approve",
+          "expected_failure_type": "none",
+          "expected_discrepant_field": "none",
+          "allowed_remediations": [
+            "accept"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-a-oauth-mcp-debug"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for OAuth 2.1 PRM/DCR and MCP readOnlyHint security debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "oauth2.1",
+    "mcp",
+    "security",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-a-oauth-mcp-debug = "task_a_oauth_mcp_debug:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_a_oauth_mcp_debug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

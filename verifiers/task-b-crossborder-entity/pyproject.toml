@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-b-crossborder-entity"
+version = "0.1.0"
+description = "Anti-reward-hacking non-SWE agentic reasoning environment for cross-border US entity compliance (IRS Form 5472, Form 8832 75-day rule, mid-year conversions, IRC 7503 shifts, FX/unit normalization, and Stripe/Google Play payout eligibility)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "agentic-reasoning",
+    "compliance",
+    "irs-form-5472",
+    "non-swe"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-b-crossborder-entity = "task_b_crossborder_entity:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_b_crossborder_entity"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

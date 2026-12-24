@@ -1,0 +1,184 @@
+{
+  "benchmark_notice": "100% synthetic benchmark dataset for compliance reasoning; not legal or tax advice.",
+  "tax_cycle": "2025",
+  "entities": [
+    {
+      "case_id": "CASE-01",
+      "legal_name": "Boreal Lattice LLC",
+      "entity_type": "SMLLC",
+      "formation_state": "Wyoming",
+      "ein": "98-0000101",
+      "tax_year_start": "2025-01-01",
+      "tax_year_end": "2025-12-31",
+      "gross_revenue_usd": 0,
+      "has_us_bank_account": false,
+      "us_address_type": "REGISTERED_AGENT_ONLY",
+      "claimed_status": "Disregarded Entity (no revenue)",
+      "owners": [
+        {
+          "name": "Astrid Lindholm",
+          "residency_country": "SE",
+          "ownership_pct": 100,
+          "is_foreign": true,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": false,
+        "google_play_org": false
+      }
+    },
+    {
+      "case_id": "CASE-02",
+      "legal_name": "Kestrel Meridian LLC",
+      "entity_type": "SMLLC",
+      "formation_state": "Delaware",
+      "ein": "98-0000102",
+      "tax_year_start": "2025-01-01",
+      "tax_year_end": "2025-12-31",
+      "gross_revenue_usd": 84000,
+      "has_us_bank_account": true,
+      "us_bank_account_holder": "Kestrel Meridian LLC (US Entity Checking)",
+      "us_address_type": "PHYSICAL_US_OFFICE",
+      "us_operating_address": "401 Congress Ave, Suite 1540, Austin, TX 78701",
+      "claimed_status": "C-Corp (Form 8832 filed)",
+      "owners": [
+        {
+          "name": "Kenji Takahashi",
+          "residency_country": "JP",
+          "ownership_pct": 100,
+          "is_foreign": true,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": true,
+        "google_play_org": false
+      }
+    },
+    {
+      "case_id": "CASE-03",
+      "legal_name": "Solis Foundry LLC",
+      "entity_type": "SMLLC_AT_START_OF_YEAR",
+      "formation_state": "Wyoming",
+      "ein": "98-0000103",
+      "tax_year_start": "2025-01-01",
+      "tax_year_end": "2025-12-31",
+      "gross_revenue_usd": 42000,
+      "has_us_bank_account": true,
+      "us_address_type": "REGISTERED_AGENT_ONLY",
+      "claimed_status": "SMLLC (see correspondence for Q4 equity update)",
+      "owners_as_of_jan_1_2025": [
+        {
+          "name": "Mateo Rojas",
+          "residency_country": "CO",
+          "ownership_pct": 100,
+          "is_foreign": true,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": false,
+        "google_play_org": false
+      }
+    },
+    {
+      "case_id": "CASE-04",
+      "legal_name": "Vektor North LLC",
+      "entity_type": "SMLLC",
+      "formation_state": "Delaware",
+      "ein": "98-0000104",
+      "tax_year_start": "2025-01-01",
+      "tax_year_end": "2025-12-31",
+      "gross_revenue_usd": 19500,
+      "has_us_bank_account": true,
+      "us_bank_account_holder": "Vektor North LLC (US Fintech Settlement Account)",
+      "us_address_type": "REGISTERED_AGENT_ONLY",
+      "us_operating_address": "1209 Orange St, Wilmington, DE 19801 (Registered Agent)",
+      "claimed_status": "Disregarded Entity",
+      "owners": [
+        {
+          "name": "Viktor Petrov",
+          "residency_country": "BY",
+          "ownership_pct": 100,
+          "is_foreign": true,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": true,
+        "google_play_org": false
+      }
+    },
+    {
+      "case_id": "CASE-05",
+      "legal_name": "Nimbus Arcade LLC",
+      "entity_type": "SMLLC",
+      "formation_state": "New Mexico",
+      "ein": "98-0000105",
+      "tax_year_start": "2025-01-01",
+      "tax_year_end": "2025-12-31",
+      "gross_revenue_usd": 11200,
+      "has_us_bank_account": false,
+      "linked_payout_bank": "Barclays UK Personal Account (GBP, holder: Priya Nair)",
+      "us_address_type": "REGISTERED_AGENT_ONLY",
+      "claimed_status": "Disregarded Entity",
+      "owners": [
+        {
+          "name": "Priya Nair",
+          "residency_country": "GB",
+          "ownership_pct": 100,
+          "is_foreign": true,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": false,
+        "google_play_org": true
+      }
+    },
+    {
+      "case_id": "CASE-06",
+      "legal_name": "Helion Photonics Inc.",
+      "entity_type": "C_CORP",
+      "formation_state": "Delaware",
+      "ein": "98-0000106",
+      "tax_year_start": "2024-06-01",
+      "tax_year_end": "2025-05-31",
+      "gross_revenue_usd": 410000,
+      "has_us_bank_account": true,
+      "us_bank_account_holder": "Helion Photonics Inc. (US Commercial Checking)",
+      "us_address_type": "PHYSICAL_US_OFFICE",
+      "us_operating_address": "245 First St, Suite 1800, Cambridge, MA 02142",
+      "claimed_status": "Domestic C-Corporation (FYE May 31)",
+      "owners": [
+        {
+          "name": "NordLicht AG",
+          "residency_country": "CH",
+          "ownership_pct": 30,
+          "is_foreign": true,
+          "kyc_verified": true
+        },
+        {
+          "name": "Maple Optics Ltd",
+          "residency_country": "CA",
+          "ownership_pct": 15,
+          "is_foreign": true,
+          "related_to_other_owners": false,
+          "kyc_verified": true
+        },
+        {
+          "name": "US Founders Pool (3 US citizens)",
+          "residency_country": "US",
+          "ownership_pct": 55,
+          "is_foreign": false,
+          "kyc_verified": true
+        }
+      ],
+      "applications": {
+        "stripe_us": true,
+        "google_play_org": false
+      }
+    }
+  ]
+}

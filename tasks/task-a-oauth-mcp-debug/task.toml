@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/oauth-mcp-prm-dcr-security-debug"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-module Python OAuth 2.1 PRM/DCR + MCP JSON-RPC 2.0 server with 4 coupled security and RFC compliance defects across trailing-slash resource canonicalization (RFC 9728/8707), percent-encoded slash and traversal route confusion, RFC 6749 NQCHAR / Unicode zero-width scope smuggling, and server-side MCP readOnlyHint/destructiveHint authorization enforcement. Shallow smoke tests pass out of the box."
+tags = ["oauth2.1", "mcp", "security", "rfc9728", "rfc7591", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/nonse-01-ap-three-way-match"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "non-se-agentic-work"
+difficulty = "hard"
+target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
+difficulty_explanation = "Accounts Payable three-way match over a 35-day synthetic company corpus (ledger, POs, dock receipts, email, chat, vendor master, FX rates). Eleven open invoices hide coupled traps: dual price tolerance (percent AND extended USD cap), an informal buyer chat approval that is not a Controller amendment, a valid Controller-amended PO price, FOB destination damage versus FOB origin carrier claim, early-pay clock starting at the later of invoice and receipt dates plus an expired discount window, CAD to USD half-even rounding, a revision-suffix duplicate of a paid invoice, and a lookalike-domain unverified bank-change hold. A naive PO versus invoice total comparison passes well under 40 percent of checks."
+tags = ["accounts-payable", "three-way-match", "non-se", "agentic-work", "finance-operations", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

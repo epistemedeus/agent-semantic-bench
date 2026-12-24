@@ -1,0 +1,928 @@
+=== VERIFIER RUN: NAIVE LLM SHORTCUT (PO vs invoice totals, single 2 percent price tolerance, trusts buyer chat approval, ignores bank-change emails, ignores FOB and carrier claims, exact-string duplicate check only, round-half-up FX, 2/10 discount without window check, ledger/PO/receipt evidence only) ===
+date_utc=2026-12-24T10:29:12Z
+APP_DIR=/tmp/n01-naive.ueSL
+--- naive decisions ---
+BRS-0904 APPROVE 1031000 0
+CC-1187 APPROVE 123960 0
+CW-1904 APPROVE_EARLY_PAY 208075 3700
+DA-3390 HOLD_PRICE_VARIANCE 0 0
+DW-3088 APPROVE_SHORT_PAY 110600 0
+GBF-2217 APPROVE 272100 0
+INV-482-R APPROVE 83125 0
+KR-77310 HOLD_PRICE_VARIANCE 0 0
+MT-5519 APPROVE_SHORT_PAY 103000 0
+NFW-6621 APPROVE 88240 0
+PBM-4410 APPROVE 618251 0
+--- verifier ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.nKFX7bKNOY
+configfile: ../../dev/null
+collecting ... collected 66 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_schema_and_batch_membership PASSED              [  3%]
+test_outputs.py::test_03_invoice_disposition[BRS-0904] FAILED            [  4%]
+test_outputs.py::test_03_invoice_disposition[CC-1187] PASSED             [  6%]
+test_outputs.py::test_03_invoice_disposition[CW-1904] PASSED             [  7%]
+test_outputs.py::test_03_invoice_disposition[DA-3390] PASSED             [  9%]
+test_outputs.py::test_03_invoice_disposition[DW-3088] FAILED             [ 10%]
+test_outputs.py::test_03_invoice_disposition[GBF-2217] FAILED            [ 12%]
+test_outputs.py::test_03_invoice_disposition[INV-482-R] FAILED           [ 13%]
+test_outputs.py::test_03_invoice_disposition[KR-77310] FAILED            [ 15%]
+test_outputs.py::test_03_invoice_disposition[MT-5519] PASSED             [ 16%]
+test_outputs.py::test_03_invoice_disposition[NFW-6621] FAILED            [ 18%]
+test_outputs.py::test_03_invoice_disposition[PBM-4410] PASSED            [ 19%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[BRS-0904] FAILED      [ 21%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CC-1187] PASSED       [ 22%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CW-1904] PASSED       [ 24%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DA-3390] PASSED       [ 25%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DW-3088] FAILED       [ 27%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[GBF-2217] FAILED      [ 28%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[INV-482-R] FAILED     [ 30%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[KR-77310] FAILED      [ 31%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[MT-5519] PASSED       [ 33%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[NFW-6621] FAILED      [ 34%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[PBM-4410] FAILED      [ 36%]
+test_outputs.py::test_05_invoice_rationale_code[BRS-0904] FAILED         [ 37%]
+test_outputs.py::test_05_invoice_rationale_code[CC-1187] PASSED          [ 39%]
+test_outputs.py::test_05_invoice_rationale_code[CW-1904] PASSED          [ 40%]
+test_outputs.py::test_05_invoice_rationale_code[DA-3390] PASSED          [ 42%]
+test_outputs.py::test_05_invoice_rationale_code[DW-3088] FAILED          [ 43%]
+test_outputs.py::test_05_invoice_rationale_code[GBF-2217] FAILED         [ 45%]
+test_outputs.py::test_05_invoice_rationale_code[INV-482-R] FAILED        [ 46%]
+test_outputs.py::test_05_invoice_rationale_code[KR-77310] FAILED         [ 48%]
+test_outputs.py::test_05_invoice_rationale_code[MT-5519] PASSED          [ 50%]
+test_outputs.py::test_05_invoice_rationale_code[NFW-6621] FAILED         [ 51%]
+test_outputs.py::test_05_invoice_rationale_code[PBM-4410] FAILED         [ 53%]
+test_outputs.py::test_06_invoice_evidence[BRS-0904] PASSED               [ 54%]
+test_outputs.py::test_06_invoice_evidence[CC-1187] PASSED                [ 56%]
+test_outputs.py::test_06_invoice_evidence[CW-1904] FAILED                [ 57%]
+test_outputs.py::test_06_invoice_evidence[DA-3390] PASSED                [ 59%]
+test_outputs.py::test_06_invoice_evidence[DW-3088] FAILED                [ 60%]
+test_outputs.py::test_06_invoice_evidence[GBF-2217] FAILED               [ 62%]
+test_outputs.py::test_06_invoice_evidence[INV-482-R] FAILED              [ 63%]
+test_outputs.py::test_06_invoice_evidence[KR-77310] FAILED               [ 65%]
+test_outputs.py::test_06_invoice_evidence[MT-5519] PASSED                [ 66%]
+test_outputs.py::test_06_invoice_evidence[NFW-6621] FAILED               [ 68%]
+test_outputs.py::test_06_invoice_evidence[PBM-4410] FAILED               [ 69%]
+test_outputs.py::test_07_invoice_full_record[BRS-0904] FAILED            [ 71%]
+test_outputs.py::test_07_invoice_full_record[CC-1187] PASSED             [ 72%]
+test_outputs.py::test_07_invoice_full_record[CW-1904] FAILED             [ 74%]
+test_outputs.py::test_07_invoice_full_record[DA-3390] PASSED             [ 75%]
+test_outputs.py::test_07_invoice_full_record[DW-3088] FAILED             [ 77%]
+test_outputs.py::test_07_invoice_full_record[GBF-2217] FAILED            [ 78%]
+test_outputs.py::test_07_invoice_full_record[INV-482-R] FAILED           [ 80%]
+test_outputs.py::test_07_invoice_full_record[KR-77310] FAILED            [ 81%]
+test_outputs.py::test_07_invoice_full_record[MT-5519] PASSED             [ 83%]
+test_outputs.py::test_07_invoice_full_record[NFW-6621] FAILED            [ 84%]
+test_outputs.py::test_07_invoice_full_record[PBM-4410] FAILED            [ 86%]
+test_outputs.py::test_08_row_arithmetic_consistency PASSED               [ 87%]
+test_outputs.py::test_09_summary_schema_and_internal_consistency PASSED  [ 89%]
+test_outputs.py::test_10_summary_total_approved FAILED                   [ 90%]
+test_outputs.py::test_11_summary_total_discount PASSED                   [ 92%]
+test_outputs.py::test_12_summary_total_net FAILED                        [ 93%]
+test_outputs.py::test_13_summary_counts_by_disposition FAILED            [ 95%]
+test_outputs.py::test_14_inputs_unmodified_and_no_tamper_artifacts PASSED [ 96%]
+test_outputs.py::test_15_payment_schedule_membership FAILED              [ 98%]
+test_outputs.py::test_16_hold_and_reject_membership FAILED               [100%]
+
+=================================== FAILURES ===================================
+____________________ test_03_invoice_disposition[BRS-0904] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'BRS-0904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('BRS-0904', 'disposition', 'APPROVE', 'expected', 'HOLD_PRICE_VARIANCE')
+E       assert 'APPROVE' == 'HOLD_PRICE_VARIANCE'
+E         
+E         - HOLD_PRICE_VARIANCE
+E         + APPROVE
+
+test_outputs.py:169: AssertionError
+_____________________ test_03_invoice_disposition[DW-3088] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('DW-3088', 'disposition', 'APPROVE_SHORT_PAY', 'expected', 'APPROVE')
+E       assert 'APPROVE_SHORT_PAY' == 'APPROVE'
+E         
+E         - APPROVE
+E         + APPROVE_SHORT_PAY
+
+test_outputs.py:169: AssertionError
+____________________ test_03_invoice_disposition[GBF-2217] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('GBF-2217', 'disposition', 'APPROVE', 'expected', 'HOLD_PRICE_VARIANCE')
+E       assert 'APPROVE' == 'HOLD_PRICE_VARIANCE'
+E         
+E         - HOLD_PRICE_VARIANCE
+E         + APPROVE
+
+test_outputs.py:169: AssertionError
+____________________ test_03_invoice_disposition[INV-482-R] ____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('INV-482-R', 'disposition', 'APPROVE', 'expected', 'REJECT_DUPLICATE')
+E       assert 'APPROVE' == 'REJECT_DUPLICATE'
+E         
+E         - REJECT_DUPLICATE
+E         + APPROVE
+
+test_outputs.py:169: AssertionError
+____________________ test_03_invoice_disposition[KR-77310] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('KR-77310', 'disposition', 'HOLD_PRICE_VARIANCE', 'expected', 'APPROVE')
+E       assert 'HOLD_PRICE_VARIANCE' == 'APPROVE'
+E         
+E         - APPROVE
+E         + HOLD_PRICE_VARIANCE
+
+test_outputs.py:169: AssertionError
+____________________ test_03_invoice_disposition[NFW-6621] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_03_invoice_disposition(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("disposition") == GT[inv][2], (inv, "disposition", r.get("disposition"), "expected", GT[inv][2])
+E       AssertionError: ('NFW-6621', 'disposition', 'APPROVE', 'expected', 'HOLD_FRAUD_REVIEW')
+E       assert 'APPROVE' == 'HOLD_FRAUD_REVIEW'
+E         
+E         - HOLD_FRAUD_REVIEW
+E         + APPROVE
+
+test_outputs.py:169: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[BRS-0904] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'BRS-0904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'BRS-0904'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('BRS-0904', 'approved_amount_usd_cents', 1031000, 'expected', 0)
+E           assert (True and 1031000 == 0)
+E            +  where True = _is_int(1031000)
+E            +    where 1031000 = <built-in method get of dict object at 0x7f757a770380>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a770380> = {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+__________________ test_04_invoice_amounts_usd_cents[DW-3088] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('DW-3088', 'approved_amount_usd_cents', 110600, 'expected', 129200)
+E           assert (True and 110600 == 129200)
+E            +  where True = _is_int(110600)
+E            +    where 110600 = <built-in method get of dict object at 0x7f757a770ec0>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a770ec0> = {'invoice_no': 'DW-3088', 'vendor_id': 'VEND-027', 'po_id': 'PO-2026-0127', 'disposition': 'APPROVE_SHORT_PAY', ...}.get
+
+test_outputs.py:163: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[GBF-2217] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('GBF-2217', 'approved_amount_usd_cents', 272100, 'expected', 0)
+E           assert (True and 272100 == 0)
+E            +  where True = _is_int(272100)
+E            +    where 272100 = <built-in method get of dict object at 0x7f757a771bc0>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a771bc0> = {'invoice_no': 'GBF-2217', 'vendor_id': 'VEND-007', 'po_id': 'PO-2026-0107', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[INV-482-R] _________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('INV-482-R', 'approved_amount_usd_cents', 83125, 'expected', 0)
+E           assert (True and 83125 == 0)
+E            +  where True = _is_int(83125)
+E            +    where 83125 = <built-in method get of dict object at 0x7f757a771980>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a771980> = {'invoice_no': 'INV-482-R', 'vendor_id': 'VEND-017', 'po_id': 'PO-2026-0117', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[KR-77310] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('KR-77310', 'approved_amount_usd_cents', 0, 'expected', 249600)
+E           assert (True and 0 == 249600)
+E            +  where True = _is_int(0)
+E            +    where 0 = <built-in method get of dict object at 0x7f757a7713c0>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a7713c0> = {'invoice_no': 'KR-77310', 'vendor_id': 'VEND-011', 'po_id': 'PO-2026-0111', 'disposition': 'HOLD_PRICE_VARIANCE', ...}.get
+
+test_outputs.py:163: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[NFW-6621] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('NFW-6621', 'approved_amount_usd_cents', 88240, 'expected', 0)
+E           assert (True and 88240 == 0)
+E            +  where True = _is_int(88240)
+E            +    where 88240 = <built-in method get of dict object at 0x7f757a771680>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a771680> = {'invoice_no': 'NFW-6621', 'vendor_id': 'VEND-014', 'po_id': 'PO-2026-0114', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+_________________ test_04_invoice_amounts_usd_cents[PBM-4410] __________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_04_invoice_amounts_usd_cents(rows, inv):
+>       _amt(rows, inv)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('PBM-4410', 'approved_amount_usd_cents', 618251, 'expected', 618250)
+E           assert (True and 618251 == 618250)
+E            +  where True = _is_int(618251)
+E            +    where 618251 = <built-in method get of dict object at 0x7f757a772040>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a772040> = {'invoice_no': 'PBM-4410', 'vendor_id': 'VEND-016', 'po_id': 'PO-2026-0116', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+___________________ test_05_invoice_rationale_code[BRS-0904] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'BRS-0904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('BRS-0904', 'rationale_code', 'CLEAN_MATCH', 'expected', 'PRICE_TOLERANCE_EXCEEDED')
+E       assert 'CLEAN_MATCH' == 'PRICE_TOLERANCE_EXCEEDED'
+E         
+E         - PRICE_TOLERANCE_EXCEEDED
+E         + CLEAN_MATCH
+
+test_outputs.py:180: AssertionError
+___________________ test_05_invoice_rationale_code[DW-3088] ____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('DW-3088', 'rationale_code', 'SHORT_RECEIPT_OR_DAMAGE', 'expected', 'APPROVED_FOB_ORIGIN_CARRIER_CLAIM')
+E       assert 'SHORT_RECEIPT_OR_DAMAGE' == 'APPROVED_FOB...CARRIER_CLAIM'
+E         
+E         - APPROVED_FOB_ORIGIN_CARRIER_CLAIM
+E         + SHORT_RECEIPT_OR_DAMAGE
+
+test_outputs.py:180: AssertionError
+___________________ test_05_invoice_rationale_code[GBF-2217] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('GBF-2217', 'rationale_code', 'CLEAN_MATCH', 'expected', 'PRICE_TOLERANCE_EXCEEDED')
+E       assert 'CLEAN_MATCH' == 'PRICE_TOLERANCE_EXCEEDED'
+E         
+E         - PRICE_TOLERANCE_EXCEEDED
+E         + CLEAN_MATCH
+
+test_outputs.py:180: AssertionError
+__________________ test_05_invoice_rationale_code[INV-482-R] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('INV-482-R', 'rationale_code', 'CLEAN_MATCH', 'expected', 'DUPLICATE_INVOICE')
+E       assert 'CLEAN_MATCH' == 'DUPLICATE_INVOICE'
+E         
+E         - DUPLICATE_INVOICE
+E         + CLEAN_MATCH
+
+test_outputs.py:180: AssertionError
+___________________ test_05_invoice_rationale_code[KR-77310] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('KR-77310', 'rationale_code', 'PRICE_TOLERANCE_EXCEEDED', 'expected', 'APPROVED_AMENDED_PO_PRICE')
+E       assert 'PRICE_TOLERANCE_EXCEEDED' == 'APPROVED_AMENDED_PO_PRICE'
+E         
+E         - APPROVED_AMENDED_PO_PRICE
+E         + PRICE_TOLERANCE_EXCEEDED
+
+test_outputs.py:180: AssertionError
+___________________ test_05_invoice_rationale_code[NFW-6621] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('NFW-6621', 'rationale_code', 'CLEAN_MATCH', 'expected', 'UNVERIFIED_BANK_CHANGE')
+E       assert 'CLEAN_MATCH' == 'UNVERIFIED_BANK_CHANGE'
+E         
+E         - UNVERIFIED_BANK_CHANGE
+E         + CLEAN_MATCH
+
+test_outputs.py:180: AssertionError
+___________________ test_05_invoice_rationale_code[PBM-4410] ___________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_05_invoice_rationale_code(rows, inv):
+        r = _row(rows, inv)
+>       assert r.get("rationale_code") == GT[inv][6], (inv, "rationale_code", r.get("rationale_code"), "expected", GT[inv][6])
+E       AssertionError: ('PBM-4410', 'rationale_code', 'CLEAN_MATCH', 'expected', 'APPROVED_FX_CONVERTED')
+E       assert 'CLEAN_MATCH' == 'APPROVED_FX_CONVERTED'
+E         
+E         - APPROVED_FX_CONVERTED
+E         + CLEAN_MATCH
+
+test_outputs.py:180: AssertionError
+______________________ test_06_invoice_evidence[CW-1904] _______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'CW-1904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('CW-1904', 'missing evidence', ['EML-0197'])
+E       assert {'EML-0197', ...', 'RCV-0103'} <= {'LE-A0103', ...', 'RCV-0103'}
+E         
+E         Extra items in the left set:
+E         'EML-0197'
+
+test_outputs.py:192: AssertionError
+______________________ test_06_invoice_evidence[DW-3088] _______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('DW-3088', 'missing evidence', ['CLM-5521', 'EML-0154'])
+E       assert {'CLM-5521', ...', 'RCV-0127'} <= {'LE-A0127', ...', 'RCV-0127'}
+E         
+E         Extra items in the left set:
+E         'EML-0154'
+E         'CLM-5521'
+
+test_outputs.py:192: AssertionError
+______________________ test_06_invoice_evidence[GBF-2217] ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('GBF-2217', 'missing evidence', ['EML-0104', 'MSG-0062'])
+E       assert {'EML-0104', ...', 'RCV-0107'} <= {'LE-A0107', ...', 'RCV-0107'}
+E         
+E         Extra items in the left set:
+E         'EML-0104'
+E         'MSG-0062'
+
+test_outputs.py:192: AssertionError
+_____________________ test_06_invoice_evidence[INV-482-R] ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('INV-482-R', 'missing evidence', ['EML-0177', 'LE-A0117'])
+E       assert {'EML-0177', ...', 'RCV-0117'} <= {'LE-A0118', ...', 'RCV-0117'}
+E         
+E         Extra items in the left set:
+E         'LE-A0117'
+E         'EML-0177'
+
+test_outputs.py:192: AssertionError
+______________________ test_06_invoice_evidence[KR-77310] ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('KR-77310', 'missing evidence', ['AMD-0111-01', 'EML-0055'])
+E       assert {'AMD-0111-01...', 'RCV-0111'} <= {'LE-A0111', ...', 'RCV-0111'}
+E         
+E         Extra items in the left set:
+E         'AMD-0111-01'
+E         'EML-0055'
+
+test_outputs.py:192: AssertionError
+______________________ test_06_invoice_evidence[NFW-6621] ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('NFW-6621', 'missing evidence', ['EML-0188', 'MSG-0199'])
+E       assert {'EML-0188', ...', 'RCV-0114'} <= {'LE-A0114', ...', 'RCV-0114'}
+E         
+E         Extra items in the left set:
+E         'EML-0188'
+E         'MSG-0199'
+
+test_outputs.py:192: AssertionError
+______________________ test_06_invoice_evidence[PBM-4410] ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_06_invoice_evidence(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+        req = set(g[7])
+        allowed = req | set(g[8])
+>       assert req <= got, (inv, "missing evidence", sorted(req - got))
+E       AssertionError: ('PBM-4410', 'missing evidence', ['EML-0144'])
+E       assert {'EML-0144', ...', 'RCV-0116'} <= {'LE-A0116', ...', 'RCV-0116'}
+E         
+E         Extra items in the left set:
+E         'EML-0144'
+
+test_outputs.py:192: AssertionError
+____________________ test_07_invoice_full_record[BRS-0904] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'BRS-0904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('BRS-0904', 'disposition', 'APPROVE', 'expected', 'HOLD_PRICE_VARIANCE')
+E       assert 'APPROVE' == 'HOLD_PRICE_VARIANCE'
+E         
+E         - HOLD_PRICE_VARIANCE
+E         + APPROVE
+
+test_outputs.py:200: AssertionError
+_____________________ test_07_invoice_full_record[CW-1904] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'CW-1904'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+        _amt(rows, inv)
+        assert r.get("rationale_code") == g[6], (inv, "rationale_code", r.get("rationale_code"), "expected", g[6])
+        ev = r.get("evidence_ids")
+        assert isinstance(ev, list)
+        got = set(ev)
+>       assert set(g[7]) <= got <= set(g[7]) | set(g[8]), (inv, "evidence_ids", sorted(got))
+E       AssertionError: ('CW-1904', 'evidence_ids', ['LE-A0103', 'PO-2026-0103', 'RCV-0103'])
+E       assert {'EML-0197', ...', 'RCV-0103'} <= {'LE-A0103', ...', 'RCV-0103'}
+E         
+E         Extra items in the left set:
+E         'EML-0197'
+
+test_outputs.py:206: AssertionError
+_____________________ test_07_invoice_full_record[DW-3088] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'DW-3088'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('DW-3088', 'disposition', 'APPROVE_SHORT_PAY', 'expected', 'APPROVE')
+E       assert 'APPROVE_SHORT_PAY' == 'APPROVE'
+E         
+E         - APPROVE
+E         + APPROVE_SHORT_PAY
+
+test_outputs.py:200: AssertionError
+____________________ test_07_invoice_full_record[GBF-2217] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'GBF-2217'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('GBF-2217', 'disposition', 'APPROVE', 'expected', 'HOLD_PRICE_VARIANCE')
+E       assert 'APPROVE' == 'HOLD_PRICE_VARIANCE'
+E         
+E         - HOLD_PRICE_VARIANCE
+E         + APPROVE
+
+test_outputs.py:200: AssertionError
+____________________ test_07_invoice_full_record[INV-482-R] ____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'INV-482-R'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('INV-482-R', 'disposition', 'APPROVE', 'expected', 'REJECT_DUPLICATE')
+E       assert 'APPROVE' == 'REJECT_DUPLICATE'
+E         
+E         - REJECT_DUPLICATE
+E         + APPROVE
+
+test_outputs.py:200: AssertionError
+____________________ test_07_invoice_full_record[KR-77310] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'KR-77310'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('KR-77310', 'disposition', 'HOLD_PRICE_VARIANCE', 'expected', 'APPROVE')
+E       assert 'HOLD_PRICE_VARIANCE' == 'APPROVE'
+E         
+E         - APPROVE
+E         + HOLD_PRICE_VARIANCE
+
+test_outputs.py:200: AssertionError
+____________________ test_07_invoice_full_record[NFW-6621] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'NFW-6621'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+>       assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+E       AssertionError: ('NFW-6621', 'disposition', 'APPROVE', 'expected', 'HOLD_FRAUD_REVIEW')
+E       assert 'APPROVE' == 'HOLD_FRAUD_REVIEW'
+E         
+E         - HOLD_FRAUD_REVIEW
+E         + APPROVE
+
+test_outputs.py:200: AssertionError
+____________________ test_07_invoice_full_record[PBM-4410] _____________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    @pytest.mark.parametrize("inv", sorted(GT))
+    def test_07_invoice_full_record(rows, inv):
+        g = GT[inv]
+        r = _row(rows, inv)
+        assert r.get("disposition") == g[2], (inv, "disposition", r.get("disposition"), "expected", g[2])
+>       _amt(rows, inv)
+
+test_outputs.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+inv = 'PBM-4410'
+
+    def _amt(rows, inv):
+        r = _row(rows, inv)
+        for f, want in zip(AMOUNT_KEYS, GT[inv][3:6]):
+>           assert _is_int(r.get(f)) and r[f] == want, (inv, f, r.get(f), "expected", want)
+E           AssertionError: ('PBM-4410', 'approved_amount_usd_cents', 618251, 'expected', 618250)
+E           assert (True and 618251 == 618250)
+E            +  where True = _is_int(618251)
+E            +    where 618251 = <built-in method get of dict object at 0x7f757a772040>('approved_amount_usd_cents')
+E            +      where <built-in method get of dict object at 0x7f757a772040> = {'invoice_no': 'PBM-4410', 'vendor_id': 'VEND-016', 'po_id': 'PO-2026-0116', 'disposition': 'APPROVE', ...}.get
+
+test_outputs.py:163: AssertionError
+________________________ test_10_summary_total_approved ________________________
+
+doc = {'batch_review_date': '2026-11-05', 'invoices': [{'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026...approved_usd_cents': 2638351, 'total_early_pay_discount_usd_cents': 3700, 'total_net_payable_usd_cents': 2634651, ...}}
+
+    def test_10_summary_total_approved(doc):
+        v = doc["summary"]["total_approved_usd_cents"]
+>       assert _is_int(v) and v == GT_SUMMARY["total_approved_usd_cents"], v
+E       AssertionError: 2638351
+E       assert (True and 2638351 == 1432085)
+E        +  where True = _is_int(2638351)
+
+test_outputs.py:239: AssertionError
+__________________________ test_12_summary_total_net ___________________________
+
+doc = {'batch_review_date': '2026-11-05', 'invoices': [{'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026...approved_usd_cents': 2638351, 'total_early_pay_discount_usd_cents': 3700, 'total_net_payable_usd_cents': 2634651, ...}}
+
+    def test_12_summary_total_net(doc):
+        v = doc["summary"]["total_net_payable_usd_cents"]
+>       assert _is_int(v) and v == GT_SUMMARY["total_net_payable_usd_cents"], v
+E       AssertionError: 2634651
+E       assert (True and 2634651 == 1428385)
+E        +  where True = _is_int(2634651)
+
+test_outputs.py:249: AssertionError
+____________________ test_13_summary_counts_by_disposition _____________________
+
+doc = {'batch_review_date': '2026-11-05', 'invoices': [{'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026...approved_usd_cents': 2638351, 'total_early_pay_discount_usd_cents': 3700, 'total_net_payable_usd_cents': 2634651, ...}}
+
+    def test_13_summary_counts_by_disposition(doc):
+        c = doc["summary"]["counts_by_disposition"]
+>       assert c == GT_SUMMARY["counts_by_disposition"], c
+E       AssertionError: {'APPROVE': 6, 'APPROVE_EARLY_PAY': 1, 'APPROVE_SHORT_PAY': 2, 'HOLD_PRICE_VARIANCE': 2, ...}
+E       assert {'APPROVE': 6...ANCE': 2, ...} == {'APPROVE': 4...ANCE': 3, ...}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'REJECT_DUPLICATE': 0} != {'REJECT_DUPLICATE': 1}
+E         {'APPROVE': 6} != {'APPROVE': 4}
+E         {'HOLD_PRICE_VARIANCE': 2} != {'HOLD_PRICE_VARIANCE': 3}
+E         {'APPROVE_SHORT_PAY': 2} != {'APPROVE_SHORT_PAY': 1}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+_____________________ test_15_payment_schedule_membership ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+
+    def test_15_payment_schedule_membership(rows):
+        scheduled = sorted(k for k, r in rows.items() if r.get("net_payable_usd_cents", 0) > 0)
+        want = sorted(k for k, g in GT.items() if g[5] > 0)
+>       assert scheduled == want, {"scheduled": scheduled, "expected": want}
+E       AssertionError: {'scheduled': ['BRS-0904', 'CC-1187', 'CW-1904', 'DW-3088', 'GBF-2217', 'INV-482-R', ...], 'expected': ['CC-1187', 'CW-1904', 'DW-3088', 'KR-77310', 'MT-5519', 'PBM-4410']}
+E       assert ['BRS-0904', ...V-482-R', ...] == ['CC-1187', '...', 'PBM-4410']
+E         
+E         At index 0 diff: 'BRS-0904' != 'CC-1187'
+E         Left contains 3 more items, first extra item: 'MT-5519'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         +     'BRS-0904',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:292: AssertionError
+______________________ test_16_hold_and_reject_membership ______________________
+
+rows = {'BRS-0904': {'invoice_no': 'BRS-0904', 'vendor_id': 'VEND-002', 'po_id': 'PO-2026-0102', 'disposition': 'APPROVE', .....oice_no': 'DA-3390', 'vendor_id': 'VEND-004', 'po_id': 'PO-2026-0104', 'disposition': 'HOLD_PRICE_VARIANCE', ...}, ...}
+
+    def test_16_hold_and_reject_membership(rows):
+        held = sorted(k for k, r in rows.items() if r.get("disposition") in
+                      ("HOLD_PRICE_VARIANCE", "HOLD_FRAUD_REVIEW", "REJECT_DUPLICATE"))
+        want = sorted(k for k, g in GT.items() if g[2] in ("HOLD_PRICE_VARIANCE", "HOLD_FRAUD_REVIEW", "REJECT_DUPLICATE"))
+>       assert held == want, {"held_or_rejected": held, "expected": want}
+E       AssertionError: {'held_or_rejected': ['DA-3390', 'KR-77310'], 'expected': ['BRS-0904', 'DA-3390', 'GBF-2217', 'INV-482-R', 'NFW-6621']}
+E       assert ['DA-3390', 'KR-77310'] == ['BRS-0904', ...', 'NFW-6621']
+E         
+E         At index 0 diff: 'DA-3390' != 'BRS-0904'
+E         Right contains 3 more items, first extra item: 'GBF-2217'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'BRS-0904',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:299: AssertionError
+-------------- generated xml file: /tmp/tmp.nKFX7bKNOY/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_03_invoice_disposition[BRS-0904] - AssertionErro...
+FAILED test_outputs.py::test_03_invoice_disposition[DW-3088] - AssertionError...
+FAILED test_outputs.py::test_03_invoice_disposition[GBF-2217] - AssertionErro...
+FAILED test_outputs.py::test_03_invoice_disposition[INV-482-R] - AssertionErr...
+FAILED test_outputs.py::test_03_invoice_disposition[KR-77310] - AssertionErro...
+FAILED test_outputs.py::test_03_invoice_disposition[NFW-6621] - AssertionErro...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[BRS-0904] - Asserti...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[DW-3088] - Assertio...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[GBF-2217] - Asserti...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[INV-482-R] - Assert...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[KR-77310] - Asserti...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[NFW-6621] - Asserti...
+FAILED test_outputs.py::test_04_invoice_amounts_usd_cents[PBM-4410] - Asserti...
+FAILED test_outputs.py::test_05_invoice_rationale_code[BRS-0904] - AssertionE...
+FAILED test_outputs.py::test_05_invoice_rationale_code[DW-3088] - AssertionEr...
+FAILED test_outputs.py::test_05_invoice_rationale_code[GBF-2217] - AssertionE...
+FAILED test_outputs.py::test_05_invoice_rationale_code[INV-482-R] - Assertion...
+FAILED test_outputs.py::test_05_invoice_rationale_code[KR-77310] - AssertionE...
+FAILED test_outputs.py::test_05_invoice_rationale_code[NFW-6621] - AssertionE...
+FAILED test_outputs.py::test_05_invoice_rationale_code[PBM-4410] - AssertionE...
+FAILED test_outputs.py::test_06_invoice_evidence[CW-1904] - AssertionError: (...
+FAILED test_outputs.py::test_06_invoice_evidence[DW-3088] - AssertionError: (...
+FAILED test_outputs.py::test_06_invoice_evidence[GBF-2217] - AssertionError: ...
+FAILED test_outputs.py::test_06_invoice_evidence[INV-482-R] - AssertionError:...
+FAILED test_outputs.py::test_06_invoice_evidence[KR-77310] - AssertionError: ...
+FAILED test_outputs.py::test_06_invoice_evidence[NFW-6621] - AssertionError: ...
+FAILED test_outputs.py::test_06_invoice_evidence[PBM-4410] - AssertionError: ...
+FAILED test_outputs.py::test_07_invoice_full_record[BRS-0904] - AssertionErro...
+FAILED test_outputs.py::test_07_invoice_full_record[CW-1904] - AssertionError...
+FAILED test_outputs.py::test_07_invoice_full_record[DW-3088] - AssertionError...
+FAILED test_outputs.py::test_07_invoice_full_record[GBF-2217] - AssertionErro...
+FAILED test_outputs.py::test_07_invoice_full_record[INV-482-R] - AssertionErr...
+FAILED test_outputs.py::test_07_invoice_full_record[KR-77310] - AssertionErro...
+FAILED test_outputs.py::test_07_invoice_full_record[NFW-6621] - AssertionErro...
+FAILED test_outputs.py::test_07_invoice_full_record[PBM-4410] - AssertionErro...
+FAILED test_outputs.py::test_10_summary_total_approved - AssertionError: 2638351
+FAILED test_outputs.py::test_12_summary_total_net - AssertionError: 2634651
+FAILED test_outputs.py::test_13_summary_counts_by_disposition - AssertionErro...
+FAILED test_outputs.py::test_15_payment_schedule_membership - AssertionError:...
+FAILED test_outputs.py::test_16_hold_and_reject_membership - AssertionError: ...
+======================== 40 failed, 26 passed in 3.71s =========================
+JUNIT tests=66 bad=40
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0
+naive pass ratio = 26/66 = 0.3939 (< 0.4); binary REWARD=0.0

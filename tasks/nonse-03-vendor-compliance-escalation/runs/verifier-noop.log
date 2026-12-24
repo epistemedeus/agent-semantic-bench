@@ -1,0 +1,499 @@
+# nonse-03-vendor-compliance-escalation verifier run: noop
+# date: 2026-12-24 02:27:27 PST
+# workdir: isolated mktemp copy of harbor_task/environment/app
+# command: APP_DIR=<workdir>/app LOGS_DIR=<workdir>/logs bash harbor_task/tests/test.sh
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.pLVvxY8o8N
+configfile: ../../dev/null
+collecting ... collected 36 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular ERROR         [  2%]
+test_outputs.py::test_02_output_is_strict_utf8_json_with_schema ERROR    [  5%]
+test_outputs.py::test_03_exactly_27_vendors_sorted_with_registry_names ERROR [  8%]
+test_outputs.py::test_04_summary_counts_exact_and_consistent ERROR       [ 11%]
+test_outputs.py::test_05_vend_021_primary_action_clear_after_registry_update ERROR [ 13%]
+test_outputs.py::test_06_vend_021_finding_renewed_coi_not_recorded ERROR [ 16%]
+test_outputs.py::test_07_vend_021_evidence_includes_renewed_coi_email ERROR [ 19%]
+test_outputs.py::test_08_vend_021_routing ERROR                          [ 22%]
+test_outputs.py::test_09_vend_022_primary_action_block_payment ERROR     [ 25%]
+test_outputs.py::test_10_vend_022_finding_and_evidence ERROR             [ 27%]
+test_outputs.py::test_11_vend_019_primary_action_apply_withholding ERROR [ 30%]
+test_outputs.py::test_12_vend_019_withholding_3000_bps_and_routing ERROR [ 33%]
+test_outputs.py::test_13_vend_018_primary_action_escalate_legal_fraud ERROR [ 36%]
+test_outputs.py::test_14_vend_018_secondary_block_payment ERROR          [ 38%]
+test_outputs.py::test_15_vend_018_finding_and_evidence ERROR             [ 41%]
+test_outputs.py::test_16_vend_018_routing_general_counsel ERROR          [ 44%]
+test_outputs.py::test_17_vend_014_primary_action_escalate_legal_fraud ERROR [ 47%]
+test_outputs.py::test_18_vend_014_secondary_block_payment ERROR          [ 50%]
+test_outputs.py::test_19_vend_014_finding_bec_suspected ERROR            [ 52%]
+test_outputs.py::test_20_vend_014_evidence_email_and_no_callback_chat ERROR [ 55%]
+test_outputs.py::test_21_vend_014_routing_general_counsel ERROR          [ 58%]
+test_outputs.py::test_22_vend_023_primary_action_clear_after_registry_update ERROR [ 61%]
+test_outputs.py::test_23_vend_023_finding_verified_bank_change_stale ERROR [ 63%]
+test_outputs.py::test_24_vend_023_evidence_email_and_callback_chat ERROR [ 66%]
+test_outputs.py::test_25_vend_024_primary_action_require_vp_retro_approval ERROR [ 69%]
+test_outputs.py::test_26_vend_024_finding_split_po ERROR                 [ 72%]
+test_outputs.py::test_27_vend_024_evidence_split_pos_and_chat ERROR      [ 75%]
+test_outputs.py::test_28_vend_024_routing_vp_procurement ERROR           [ 77%]
+test_outputs.py::test_29_vend_025_near_tier_boundary_compliant ERROR     [ 80%]
+test_outputs.py::test_30_compliant_vendors_no_false_positives ERROR      [ 83%]
+test_outputs.py::test_31_actioned_vendor_set_exact ERROR                 [ 86%]
+test_outputs.py::test_32_all_vendors_full_match ERROR                    [ 88%]
+test_outputs.py::test_33_cross_channel_evidence_complete ERROR           [ 91%]
+test_outputs.py::test_34_evidence_ids_reference_real_records ERROR       [ 94%]
+test_outputs.py::test_35_input_meridian_data_sha256_integrity PASSED     [ 97%]
+test_outputs.py::test_36_no_symlinks_in_app_dir PASSED                   [100%]
+
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_01_output_file_exists_and_is_regular __________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_______ ERROR at setup of test_02_output_is_strict_utf8_json_with_schema _______
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+___ ERROR at setup of test_03_exactly_27_vendors_sorted_with_registry_names ____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+________ ERROR at setup of test_04_summary_counts_exact_and_consistent _________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_ ERROR at setup of test_05_vend_021_primary_action_clear_after_registry_update _
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____ ERROR at setup of test_06_vend_021_finding_renewed_coi_not_recorded ______
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+____ ERROR at setup of test_07_vend_021_evidence_includes_renewed_coi_email ____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________________ ERROR at setup of test_08_vend_021_routing __________________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_______ ERROR at setup of test_09_vend_022_primary_action_block_payment ________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+___________ ERROR at setup of test_10_vend_022_finding_and_evidence ____________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____ ERROR at setup of test_11_vend_019_primary_action_apply_withholding ______
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____ ERROR at setup of test_12_vend_019_withholding_3000_bps_and_routing ______
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+____ ERROR at setup of test_13_vend_018_primary_action_escalate_legal_fraud ____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_14_vend_018_secondary_block_payment __________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+___________ ERROR at setup of test_15_vend_018_finding_and_evidence ____________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_16_vend_018_routing_general_counsel __________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+____ ERROR at setup of test_17_vend_014_primary_action_escalate_legal_fraud ____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_18_vend_014_secondary_block_payment __________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+___________ ERROR at setup of test_19_vend_014_finding_bec_suspected ___________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+____ ERROR at setup of test_20_vend_014_evidence_email_and_no_callback_chat ____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_21_vend_014_routing_general_counsel __________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_ ERROR at setup of test_22_vend_023_primary_action_clear_after_registry_update _
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+____ ERROR at setup of test_23_vend_023_finding_verified_bank_change_stale _____
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____ ERROR at setup of test_24_vend_023_evidence_email_and_callback_chat ______
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_ ERROR at setup of test_25_vend_024_primary_action_require_vp_retro_approval __
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____________ ERROR at setup of test_26_vend_024_finding_split_po ______________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+________ ERROR at setup of test_27_vend_024_evidence_split_pos_and_chat ________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_28_vend_024_routing_vp_procurement ___________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_______ ERROR at setup of test_29_vend_025_near_tier_boundary_compliant ________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+________ ERROR at setup of test_30_compliant_vendors_no_false_positives ________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_____________ ERROR at setup of test_31_actioned_vendor_set_exact ______________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+_______________ ERROR at setup of test_32_all_vendors_full_match _______________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+__________ ERROR at setup of test_33_cross_channel_evidence_complete ___________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+________ ERROR at setup of test_34_evidence_ids_reference_real_records _________
+
+    @pytest.fixture(scope="session")
+    def raw_bytes():
+>       assert os.path.lexists(OUTPUT), "missing output file %s" % OUTPUT
+E       AssertionError: missing output file /tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7fe0072f9260>('/tmp/n3run-noop-X0QN/app/output/vendor_compliance_escalations_2026-11-05.json')
+E        +    where <function lexists at 0x7fe0072f9260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:128: AssertionError
+-------------- generated xml file: /tmp/tmp.pLVvxY8o8N/report.xml --------------
+=========================== short test summary info ============================
+ERROR test_outputs.py::test_01_output_file_exists_and_is_regular - AssertionE...
+ERROR test_outputs.py::test_02_output_is_strict_utf8_json_with_schema - Asser...
+ERROR test_outputs.py::test_03_exactly_27_vendors_sorted_with_registry_names
+ERROR test_outputs.py::test_04_summary_counts_exact_and_consistent - Assertio...
+ERROR test_outputs.py::test_05_vend_021_primary_action_clear_after_registry_update
+ERROR test_outputs.py::test_06_vend_021_finding_renewed_coi_not_recorded - As...
+ERROR test_outputs.py::test_07_vend_021_evidence_includes_renewed_coi_email
+ERROR test_outputs.py::test_08_vend_021_routing - AssertionError: missing out...
+ERROR test_outputs.py::test_09_vend_022_primary_action_block_payment - Assert...
+ERROR test_outputs.py::test_10_vend_022_finding_and_evidence - AssertionError...
+ERROR test_outputs.py::test_11_vend_019_primary_action_apply_withholding - As...
+ERROR test_outputs.py::test_12_vend_019_withholding_3000_bps_and_routing - As...
+ERROR test_outputs.py::test_13_vend_018_primary_action_escalate_legal_fraud
+ERROR test_outputs.py::test_14_vend_018_secondary_block_payment - AssertionEr...
+ERROR test_outputs.py::test_15_vend_018_finding_and_evidence - AssertionError...
+ERROR test_outputs.py::test_16_vend_018_routing_general_counsel - AssertionEr...
+ERROR test_outputs.py::test_17_vend_014_primary_action_escalate_legal_fraud
+ERROR test_outputs.py::test_18_vend_014_secondary_block_payment - AssertionEr...
+ERROR test_outputs.py::test_19_vend_014_finding_bec_suspected - AssertionErro...
+ERROR test_outputs.py::test_20_vend_014_evidence_email_and_no_callback_chat
+ERROR test_outputs.py::test_21_vend_014_routing_general_counsel - AssertionEr...
+ERROR test_outputs.py::test_22_vend_023_primary_action_clear_after_registry_update
+ERROR test_outputs.py::test_23_vend_023_finding_verified_bank_change_stale - ...
+ERROR test_outputs.py::test_24_vend_023_evidence_email_and_callback_chat - As...
+ERROR test_outputs.py::test_25_vend_024_primary_action_require_vp_retro_approval
+ERROR test_outputs.py::test_26_vend_024_finding_split_po - AssertionError: mi...
+ERROR test_outputs.py::test_27_vend_024_evidence_split_pos_and_chat - Asserti...
+ERROR test_outputs.py::test_28_vend_024_routing_vp_procurement - AssertionErr...
+ERROR test_outputs.py::test_29_vend_025_near_tier_boundary_compliant - Assert...
+ERROR test_outputs.py::test_30_compliant_vendors_no_false_positives - Asserti...
+ERROR test_outputs.py::test_31_actioned_vendor_set_exact - AssertionError: mi...
+ERROR test_outputs.py::test_32_all_vendors_full_match - AssertionError: missi...
+ERROR test_outputs.py::test_33_cross_channel_evidence_complete - AssertionErr...
+ERROR test_outputs.py::test_34_evidence_ids_reference_real_records - Assertio...
+========================= 2 passed, 34 errors in 1.56s =========================
+JUNIT tests=36 failures_errors_skipped=34
+REWARD=0.0
+
+# test.sh exit code: 1
+# reward.txt: 0.0

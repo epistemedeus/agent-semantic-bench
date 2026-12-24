@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonse-01-ap-three-way-match"
+version = "0.1.0"
+description = "Harbor 1.4 and verifiers environment for the Meridian AP three-way match non-SE agentic work task."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

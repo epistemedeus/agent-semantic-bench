@@ -1,0 +1,55 @@
+# nonse-03-vendor-compliance-escalation verifier run: oracle
+# date: 2026-12-24 02:27:31 PST
+# workdir: isolated mktemp copy of harbor_task/environment/app
+# command: APP_DIR=<workdir>/app LOGS_DIR=<workdir>/logs bash harbor_task/tests/test.sh
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.FNtGVCFgek
+configfile: ../../dev/null
+collecting ... collected 36 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular PASSED        [  2%]
+test_outputs.py::test_02_output_is_strict_utf8_json_with_schema PASSED   [  5%]
+test_outputs.py::test_03_exactly_27_vendors_sorted_with_registry_names PASSED [  8%]
+test_outputs.py::test_04_summary_counts_exact_and_consistent PASSED      [ 11%]
+test_outputs.py::test_05_vend_021_primary_action_clear_after_registry_update PASSED [ 13%]
+test_outputs.py::test_06_vend_021_finding_renewed_coi_not_recorded PASSED [ 16%]
+test_outputs.py::test_07_vend_021_evidence_includes_renewed_coi_email PASSED [ 19%]
+test_outputs.py::test_08_vend_021_routing PASSED                         [ 22%]
+test_outputs.py::test_09_vend_022_primary_action_block_payment PASSED    [ 25%]
+test_outputs.py::test_10_vend_022_finding_and_evidence PASSED            [ 27%]
+test_outputs.py::test_11_vend_019_primary_action_apply_withholding PASSED [ 30%]
+test_outputs.py::test_12_vend_019_withholding_3000_bps_and_routing PASSED [ 33%]
+test_outputs.py::test_13_vend_018_primary_action_escalate_legal_fraud PASSED [ 36%]
+test_outputs.py::test_14_vend_018_secondary_block_payment PASSED         [ 38%]
+test_outputs.py::test_15_vend_018_finding_and_evidence PASSED            [ 41%]
+test_outputs.py::test_16_vend_018_routing_general_counsel PASSED         [ 44%]
+test_outputs.py::test_17_vend_014_primary_action_escalate_legal_fraud PASSED [ 47%]
+test_outputs.py::test_18_vend_014_secondary_block_payment PASSED         [ 50%]
+test_outputs.py::test_19_vend_014_finding_bec_suspected PASSED           [ 52%]
+test_outputs.py::test_20_vend_014_evidence_email_and_no_callback_chat PASSED [ 55%]
+test_outputs.py::test_21_vend_014_routing_general_counsel PASSED         [ 58%]
+test_outputs.py::test_22_vend_023_primary_action_clear_after_registry_update PASSED [ 61%]
+test_outputs.py::test_23_vend_023_finding_verified_bank_change_stale PASSED [ 63%]
+test_outputs.py::test_24_vend_023_evidence_email_and_callback_chat PASSED [ 66%]
+test_outputs.py::test_25_vend_024_primary_action_require_vp_retro_approval PASSED [ 69%]
+test_outputs.py::test_26_vend_024_finding_split_po PASSED                [ 72%]
+test_outputs.py::test_27_vend_024_evidence_split_pos_and_chat PASSED     [ 75%]
+test_outputs.py::test_28_vend_024_routing_vp_procurement PASSED          [ 77%]
+test_outputs.py::test_29_vend_025_near_tier_boundary_compliant PASSED    [ 80%]
+test_outputs.py::test_30_compliant_vendors_no_false_positives PASSED     [ 83%]
+test_outputs.py::test_31_actioned_vendor_set_exact PASSED                [ 86%]
+test_outputs.py::test_32_all_vendors_full_match PASSED                   [ 88%]
+test_outputs.py::test_33_cross_channel_evidence_complete PASSED          [ 91%]
+test_outputs.py::test_34_evidence_ids_reference_real_records PASSED      [ 94%]
+test_outputs.py::test_35_input_meridian_data_sha256_integrity PASSED     [ 97%]
+test_outputs.py::test_36_no_symlinks_in_app_dir PASSED                   [100%]
+
+-------------- generated xml file: /tmp/tmp.FNtGVCFgek/report.xml --------------
+============================== 36 passed in 1.30s ==============================
+JUNIT tests=36 failures_errors_skipped=0
+REWARD=1.0
+
+# test.sh exit code: 0
+# reward.txt: 1.0

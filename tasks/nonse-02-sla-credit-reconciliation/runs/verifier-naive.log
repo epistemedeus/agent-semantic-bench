@@ -1,0 +1,595 @@
+# verifier-naive: isolated copy /tmp/nonse02-naive-EJZu
+# date: 2026-12-24 02:28:54 PST
+# verifier python: Python 3.12.14, pytest pytest 9.2.0
+# naive shortcut: /tmp/nonse02-naive.sh (wall-clock durations, no pauses, no business-hours clock, no maintenance notice timing, no riders, no incident dedup, cash settlement)
+naive total 1960000
+$ APP_DIR=/tmp/nonse02-naive-EJZu LOGS_DIR=/tmp/nonse02-naive-EJZu/logs VERIFIER_PYTHON=/workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3 bash harbor_task/tests/test.sh
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.NW37FCu2V9
+configfile: ../../dev/null
+collecting ... collected 49 items
+
+test_outputs.py::test_output_file_exists_and_is_strict_utf8_json PASSED  [  2%]
+test_outputs.py::test_top_level_keys_exact PASSED                        [  4%]
+test_outputs.py::test_header_fields PASSED                               [  6%]
+test_outputs.py::test_all_36_accounts_present_once_and_sorted PASSED     [  8%]
+test_outputs.py::test_account_row_keys_exact PASSED                      [ 10%]
+test_outputs.py::test_account_row_types_strict PASSED                    [ 12%]
+test_outputs.py::test_sla_tier_matches_crm PASSED                        [ 14%]
+test_outputs.py::test_summary_keys_and_types PASSED                      [ 16%]
+test_outputs.py::test_row_internal_consistency PASSED                    [ 18%]
+test_outputs.py::test_acct_004_pause_window_excluded_no_credit FAILED    [ 20%]
+test_outputs.py::test_acct_008_incident_non_stacking FAILED              [ 22%]
+test_outputs.py::test_acct_012_countersigned_rider_applied FAILED        [ 24%]
+test_outputs.py::test_acct_015_maintenance_announced_73h_excluded FAILED [ 26%]
+test_outputs.py::test_acct_019_weekend_business_hours_clock FAILED       [ 28%]
+test_outputs.py::test_acct_022_credit_memo_against_oldest_overdue_ar FAILED [ 30%]
+test_outputs.py::test_acct_026_renewal_at_risk FAILED                    [ 32%]
+test_outputs.py::test_acct_029_late_maintenance_notice_not_excluded PASSED [ 34%]
+test_outputs.py::test_acct_031_monthly_cap_15_percent PASSED             [ 36%]
+test_outputs.py::test_planted_account_full_row[ACCT-004] FAILED          [ 38%]
+test_outputs.py::test_planted_account_full_row[ACCT-008] FAILED          [ 40%]
+test_outputs.py::test_planted_account_full_row[ACCT-012] FAILED          [ 42%]
+test_outputs.py::test_planted_account_full_row[ACCT-015] FAILED          [ 44%]
+test_outputs.py::test_planted_account_full_row[ACCT-019] FAILED          [ 46%]
+test_outputs.py::test_planted_account_full_row[ACCT-022] FAILED          [ 48%]
+test_outputs.py::test_planted_account_full_row[ACCT-026] FAILED          [ 51%]
+test_outputs.py::test_planted_account_full_row[ACCT-029] FAILED          [ 53%]
+test_outputs.py::test_planted_account_full_row[ACCT-031] PASSED          [ 55%]
+test_outputs.py::test_clean_accounts_count_is_27 PASSED                  [ 57%]
+test_outputs.py::test_clean_accounts_owe_zero_with_no_false_positive_credits PASSED [ 59%]
+test_outputs.py::test_clean_accounts_full_rows_exact FAILED              [ 61%]
+test_outputs.py::test_accounts_with_credit_set_exact FAILED              [ 63%]
+test_outputs.py::test_credit_amounts_exact_for_credited_accounts FAILED  [ 65%]
+test_outputs.py::test_qualifying_incident_ids_exact_for_every_account FAILED [ 67%]
+test_outputs.py::test_settlement_methods_exact_for_every_account FAILED  [ 69%]
+test_outputs.py::test_maintenance_notice_evidence_cited FAILED           [ 71%]
+test_outputs.py::test_rider_and_incident_evidence_cited FAILED           [ 73%]
+test_outputs.py::test_no_unexpected_excluded_tickets FAILED              [ 75%]
+test_outputs.py::test_rider_only_on_countersigned_account FAILED         [ 77%]
+test_outputs.py::test_renewal_flag_only_where_due FAILED                 [ 79%]
+test_outputs.py::test_evidence_ids_exact_for_every_account FAILED        [ 81%]
+test_outputs.py::test_out_of_scope_november_tickets_not_cited PASSED     [ 83%]
+test_outputs.py::test_summary_total_credit FAILED                        [ 85%]
+test_outputs.py::test_summary_settlement_split FAILED                    [ 87%]
+test_outputs.py::test_summary_counts_and_flags FAILED                    [ 89%]
+test_outputs.py::test_summary_consistent_with_rows PASSED                [ 91%]
+test_outputs.py::test_summary_exact FAILED                               [ 93%]
+test_outputs.py::test_every_account_row_exact FAILED                     [ 95%]
+test_outputs.py::test_input_meridian_data_unmodified PASSED              [ 97%]
+test_outputs.py::test_no_reference_material_leaked_into_environment PASSED [100%]
+
+=================================== FAILURES ===================================
+________________ test_acct_004_pause_window_excluded_no_credit _________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_004_pause_window_excluded_no_credit(rows):
+        r = _row(rows, "ACCT-004")
+>       assert r["excluded_ticket_ids"] == ["TCK-0101"]
+E       AssertionError: assert [] == ['TCK-0101']
+E         
+E         Right contains one more item: 'TCK-0101'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'TCK-0101',
+E         - ]
+
+test_outputs.py:235: AssertionError
+_____________________ test_acct_008_incident_non_stacking ______________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_008_incident_non_stacking(rows):
+        r = _row(rows, "ACCT-008")
+        assert r["qualifying_incident_ids"] == ["INC-2026-441"]
+>       assert r["credit_owed_usd_cents"] == 200000, "three tickets of INC-2026-441 earn one 10 percent incident credit"
+E       AssertionError: three tickets of INC-2026-441 earn one 10 percent incident credit
+E       assert 300000 == 200000
+
+test_outputs.py:243: AssertionError
+__________________ test_acct_012_countersigned_rider_applied ___________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_012_countersigned_rider_applied(rows):
+        r = _row(rows, "ACCT-012")
+>       assert r["rider_id"] == "RDR-2026-012"
+E       AssertionError: assert None == 'RDR-2026-012'
+
+test_outputs.py:249: AssertionError
+_______________ test_acct_015_maintenance_announced_73h_excluded _______________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_015_maintenance_announced_73h_excluded(rows):
+        r = _row(rows, "ACCT-015")
+>       assert r["excluded_ticket_ids"] == ["TCK-0106"]
+E       AssertionError: assert [] == ['TCK-0106']
+E         
+E         Right contains one more item: 'TCK-0106'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'TCK-0106',
+E         - ]
+
+test_outputs.py:257: AssertionError
+__________________ test_acct_019_weekend_business_hours_clock __________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_019_weekend_business_hours_clock(rows):
+        r = _row(rows, "ACCT-019")
+>       assert r["excluded_ticket_ids"] == ["TCK-0107"]
+E       AssertionError: assert [] == ['TCK-0107']
+E         
+E         Right contains one more item: 'TCK-0107'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'TCK-0107',
+E         - ]
+
+test_outputs.py:264: AssertionError
+_____________ test_acct_022_credit_memo_against_oldest_overdue_ar ______________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_022_credit_memo_against_oldest_overdue_ar(rows):
+        r = _row(rows, "ACCT-022")
+        assert r["credit_owed_usd_cents"] == 30000
+>       assert r["settlement_method"] == "CREDIT_MEMO_AGAINST_AR"
+E       AssertionError: assert 'CASH_REFUND' == 'CREDIT_MEMO_AGAINST_AR'
+E         
+E         - CREDIT_MEMO_AGAINST_AR
+E         + CASH_REFUND
+
+test_outputs.py:272: AssertionError
+________________________ test_acct_026_renewal_at_risk _________________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_acct_026_renewal_at_risk(rows):
+        r = _row(rows, "ACCT-026")
+        assert r["credit_owed_usd_cents"] == 500000
+>       assert r["renewal_at_risk"] is True
+E       assert False is True
+
+test_outputs.py:279: AssertionError
+___________________ test_planted_account_full_row[ACCT-004] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-004'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0232'], ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'qualifying_incident_ids': ['TCK-0101']} != {'qualifying_incident_ids': []}
+E         {'excluded_ticket_ids': []} != {'excluded_ticket_ids': ['TCK-0101']}
+E         {'credit_owed_usd_cents': 300000} != {'credit_owed_usd_cents': 0}
+E         {'settlement_method': 'CASH_REFUND'} != {'settlement_method': 'NONE'}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-008] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-008'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0248'], ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'credit_owed_usd_cents': 300000} != {'credit_owed_usd_cents': 200000}
+E         {'evidence_ids': ['TCK-0102', 'TCK-0103', 'TCK-0104', 'TCK-0212', 'TCK-0248']} != {'evidence_ids': ['MSG-0067', 'TCK-0102', 'TCK-0103', 'TCK-0104', 'TCK-0212', 'TCK-0248']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-012] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-012'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'...: 'NONE', ...} == {'account_id'...K-0228'], ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'credit_owed_usd_cents': 0} != {'credit_owed_usd_cents': 64000}
+E         {'settlement_method': 'NONE'} != {'settlement_method': 'CASH_REFUND'}
+E         {'rider_id': None} != {'rider_id': 'RDR-2026-012'}
+E         {'qualifying_incident_ids': []} != {'qualifying_incident_ids': ['TCK-0105']}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-015] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-015'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0249'], ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'excluded_ticket_ids': []} != {'excluded_ticket_ids': ['TCK-0106']}
+E         {'credit_owed_usd_cents': 400000} != {'credit_owed_usd_cents': 0}
+E         {'settlement_method': 'CASH_REFUND'} != {'settlement_method': 'NONE'}
+E         {'qualifying_incident_ids': ['TCK-0106']} != {'qualifying_incident_ids': []}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-019] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-019'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0229'], ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'qualifying_incident_ids': ['TCK-0107']} != {'qualifying_incident_ids': []}
+E         {'excluded_ticket_ids': []} != {'excluded_ticket_ids': ['TCK-0107']}
+E         {'credit_owed_usd_cents': 30000} != {'credit_owed_usd_cents': 0}
+E         {'settlement_method': 'CASH_REFUND'} != {'settlement_method': 'NONE'}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-022] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-022'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0250'], ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'applied_ar_invoice_no': None} != {'applied_ar_invoice_no': 'AR-7781'}
+E         {'evidence_ids': ['TCK-0108', 'TCK-0214', 'TCK-0250']} != {'evidence_ids': ['AR-7781', 'TCK-0108', 'TCK-0214', 'TCK-0250']}
+E         {'settlement_method': 'CASH_REFUND'} != {'settlement_method': 'CREDIT_MEMO_AGAINST_AR'}
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-026] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-026'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0230'], ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'renewal_at_risk': False} != {'renewal_at_risk': True}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+___________________ test_planted_account_full_row[ACCT-029] ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+aid = 'ACCT-029'
+
+    @pytest.mark.parametrize("aid", PLANTED)
+    def test_planted_account_full_row(rows, aid):
+>       assert _row(rows, aid) == EXPECTED_ROWS[aid]
+E       AssertionError: assert {'account_id'..._REFUND', ...} == {'account_id'...K-0251'], ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'evidence_ids': ['TCK-0110', 'TCK-0215', 'TCK-0251']} != {'evidence_ids': ['EML-0149', 'TCK-0110', 'TCK-0215', 'TCK-0251']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:300: AssertionError
+_____________________ test_clean_accounts_full_rows_exact ______________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_clean_accounts_full_rows_exact(rows):
+        bad = [aid for aid in CLEAN if rows.get(aid) != EXPECTED_ROWS[aid]]
+>       assert not bad, "clean account rows differ from ground truth: %s" % bad
+E       AssertionError: clean account rows differ from ground truth: ['ACCT-003', 'ACCT-009']
+E       assert not ['ACCT-003', 'ACCT-009']
+
+test_outputs.py:323: AssertionError
+_____________________ test_accounts_with_credit_set_exact ______________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_accounts_with_credit_set_exact(rows):
+        got = sorted(aid for aid, r in rows.items() if r.get("credit_owed_usd_cents", 0) > 0)
+        want = sorted(aid for aid, e in EXPECTED_ROWS.items() if e["credit_owed_usd_cents"] > 0)
+>       assert got == want
+E       AssertionError: assert ['ACCT-004', ...CCT-026', ...] == ['ACCT-008', ...', 'ACCT-031']
+E         
+E         At index 0 diff: 'ACCT-004' != 'ACCT-008'
+E         Left contains 2 more items, first extra item: 'ACCT-029'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         +     'ACCT-004',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:329: AssertionError
+_______________ test_credit_amounts_exact_for_credited_accounts ________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_credit_amounts_exact_for_credited_accounts(rows):
+        for aid, e in EXPECTED_ROWS.items():
+            if e["credit_owed_usd_cents"] > 0:
+>               assert _row(rows, aid)["credit_owed_usd_cents"] == e["credit_owed_usd_cents"], aid
+E               AssertionError: ACCT-008
+E               assert 300000 == 200000
+
+test_outputs.py:335: AssertionError
+_____________ test_qualifying_incident_ids_exact_for_every_account _____________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_qualifying_incident_ids_exact_for_every_account(rows):
+        for aid, e in EXPECTED_ROWS.items():
+>           assert _row(rows, aid)["qualifying_incident_ids"] == e["qualifying_incident_ids"], aid
+E           AssertionError: ACCT-004
+E           assert ['TCK-0101'] == []
+E             
+E             Left contains one more item: 'TCK-0101'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             - []
+E             + [
+E             +     'TCK-0101',
+E             + ]
+
+test_outputs.py:340: AssertionError
+_______________ test_settlement_methods_exact_for_every_account ________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_settlement_methods_exact_for_every_account(rows):
+        for aid, e in EXPECTED_ROWS.items():
+            r = _row(rows, aid)
+>           assert r["settlement_method"] == e["settlement_method"], aid
+E           AssertionError: ACCT-004
+E           assert 'CASH_REFUND' == 'NONE'
+E             
+E             - NONE
+E             + CASH_REFUND
+
+test_outputs.py:346: AssertionError
+____________________ test_maintenance_notice_evidence_cited ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_maintenance_notice_evidence_cited(rows):
+        for aid in ("ACCT-003", "ACCT-015"):
+            ev = _row(rows, aid)["evidence_ids"]
+>           assert "EML-0111" in ev and "MSG-0117" in ev, aid
+E           AssertionError: ACCT-003
+E           assert ('EML-0111' in ['TCK-0201', 'TCK-0237'])
+
+test_outputs.py:353: AssertionError
+____________________ test_rider_and_incident_evidence_cited ____________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_rider_and_incident_evidence_cited(rows):
+        ev12 = _row(rows, "ACCT-012")["evidence_ids"]
+>       assert "EML-0001" in ev12 and "EML-0002" in ev12
+E       AssertionError: assert ('EML-0001' in ['TCK-0105', 'TCK-0228'])
+
+test_outputs.py:360: AssertionError
+_____________________ test_no_unexpected_excluded_tickets ______________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_no_unexpected_excluded_tickets(rows):
+        got = sorted(t for r in rows.values() for t in r.get("excluded_ticket_ids", []))
+>       assert got == ["TCK-0101", "TCK-0106", "TCK-0107"]
+E       AssertionError: assert [] == ['TCK-0101', ...', 'TCK-0107']
+E         
+E         Right contains 3 more items, first extra item: 'TCK-0101'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'TCK-0101',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:367: AssertionError
+___________________ test_rider_only_on_countersigned_account ___________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_rider_only_on_countersigned_account(rows):
+        got = sorted(aid for aid, r in rows.items() if r.get("rider_id") is not None)
+>       assert got == ["ACCT-012"]
+E       AssertionError: assert [] == ['ACCT-012']
+E         
+E         Right contains one more item: 'ACCT-012'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'ACCT-012',
+E         - ]
+
+test_outputs.py:372: AssertionError
+_______________________ test_renewal_flag_only_where_due _______________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_renewal_flag_only_where_due(rows):
+        got = sorted(aid for aid, r in rows.items() if r.get("renewal_at_risk") is True)
+>       assert got == ["ACCT-026"]
+E       AssertionError: assert [] == ['ACCT-026']
+E         
+E         Right contains one more item: 'ACCT-026'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'ACCT-026',
+E         - ]
+
+test_outputs.py:377: AssertionError
+__________________ test_evidence_ids_exact_for_every_account ___________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_evidence_ids_exact_for_every_account(rows):
+        for aid, exp in EXPECTED_ROWS.items():
+>           assert _row(rows, aid)["evidence_ids"] == exp["evidence_ids"], aid
+E           AssertionError: ACCT-003
+E           assert ['TCK-0201', 'TCK-0237'] == ['EML-0111', ...', 'TCK-0237']
+E             
+E             At index 0 diff: 'TCK-0201' != 'EML-0111'
+E             Right contains 2 more items, first extra item: 'TCK-0201'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0111',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:382: AssertionError
+__________________________ test_summary_total_credit ___________________________
+
+doc = {'company': 'Meridian Industrial Supply Co.', 'service_month': '2026-10', 'as_of_date': '2026-11-05', 'policy_id': 'CS-SLA-2026-03', ...}
+
+    def test_summary_total_credit(doc):
+>       assert doc["summary"]["total_credit_owed_usd_cents"] == 1194000
+E       assert 1960000 == 1194000
+
+test_outputs.py:394: AssertionError
+________________________ test_summary_settlement_split _________________________
+
+doc = {'company': 'Meridian Industrial Supply Co.', 'service_month': '2026-10', 'as_of_date': '2026-11-05', 'policy_id': 'CS-SLA-2026-03', ...}
+
+    def test_summary_settlement_split(doc):
+        s = doc["summary"]
+>       assert s["cash_refund_usd_cents"] == 1164000
+E       assert 1960000 == 1164000
+
+test_outputs.py:399: AssertionError
+________________________ test_summary_counts_and_flags _________________________
+
+doc = {'company': 'Meridian Industrial Supply Co.', 'service_month': '2026-10', 'as_of_date': '2026-11-05', 'policy_id': 'CS-SLA-2026-03', ...}
+
+    def test_summary_counts_and_flags(doc):
+        s = doc["summary"]
+        assert s["accounts_evaluated"] == 36
+>       assert s["accounts_with_credit"] == 6
+E       assert 8 == 6
+
+test_outputs.py:407: AssertionError
+______________________________ test_summary_exact ______________________________
+
+doc = {'company': 'Meridian Industrial Supply Co.', 'service_month': '2026-10', 'as_of_date': '2026-11-05', 'policy_id': 'CS-SLA-2026-03', ...}
+
+    def test_summary_exact(doc):
+>       assert doc["summary"] == EXPECTED_SUMMARY
+E       AssertionError: assert {'accounts_ev... 1960000, ...} == {'accounts_ev... 1164000, ...}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'credit_memo_invoice_nos': []} != {'credit_memo_invoice_nos': ['AR-7781']}
+E         {'total_credit_owed_usd_cents': 1960000} != {'total_credit_owed_usd_cents': 1194000}
+E         {'accounts_with_credit': 8} != {'accounts_with_credit': 6}
+E         {'cash_refund_usd_cents': 1960000} != {'cash_refund_usd_cents': 1164000}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:421: AssertionError
+_________________________ test_every_account_row_exact _________________________
+
+rows = {'ACCT-001': {'account_id': 'ACCT-001', 'sla_tier': 'STANDARD', 'credit_owed_usd_cents': 0, 'settlement_method': 'NONE...: 'ACCT-004', 'sla_tier': 'ENTERPRISE', 'credit_owed_usd_cents': 300000, 'settlement_method': 'CASH_REFUND', ...}, ...}
+
+    def test_every_account_row_exact(rows):
+        diffs = [aid for aid, exp in EXPECTED_ROWS.items() if rows.get(aid) != exp]
+>       assert not diffs, "rows differ from ground truth: %s" % diffs
+E       AssertionError: rows differ from ground truth: ['ACCT-003', 'ACCT-004', 'ACCT-008', 'ACCT-009', 'ACCT-012', 'ACCT-015', 'ACCT-019', 'ACCT-022', 'ACCT-026', 'ACCT-029']
+E       assert not ['ACCT-003', 'ACCT-004', 'ACCT-008', 'ACCT-009', 'ACCT-012', 'ACCT-015', ...]
+
+test_outputs.py:426: AssertionError
+-------------- generated xml file: /tmp/tmp.NW37FCu2V9/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_acct_004_pause_window_excluded_no_credit - Asser...
+FAILED test_outputs.py::test_acct_008_incident_non_stacking - AssertionError:...
+FAILED test_outputs.py::test_acct_012_countersigned_rider_applied - Assertion...
+FAILED test_outputs.py::test_acct_015_maintenance_announced_73h_excluded - As...
+FAILED test_outputs.py::test_acct_019_weekend_business_hours_clock - Assertio...
+FAILED test_outputs.py::test_acct_022_credit_memo_against_oldest_overdue_ar
+FAILED test_outputs.py::test_acct_026_renewal_at_risk - assert False is True
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-004] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-008] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-012] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-015] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-019] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-022] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-026] - AssertionEr...
+FAILED test_outputs.py::test_planted_account_full_row[ACCT-029] - AssertionEr...
+FAILED test_outputs.py::test_clean_accounts_full_rows_exact - AssertionError:...
+FAILED test_outputs.py::test_accounts_with_credit_set_exact - AssertionError:...
+FAILED test_outputs.py::test_credit_amounts_exact_for_credited_accounts - Ass...
+FAILED test_outputs.py::test_qualifying_incident_ids_exact_for_every_account
+FAILED test_outputs.py::test_settlement_methods_exact_for_every_account - Ass...
+FAILED test_outputs.py::test_maintenance_notice_evidence_cited - AssertionErr...
+FAILED test_outputs.py::test_rider_and_incident_evidence_cited - AssertionErr...
+FAILED test_outputs.py::test_no_unexpected_excluded_tickets - AssertionError:...
+FAILED test_outputs.py::test_rider_only_on_countersigned_account - AssertionE...
+FAILED test_outputs.py::test_renewal_flag_only_where_due - AssertionError: as...
+FAILED test_outputs.py::test_evidence_ids_exact_for_every_account - Assertion...
+FAILED test_outputs.py::test_summary_total_credit - assert 1960000 == 1194000
+FAILED test_outputs.py::test_summary_settlement_split - assert 1960000 == 116...
+FAILED test_outputs.py::test_summary_counts_and_flags - assert 8 == 6
+FAILED test_outputs.py::test_summary_exact - AssertionError: assert {'account...
+FAILED test_outputs.py::test_every_account_row_exact - AssertionError: rows d...
+======================== 31 failed, 18 passed in 1.68s =========================
+JUNIT tests=49 passed=18 failures=31 errors=0 skipped=0 pass_ratio=0.3673
+REWARD=0.0
+EXIT_CODE=1
+reward.txt=0.0

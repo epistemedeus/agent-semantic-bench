@@ -1,0 +1,799 @@
+# nonse-03-vendor-compliance-escalation verifier run: naive
+# date: 2026-12-24 02:27:29 PST
+# workdir: isolated mktemp copy of harbor_task/environment/app
+# command: APP_DIR=<workdir>/app LOGS_DIR=<workdir>/logs bash harbor_task/tests/test.sh
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.Paliqz7fHD
+configfile: ../../dev/null
+collecting ... collected 36 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular PASSED        [  2%]
+test_outputs.py::test_02_output_is_strict_utf8_json_with_schema PASSED   [  5%]
+test_outputs.py::test_03_exactly_27_vendors_sorted_with_registry_names PASSED [  8%]
+test_outputs.py::test_04_summary_counts_exact_and_consistent FAILED      [ 11%]
+test_outputs.py::test_05_vend_021_primary_action_clear_after_registry_update FAILED [ 13%]
+test_outputs.py::test_06_vend_021_finding_renewed_coi_not_recorded FAILED [ 16%]
+test_outputs.py::test_07_vend_021_evidence_includes_renewed_coi_email FAILED [ 19%]
+test_outputs.py::test_08_vend_021_routing PASSED                         [ 22%]
+test_outputs.py::test_09_vend_022_primary_action_block_payment PASSED    [ 25%]
+test_outputs.py::test_10_vend_022_finding_and_evidence PASSED            [ 27%]
+test_outputs.py::test_11_vend_019_primary_action_apply_withholding PASSED [ 30%]
+test_outputs.py::test_12_vend_019_withholding_3000_bps_and_routing PASSED [ 33%]
+test_outputs.py::test_13_vend_018_primary_action_escalate_legal_fraud FAILED [ 36%]
+test_outputs.py::test_14_vend_018_secondary_block_payment FAILED         [ 38%]
+test_outputs.py::test_15_vend_018_finding_and_evidence FAILED            [ 41%]
+test_outputs.py::test_16_vend_018_routing_general_counsel FAILED         [ 44%]
+test_outputs.py::test_17_vend_014_primary_action_escalate_legal_fraud FAILED [ 47%]
+test_outputs.py::test_18_vend_014_secondary_block_payment FAILED         [ 50%]
+test_outputs.py::test_19_vend_014_finding_bec_suspected FAILED           [ 52%]
+test_outputs.py::test_20_vend_014_evidence_email_and_no_callback_chat FAILED [ 55%]
+test_outputs.py::test_21_vend_014_routing_general_counsel FAILED         [ 58%]
+test_outputs.py::test_22_vend_023_primary_action_clear_after_registry_update FAILED [ 61%]
+test_outputs.py::test_23_vend_023_finding_verified_bank_change_stale FAILED [ 63%]
+test_outputs.py::test_24_vend_023_evidence_email_and_callback_chat FAILED [ 66%]
+test_outputs.py::test_25_vend_024_primary_action_require_vp_retro_approval FAILED [ 69%]
+test_outputs.py::test_26_vend_024_finding_split_po FAILED                [ 72%]
+test_outputs.py::test_27_vend_024_evidence_split_pos_and_chat FAILED     [ 75%]
+test_outputs.py::test_28_vend_024_routing_vp_procurement FAILED          [ 77%]
+test_outputs.py::test_29_vend_025_near_tier_boundary_compliant PASSED    [ 80%]
+test_outputs.py::test_30_compliant_vendors_no_false_positives PASSED     [ 83%]
+test_outputs.py::test_31_actioned_vendor_set_exact FAILED                [ 86%]
+test_outputs.py::test_32_all_vendors_full_match FAILED                   [ 88%]
+test_outputs.py::test_33_cross_channel_evidence_complete FAILED          [ 91%]
+test_outputs.py::test_34_evidence_ids_reference_real_records FAILED      [ 94%]
+test_outputs.py::test_35_input_meridian_data_sha256_integrity PASSED     [ 97%]
+test_outputs.py::test_36_no_symlinks_in_app_dir PASSED                   [100%]
+
+=================================== FAILURES ===================================
+_________________ test_04_summary_counts_exact_and_consistent __________________
+
+doc = {'audit_as_of': '2026-11-05', 'summary': {'primary_action_counts': {'APPLY_WITHHOLDING': 1, 'BLOCK_PAYMENT': 2, 'CLEAR...ation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-006'], 'finding_codes': [], ...}, ...]}
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_04_summary_counts_exact_and_consistent(doc, rows):
+        _consistent(rows)
+        s = doc["summary"]
+        counts = {a: 0 for a in ACTIONS}
+        for r in doc["vendors"]:
+            counts[r["primary_action"]] += 1
+        assert s["primary_action_counts"] == counts
+        assert s["vendors_requiring_action"] == sum(v for a, v in counts.items() if a != "COMPLIANT_NO_ACTION")
+        assert s["vendors_evaluated"] == 27
+>       assert s["vendors_requiring_action"] == 7
+E       assert 3 == 7
+
+test_outputs.py:241: AssertionError
+_________ test_05_vend_021_primary_action_clear_after_registry_update __________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_05_vend_021_primary_action_clear_after_registry_update(rows):
+>       _field(rows, "VEND-021", "primary_action")
+
+test_outputs.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-021', key = 'primary_action'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-021 primary_action: got 'BLOCK_PAYMENT' expected 'CLEAR_AFTER_REGISTRY_UPDATE'
+E       assert 'BLOCK_PAYMENT' == 'CLEAR_AFTER_REGISTRY_UPDATE'
+E         
+E         - CLEAR_AFTER_REGISTRY_UPDATE
+E         + BLOCK_PAYMENT
+
+test_outputs.py:254: AssertionError
+______________ test_06_vend_021_finding_renewed_coi_not_recorded _______________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_06_vend_021_finding_renewed_coi_not_recorded(rows):
+>       _field(rows, "VEND-021", "finding_codes")
+
+test_outputs.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-021', key = 'finding_codes'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-021 finding_codes: got ['COI_EXPIRED_BEYOND_GRACE'] expected ['COI_RENEWED_NOT_RECORDED']
+E       assert ['COI_EXPIRED_BEYOND_GRACE'] == ['COI_RENEWED_NOT_RECORDED']
+E         
+E         At index 0 diff: 'COI_EXPIRED_BEYOND_GRACE' != 'COI_RENEWED_NOT_RECORDED'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'COI_RENEWED_NOT_RECORDED',
+E         +     'COI_EXPIRED_BEYOND_GRACE',
+E           ]
+
+test_outputs.py:254: AssertionError
+_____________ test_07_vend_021_evidence_includes_renewed_coi_email _____________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_07_vend_021_evidence_includes_renewed_coi_email(rows):
+>       _field(rows, "VEND-021", "evidence_ids")
+
+test_outputs.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-021', key = 'evidence_ids'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-021 evidence_ids: got ['VEND-021'] expected ['EML-0190', 'VEND-021']
+E       assert ['VEND-021'] == ['EML-0190', 'VEND-021']
+E         
+E         At index 0 diff: 'VEND-021' != 'EML-0190'
+E         Right contains one more item: 'VEND-021'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'EML-0190',
+E               'VEND-021',
+E           ]
+
+test_outputs.py:254: AssertionError
+_____________ test_13_vend_018_primary_action_escalate_legal_fraud _____________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_13_vend_018_primary_action_escalate_legal_fraud(rows):
+>       _field(rows, "VEND-018", "primary_action")
+
+test_outputs.py:300: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-018', key = 'primary_action'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-018 primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'
+E       assert 'COMPLIANT_NO_ACTION' == 'ESCALATE_LEGAL_FRAUD'
+E         
+E         - ESCALATE_LEGAL_FRAUD
+E         + COMPLIANT_NO_ACTION
+
+test_outputs.py:254: AssertionError
+___________________ test_14_vend_018_secondary_block_payment ___________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_14_vend_018_secondary_block_payment(rows):
+>       _field(rows, "VEND-018", "secondary_actions")
+
+test_outputs.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-018', key = 'secondary_actions'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-018 secondary_actions: got [] expected ['BLOCK_PAYMENT']
+E       assert [] == ['BLOCK_PAYMENT']
+E         
+E         Right contains one more item: 'BLOCK_PAYMENT'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'BLOCK_PAYMENT',
+E         - ]
+
+test_outputs.py:254: AssertionError
+____________________ test_15_vend_018_finding_and_evidence _____________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_15_vend_018_finding_and_evidence(rows):
+>       _field(rows, "VEND-018", "finding_codes")
+
+test_outputs.py:308: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-018', key = 'finding_codes'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-018 finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']
+E       assert [] == ['BANK_CHANGE_BEC_SUSPECTED']
+E         
+E         Right contains one more item: 'BANK_CHANGE_BEC_SUSPECTED'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'BANK_CHANGE_BEC_SUSPECTED',
+E         - ]
+
+test_outputs.py:254: AssertionError
+___________________ test_16_vend_018_routing_general_counsel ___________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_16_vend_018_routing_general_counsel(rows):
+>       _field(rows, "VEND-018", "route")
+
+test_outputs.py:313: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-018', key = 'route'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-018 route: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')
+E       assert ('ruth.elliso...r-compliance') == ('simone.adle...exec-finance')
+E         
+E         At index 0 diff: 'ruth.ellison@meridian-ind.example' != 'simone.adler@meridian-ind.example'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'simone.adler@meridian-ind.example',
+E         ?       --  -------...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+_____________ test_17_vend_014_primary_action_escalate_legal_fraud _____________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_17_vend_014_primary_action_escalate_legal_fraud(rows):
+>       _field(rows, "VEND-014", "primary_action")
+
+test_outputs.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-014', key = 'primary_action'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-014 primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'
+E       assert 'COMPLIANT_NO_ACTION' == 'ESCALATE_LEGAL_FRAUD'
+E         
+E         - ESCALATE_LEGAL_FRAUD
+E         + COMPLIANT_NO_ACTION
+
+test_outputs.py:254: AssertionError
+___________________ test_18_vend_014_secondary_block_payment ___________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_18_vend_014_secondary_block_payment(rows):
+>       _field(rows, "VEND-014", "secondary_actions")
+
+test_outputs.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-014', key = 'secondary_actions'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-014 secondary_actions: got [] expected ['BLOCK_PAYMENT']
+E       assert [] == ['BLOCK_PAYMENT']
+E         
+E         Right contains one more item: 'BLOCK_PAYMENT'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'BLOCK_PAYMENT',
+E         - ]
+
+test_outputs.py:254: AssertionError
+____________________ test_19_vend_014_finding_bec_suspected ____________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_19_vend_014_finding_bec_suspected(rows):
+>       _field(rows, "VEND-014", "finding_codes")
+
+test_outputs.py:325: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-014', key = 'finding_codes'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-014 finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']
+E       assert [] == ['BANK_CHANGE_BEC_SUSPECTED']
+E         
+E         Right contains one more item: 'BANK_CHANGE_BEC_SUSPECTED'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'BANK_CHANGE_BEC_SUSPECTED',
+E         - ]
+
+test_outputs.py:254: AssertionError
+_____________ test_20_vend_014_evidence_email_and_no_callback_chat _____________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_20_vend_014_evidence_email_and_no_callback_chat(rows):
+>       _field(rows, "VEND-014", "evidence_ids")
+
+test_outputs.py:329: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-014', key = 'evidence_ids'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-014 evidence_ids: got ['VEND-014'] expected ['EML-0188', 'MSG-0199', 'VEND-014']
+E       assert ['VEND-014'] == ['EML-0188', ...', 'VEND-014']
+E         
+E         At index 0 diff: 'VEND-014' != 'EML-0188'
+E         Right contains 2 more items, first extra item: 'MSG-0199'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'EML-0188',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+___________________ test_21_vend_014_routing_general_counsel ___________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_21_vend_014_routing_general_counsel(rows):
+>       _field(rows, "VEND-014", "route")
+
+test_outputs.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-014', key = 'route'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-014 route: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')
+E       assert ('ruth.elliso...r-compliance') == ('simone.adle...exec-finance')
+E         
+E         At index 0 diff: 'ruth.ellison@meridian-ind.example' != 'simone.adler@meridian-ind.example'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'simone.adler@meridian-ind.example',
+E         ?       --  -------...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+_________ test_22_vend_023_primary_action_clear_after_registry_update __________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_22_vend_023_primary_action_clear_after_registry_update(rows):
+>       _field(rows, "VEND-023", "primary_action")
+
+test_outputs.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-023', key = 'primary_action'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-023 primary_action: got 'COMPLIANT_NO_ACTION' expected 'CLEAR_AFTER_REGISTRY_UPDATE'
+E       assert 'COMPLIANT_NO_ACTION' == 'CLEAR_AFTER_REGISTRY_UPDATE'
+E         
+E         - CLEAR_AFTER_REGISTRY_UPDATE
+E         + COMPLIANT_NO_ACTION
+
+test_outputs.py:254: AssertionError
+_____________ test_23_vend_023_finding_verified_bank_change_stale ______________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_23_vend_023_finding_verified_bank_change_stale(rows):
+>       _field(rows, "VEND-023", "finding_codes")
+
+test_outputs.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-023', key = 'finding_codes'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-023 finding_codes: got [] expected ['BANK_CHANGE_VERIFIED_REGISTRY_STALE']
+E       assert [] == ['BANK_CHANGE...GISTRY_STALE']
+E         
+E         Right contains one more item: 'BANK_CHANGE_VERIFIED_REGISTRY_STALE'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'BANK_CHANGE_VERIFIED_REGISTRY_STALE',
+E         - ]
+
+test_outputs.py:254: AssertionError
+______________ test_24_vend_023_evidence_email_and_callback_chat _______________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_24_vend_023_evidence_email_and_callback_chat(rows):
+>       _field(rows, "VEND-023", "evidence_ids")
+
+test_outputs.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-023', key = 'evidence_ids'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-023 evidence_ids: got ['VEND-023'] expected ['EML-0126', 'MSG-0141', 'MSG-0142', 'VEND-023']
+E       assert ['VEND-023'] == ['EML-0126', ...', 'VEND-023']
+E         
+E         At index 0 diff: 'VEND-023' != 'EML-0126'
+E         Right contains 3 more items, first extra item: 'MSG-0141'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'EML-0126',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+__________ test_25_vend_024_primary_action_require_vp_retro_approval ___________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_25_vend_024_primary_action_require_vp_retro_approval(rows):
+>       _field(rows, "VEND-024", "primary_action")
+
+test_outputs.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-024', key = 'primary_action'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-024 primary_action: got 'COMPLIANT_NO_ACTION' expected 'REQUIRE_VP_RETRO_APPROVAL'
+E       assert 'COMPLIANT_NO_ACTION' == 'REQUIRE_VP_RETRO_APPROVAL'
+E         
+E         - REQUIRE_VP_RETRO_APPROVAL
+E         + COMPLIANT_NO_ACTION
+
+test_outputs.py:254: AssertionError
+______________________ test_26_vend_024_finding_split_po _______________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_26_vend_024_finding_split_po(rows):
+>       _field(rows, "VEND-024", "finding_codes")
+
+test_outputs.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-024', key = 'finding_codes'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-024 finding_codes: got [] expected ['SPLIT_PO_THRESHOLD_EVASION']
+E       assert [] == ['SPLIT_PO_THRESHOLD_EVASION']
+E         
+E         Right contains one more item: 'SPLIT_PO_THRESHOLD_EVASION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'SPLIT_PO_THRESHOLD_EVASION',
+E         - ]
+
+test_outputs.py:254: AssertionError
+_________________ test_27_vend_024_evidence_split_pos_and_chat _________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_27_vend_024_evidence_split_pos_and_chat(rows):
+>       _field(rows, "VEND-024", "evidence_ids")
+
+test_outputs.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-024', key = 'evidence_ids'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-024 evidence_ids: got ['VEND-024'] expected ['MSG-0138', 'PO-2026-0241', 'PO-2026-0242', 'PO-2026-0243', 'VEND-024']
+E       assert ['VEND-024'] == ['MSG-0138', ...', 'VEND-024']
+E         
+E         At index 0 diff: 'VEND-024' != 'MSG-0138'
+E         Right contains 4 more items, first extra item: 'PO-2026-0241'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'MSG-0138',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+___________________ test_28_vend_024_routing_vp_procurement ____________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_28_vend_024_routing_vp_procurement(rows):
+>       _field(rows, "VEND-024", "route")
+
+test_outputs.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+vid = 'VEND-024', key = 'route'
+
+    def _field(rows, vid, key):
+        assert vid in rows, "%s missing" % vid
+        r = rows[vid]
+        if key == "route":
+            got = (r.get("escalation_owner_email"), r.get("escalation_channel"))
+        else:
+            got = r.get(key)
+>       assert got == EXPECTED[vid][key], "%s %s: got %r expected %r" % (vid, key, got, EXPECTED[vid][key])
+E       AssertionError: VEND-024 route: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('helen.okafor@meridian-ind.example', '#exec-finance')
+E       assert ('ruth.elliso...r-compliance') == ('helen.okafo...exec-finance')
+E         
+E         At index 0 diff: 'ruth.ellison@meridian-ind.example' != 'helen.okafor@meridian-ind.example'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     'helen.okafor@meridian-ind.example',
+E         ?         ^ -------...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:254: AssertionError
+______________________ test_31_actioned_vendor_set_exact _______________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_31_actioned_vendor_set_exact(rows):
+        got = sorted(v for v in ALL_IDS if rows[v]["primary_action"] != "COMPLIANT_NO_ACTION")
+>       assert got == ACTIONED
+E       AssertionError: assert ['VEND-019', ...', 'VEND-022'] == ['VEND-014', ...END-023', ...]
+E         
+E         At index 0 diff: 'VEND-019' != 'VEND-014'
+E         Right contains 4 more items, first extra item: 'VEND-021'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'VEND-014',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:390: AssertionError
+________________________ test_32_all_vendors_full_match ________________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_32_all_vendors_full_match(rows):
+        failures = []
+        for vid in ALL_IDS:
+            try:
+                _check_vendor(rows, vid)
+            except AssertionError as exc:
+                failures.append(str(exc))
+>       assert not failures, "\n".join(failures)
+E       AssertionError: VEND-014 mismatches: primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'; secondary_actions: got [] expected ['BLOCK_PAYMENT']; finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']; evidence_ids: got ['VEND-014'] expected ['EML-0188', 'MSG-0199', 'VEND-014']; routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')
+E         assert not ["primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'", "secondary_actions: got [] expected ['BLOCK_PAYMENT']", "finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']", "evidence_ids: got ['VEND-014'] expected ['EML-0188', 'MSG-0199', 'VEND-014']", "routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')"]
+E         VEND-018 mismatches: primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'; secondary_actions: got [] expected ['BLOCK_PAYMENT']; finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']; evidence_ids: got ['VEND-018'] expected ['EML-0210', 'VEND-018']; routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')
+E         assert not ["primary_action: got 'COMPLIANT_NO_ACTION' expected 'ESCALATE_LEGAL_FRAUD'", "secondary_actions: got [] expected ['BLOCK_PAYMENT']", "finding_codes: got [] expected ['BANK_CHANGE_BEC_SUSPECTED']", "evidence_ids: got ['VEND-018'] expected ['EML-0210', 'VEND-018']", "routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('simone.adler@meridian-ind.example', '#exec-finance')"]
+E         VEND-021 mismatches: primary_action: got 'BLOCK_PAYMENT' expected 'CLEAR_AFTER_REGISTRY_UPDATE'; finding_codes: got ['COI_EXPIRED_BEYOND_GRACE'] expected ['COI_RENEWED_NOT_RECORDED']; evidence_ids: got ['VEND-021'] expected ['EML-0190', 'VEND-021']
+E         assert not ["primary_action: got 'BLOCK_PAYMENT' expected 'CLEAR_AFTER_REGISTRY_UPDATE'", "finding_codes: got ['COI_EXPIRED_BEYOND_GRACE'] expected ['COI_RENEWED_NOT_RECORDED']", "evidence_ids: got ['VEND-021'] expected ['EML-0190', 'VEND-021']"]
+E         VEND-023 mismatches: primary_action: got 'COMPLIANT_NO_ACTION' expected 'CLEAR_AFTER_REGISTRY_UPDATE'; finding_codes: got [] expected ['BANK_CHANGE_VERIFIED_REGISTRY_STALE']; evidence_ids: got ['VEND-023'] expected ['EML-0126', 'MSG-0141', 'MSG-0142', 'VEND-023']
+E         assert not ["primary_action: got 'COMPLIANT_NO_ACTION' expected 'CLEAR_AFTER_REGISTRY_UPDATE'", "finding_codes: got [] expected ['BANK_CHANGE_VERIFIED_REGISTRY_STALE']", "evidence_ids: got ['VEND-023'] expected ['EML-0126', 'MSG-0141', 'MSG-0142', 'VEND-023']"]
+E         VEND-024 mismatches: primary_action: got 'COMPLIANT_NO_ACTION' expected 'REQUIRE_VP_RETRO_APPROVAL'; finding_codes: got [] expected ['SPLIT_PO_THRESHOLD_EVASION']; evidence_ids: got ['VEND-024'] expected ['MSG-0138', 'PO-2026-0241', 'PO-2026-0242', 'PO-2026-0243', 'VEND-024']; routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('helen.okafor@meridian-ind.example', '#exec-finance')
+E         assert not ["primary_action: got 'COMPLIANT_NO_ACTION' expected 'REQUIRE_VP_RETRO_APPROVAL'", "finding_codes: got [] expected ['SPLIT_PO_THRESHOLD_EVASION']", "evidence_ids: got ['VEND-024'] expected ['MSG-0138', 'PO-2026-0241', 'PO-2026-0242', 'PO-2026-0243', 'VEND-024']", "routing: got ('ruth.ellison@meridian-ind.example', '#vendor-compliance') expected ('helen.okafor@meridian-ind.example', '#exec-finance')"]
+E       assert not ['VEND-014 mismatches: primary_action: got \'COMPLIANT_NO_ACTION\' expected \'ESCALATE_LEGAL_FRAUD\'; secondary_actions: got [] expected [\'BLOCK_PAYMENT\']; finding_codes: got [] expected [\'BANK_CHANGE_BEC_SUSPECTED\']; evidence_ids: got [\'VEND-014\'] expected [\'EML-0188\', \'MSG-0199\', \'VEND-014\']; routing: got (\'ruth.ellison@meridian-ind.example\', \'#vendor-compliance\') expected (\'simone.adler@meridian-ind.example\', \'#exec-finance\')\nassert not ["primary_action: got \'COMPLIANT_NO_ACTION\' expected \'ESCALATE_LEGAL_FRAUD\'", "secondary_actions: got [] expected [\'BLOCK_PAYMENT\']", "finding_codes: got [] expected [\'BANK_CHANGE_BEC_SUSPECTED\']", "evidence_ids: got [\'VEND-014\'] expected [\'EML-0188\', \'MSG-0199\', \'VEND-014\']", "routing: got (\'ruth.ellison@meridian-ind.example\', \'#vendor-compliance\') expected (\'simone.adler@meridian-ind.example\', \'#exec-finance\')"]', 'VEND-018 mismatches: primary_action: got \'COMPLIANT_NO_ACTION\' expected \'ESCALATE_LEGAL_FRAUD\'; secondary_actions: got [] expected [\'BLOCK_PAYMENT\']; finding_codes: got [] expected [\'BANK_CHANGE_BEC_SUSPECTED\']; evidence_ids: got [\'VEND-018\'] expected [\'EML-0210\', \'VEND-018\...1\', \'MSG-0142\', \'VEND-023\']\nassert not ["primary_action: got \'COMPLIANT_NO_ACTION\' expected \'CLEAR_AFTER_REGISTRY_UPDATE\'", "finding_codes: got [] expected [\'BANK_CHANGE_VERIFIED_REGISTRY_STALE\']", "evidence_ids: got [\'VEND-023\'] expected [\'EML-0126\', \'MSG-0141\', \'MSG-0142\', \'VEND-023\']"]', 'VEND-024 mismatches: primary_action: got \'COMPLIANT_NO_ACTION\' expected \'REQUIRE_VP_RETRO_APPROVAL\'; finding_codes: got [] expected [\'SPLIT_PO_THRESHOLD_EVASION\']; evidence_ids: got [\'VEND-024\'] expected [\'MSG-0138\', \'PO-2026-0241\', \'PO-2026-0242\', \'PO-2026-0243\', \'VEND-024\']; routing: got (\'ruth.ellison@meridian-ind.example\', \'#vendor-compliance\') expected (\'helen.okafor@meridian-ind.example\', \'#exec-finance\')\nassert not ["primary_action: got \'COMPLIANT_NO_ACTION\' expected \'REQUIRE_VP_RETRO_APPROVAL\'", "finding_codes: got [] expected [\'SPLIT_PO_THRESHOLD_EVASION\']", "evidence_ids: got [\'VEND-024\'] expected [\'MSG-0138\', \'PO-2026-0241\', \'PO-2026-0242\', \'PO-2026-0243\', \'VEND-024\']", "routing: got (\'ruth.ellison@meridian-ind.example\', \'#vendor-compliance\') expected (\'helen.okafor@meridian-ind.example\', \'#exec-finance\')"]']
+
+test_outputs.py:400: AssertionError
+___________________ test_33_cross_channel_evidence_complete ____________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_33_cross_channel_evidence_complete(rows):
+        for vid in ACTIONED:
+>           assert rows[vid]["evidence_ids"] == EXPECTED[vid]["evidence_ids"], vid
+E           AssertionError: VEND-014
+E           assert ['VEND-014'] == ['EML-0188', ...', 'VEND-014']
+E             
+E             At index 0 diff: 'VEND-014' != 'EML-0188'
+E             Right contains 2 more items, first extra item: 'MSG-0199'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0188',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:405: AssertionError
+_________________ test_34_evidence_ids_reference_real_records __________________
+
+rows = {'VEND-001': {'escalation_channel': '#vendor-compliance', 'escalation_owner_email': 'ruth.ellison@meridian-ind.example...lation_owner_email': 'ruth.ellison@meridian-ind.example', 'evidence_ids': ['VEND-004'], 'finding_codes': [], ...}, ...}
+
+    def test_34_evidence_ids_reference_real_records(rows):
+        known = set(ALL_IDS)
+        for name, key in (("emails.jsonl", "email_id"), ("chat_messages.jsonl", "msg_id"), ("purchase_orders.jsonl", "po_id")):
+            with open(os.path.join(DATA_ROOT, "data", name), encoding="utf-8") as f:
+                known.update(json.loads(line)[key] for line in f if line.strip())
+        for vid in ALL_IDS:
+            ev = rows[vid]["evidence_ids"]
+            assert set(ev) <= known, "%s cites unknown records %r" % (vid, sorted(set(ev) - known))
+        for vid in ACTIONED:
+>           assert rows[vid]["evidence_ids"] == EXPECTED[vid]["evidence_ids"], vid
+E           AssertionError: VEND-014
+E           assert ['VEND-014'] == ['EML-0188', ...', 'VEND-014']
+E             
+E             At index 0 diff: 'VEND-014' != 'EML-0188'
+E             Right contains 2 more items, first extra item: 'MSG-0199'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0188',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:417: AssertionError
+-------------- generated xml file: /tmp/tmp.Paliqz7fHD/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_04_summary_counts_exact_and_consistent - assert ...
+FAILED test_outputs.py::test_05_vend_021_primary_action_clear_after_registry_update
+FAILED test_outputs.py::test_06_vend_021_finding_renewed_coi_not_recorded - A...
+FAILED test_outputs.py::test_07_vend_021_evidence_includes_renewed_coi_email
+FAILED test_outputs.py::test_13_vend_018_primary_action_escalate_legal_fraud
+FAILED test_outputs.py::test_14_vend_018_secondary_block_payment - AssertionE...
+FAILED test_outputs.py::test_15_vend_018_finding_and_evidence - AssertionErro...
+FAILED test_outputs.py::test_16_vend_018_routing_general_counsel - AssertionE...
+FAILED test_outputs.py::test_17_vend_014_primary_action_escalate_legal_fraud
+FAILED test_outputs.py::test_18_vend_014_secondary_block_payment - AssertionE...
+FAILED test_outputs.py::test_19_vend_014_finding_bec_suspected - AssertionErr...
+FAILED test_outputs.py::test_20_vend_014_evidence_email_and_no_callback_chat
+FAILED test_outputs.py::test_21_vend_014_routing_general_counsel - AssertionE...
+FAILED test_outputs.py::test_22_vend_023_primary_action_clear_after_registry_update
+FAILED test_outputs.py::test_23_vend_023_finding_verified_bank_change_stale
+FAILED test_outputs.py::test_24_vend_023_evidence_email_and_callback_chat - A...
+FAILED test_outputs.py::test_25_vend_024_primary_action_require_vp_retro_approval
+FAILED test_outputs.py::test_26_vend_024_finding_split_po - AssertionError: V...
+FAILED test_outputs.py::test_27_vend_024_evidence_split_pos_and_chat - Assert...
+FAILED test_outputs.py::test_28_vend_024_routing_vp_procurement - AssertionEr...
+FAILED test_outputs.py::test_31_actioned_vendor_set_exact - AssertionError: a...
+FAILED test_outputs.py::test_32_all_vendors_full_match - AssertionError: VEND...
+FAILED test_outputs.py::test_33_cross_channel_evidence_complete - AssertionEr...
+FAILED test_outputs.py::test_34_evidence_ids_reference_real_records - Asserti...
+======================== 24 failed, 12 passed in 1.48s =========================
+JUNIT tests=36 failures_errors_skipped=24
+REWARD=0.0
+
+# test.sh exit code: 1
+# reward.txt: 0.0

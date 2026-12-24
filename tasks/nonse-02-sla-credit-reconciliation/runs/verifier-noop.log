@@ -1,0 +1,713 @@
+# verifier-noop: isolated copy /tmp/nonse02-noop-FJMp
+# date: 2026-12-24 02:28:51 PST
+# verifier python: Python 3.12.14, pytest pytest 9.2.0
+# no-op: starter /app with empty output/
+$ APP_DIR=/tmp/nonse02-noop-FJMp LOGS_DIR=/tmp/nonse02-noop-FJMp/logs VERIFIER_PYTHON=/workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3 bash harbor_task/tests/test.sh
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.CLycHpYDZq
+configfile: ../../dev/null
+collecting ... collected 49 items
+
+test_outputs.py::test_output_file_exists_and_is_strict_utf8_json ERROR   [  2%]
+test_outputs.py::test_top_level_keys_exact ERROR                         [  4%]
+test_outputs.py::test_header_fields ERROR                                [  6%]
+test_outputs.py::test_all_36_accounts_present_once_and_sorted ERROR      [  8%]
+test_outputs.py::test_account_row_keys_exact ERROR                       [ 10%]
+test_outputs.py::test_account_row_types_strict ERROR                     [ 12%]
+test_outputs.py::test_sla_tier_matches_crm ERROR                         [ 14%]
+test_outputs.py::test_summary_keys_and_types ERROR                       [ 16%]
+test_outputs.py::test_row_internal_consistency ERROR                     [ 18%]
+test_outputs.py::test_acct_004_pause_window_excluded_no_credit ERROR     [ 20%]
+test_outputs.py::test_acct_008_incident_non_stacking ERROR               [ 22%]
+test_outputs.py::test_acct_012_countersigned_rider_applied ERROR         [ 24%]
+test_outputs.py::test_acct_015_maintenance_announced_73h_excluded ERROR  [ 26%]
+test_outputs.py::test_acct_019_weekend_business_hours_clock ERROR        [ 28%]
+test_outputs.py::test_acct_022_credit_memo_against_oldest_overdue_ar ERROR [ 30%]
+test_outputs.py::test_acct_026_renewal_at_risk ERROR                     [ 32%]
+test_outputs.py::test_acct_029_late_maintenance_notice_not_excluded ERROR [ 34%]
+test_outputs.py::test_acct_031_monthly_cap_15_percent ERROR              [ 36%]
+test_outputs.py::test_planted_account_full_row[ACCT-004] ERROR           [ 38%]
+test_outputs.py::test_planted_account_full_row[ACCT-008] ERROR           [ 40%]
+test_outputs.py::test_planted_account_full_row[ACCT-012] ERROR           [ 42%]
+test_outputs.py::test_planted_account_full_row[ACCT-015] ERROR           [ 44%]
+test_outputs.py::test_planted_account_full_row[ACCT-019] ERROR           [ 46%]
+test_outputs.py::test_planted_account_full_row[ACCT-022] ERROR           [ 48%]
+test_outputs.py::test_planted_account_full_row[ACCT-026] ERROR           [ 51%]
+test_outputs.py::test_planted_account_full_row[ACCT-029] ERROR           [ 53%]
+test_outputs.py::test_planted_account_full_row[ACCT-031] ERROR           [ 55%]
+test_outputs.py::test_clean_accounts_count_is_27 PASSED                  [ 57%]
+test_outputs.py::test_clean_accounts_owe_zero_with_no_false_positive_credits ERROR [ 59%]
+test_outputs.py::test_clean_accounts_full_rows_exact ERROR               [ 61%]
+test_outputs.py::test_accounts_with_credit_set_exact ERROR               [ 63%]
+test_outputs.py::test_credit_amounts_exact_for_credited_accounts ERROR   [ 65%]
+test_outputs.py::test_qualifying_incident_ids_exact_for_every_account ERROR [ 67%]
+test_outputs.py::test_settlement_methods_exact_for_every_account ERROR   [ 69%]
+test_outputs.py::test_maintenance_notice_evidence_cited ERROR            [ 71%]
+test_outputs.py::test_rider_and_incident_evidence_cited ERROR            [ 73%]
+test_outputs.py::test_no_unexpected_excluded_tickets ERROR               [ 75%]
+test_outputs.py::test_rider_only_on_countersigned_account ERROR          [ 77%]
+test_outputs.py::test_renewal_flag_only_where_due ERROR                  [ 79%]
+test_outputs.py::test_evidence_ids_exact_for_every_account ERROR         [ 81%]
+test_outputs.py::test_out_of_scope_november_tickets_not_cited ERROR      [ 83%]
+test_outputs.py::test_summary_total_credit ERROR                         [ 85%]
+test_outputs.py::test_summary_settlement_split ERROR                     [ 87%]
+test_outputs.py::test_summary_counts_and_flags ERROR                     [ 89%]
+test_outputs.py::test_summary_consistent_with_rows ERROR                 [ 91%]
+test_outputs.py::test_summary_exact ERROR                                [ 93%]
+test_outputs.py::test_every_account_row_exact ERROR                      [ 95%]
+test_outputs.py::test_input_meridian_data_unmodified PASSED              [ 97%]
+test_outputs.py::test_no_reference_material_leaked_into_environment PASSED [100%]
+
+==================================== ERRORS ====================================
+______ ERROR at setup of test_output_file_exists_and_is_strict_utf8_json _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________________ ERROR at setup of test_top_level_keys_exact __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_____________________ ERROR at setup of test_header_fields _____________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+________ ERROR at setup of test_all_36_accounts_present_once_and_sorted ________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+________________ ERROR at setup of test_account_row_keys_exact _________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______________ ERROR at setup of test_account_row_types_strict ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________________ ERROR at setup of test_sla_tier_matches_crm __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+________________ ERROR at setup of test_summary_keys_and_types _________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______________ ERROR at setup of test_row_internal_consistency ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______ ERROR at setup of test_acct_004_pause_window_excluded_no_credit ________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____________ ERROR at setup of test_acct_008_incident_non_stacking _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________ ERROR at setup of test_acct_012_countersigned_rider_applied __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+______ ERROR at setup of test_acct_015_maintenance_announced_73h_excluded ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________ ERROR at setup of test_acct_019_weekend_business_hours_clock _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____ ERROR at setup of test_acct_022_credit_memo_against_oldest_overdue_ar _____
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______________ ERROR at setup of test_acct_026_renewal_at_risk ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_____ ERROR at setup of test_acct_029_late_maintenance_notice_not_excluded _____
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____________ ERROR at setup of test_acct_031_monthly_cap_15_percent ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-004] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-008] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-012] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-015] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-019] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-022] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-026] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-029] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_planted_account_full_row[ACCT-031] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_ ERROR at setup of test_clean_accounts_owe_zero_with_no_false_positive_credits _
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____________ ERROR at setup of test_clean_accounts_full_rows_exact _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____________ ERROR at setup of test_accounts_with_credit_set_exact _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+______ ERROR at setup of test_credit_amounts_exact_for_credited_accounts _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____ ERROR at setup of test_qualifying_incident_ids_exact_for_every_account ____
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+______ ERROR at setup of test_settlement_methods_exact_for_every_account _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+___________ ERROR at setup of test_maintenance_notice_evidence_cited ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+___________ ERROR at setup of test_rider_and_incident_evidence_cited ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+____________ ERROR at setup of test_no_unexpected_excluded_tickets _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+__________ ERROR at setup of test_rider_only_on_countersigned_account __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+______________ ERROR at setup of test_renewal_flag_only_where_due ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________ ERROR at setup of test_evidence_ids_exact_for_every_account __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+________ ERROR at setup of test_out_of_scope_november_tickets_not_cited ________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_________________ ERROR at setup of test_summary_total_credit __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______________ ERROR at setup of test_summary_settlement_split ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_______________ ERROR at setup of test_summary_counts_and_flags ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_____________ ERROR at setup of test_summary_consistent_with_rows ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+_____________________ ERROR at setup of test_summary_exact _____________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+________________ ERROR at setup of test_every_account_row_exact ________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP_DIR), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUTPUT_PATH), "missing output file: %s" % OUTPUT_PATH
+E       AssertionError: missing output file: /tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json
+E       assert False
+E        +  where False = <function lexists at 0x7f9f2e989260>('/tmp/nonse02-noop-FJMp/output/sla_credit_reconciliation_2026-10.json')
+E        +    where <function lexists at 0x7f9f2e989260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:125: AssertionError
+-------------- generated xml file: /tmp/tmp.CLycHpYDZq/report.xml --------------
+=========================== short test summary info ============================
+ERROR test_outputs.py::test_output_file_exists_and_is_strict_utf8_json - Asse...
+ERROR test_outputs.py::test_top_level_keys_exact - AssertionError: missing ou...
+ERROR test_outputs.py::test_header_fields - AssertionError: missing output fi...
+ERROR test_outputs.py::test_all_36_accounts_present_once_and_sorted - Asserti...
+ERROR test_outputs.py::test_account_row_keys_exact - AssertionError: missing ...
+ERROR test_outputs.py::test_account_row_types_strict - AssertionError: missin...
+ERROR test_outputs.py::test_sla_tier_matches_crm - AssertionError: missing ou...
+ERROR test_outputs.py::test_summary_keys_and_types - AssertionError: missing ...
+ERROR test_outputs.py::test_row_internal_consistency - AssertionError: missin...
+ERROR test_outputs.py::test_acct_004_pause_window_excluded_no_credit - Assert...
+ERROR test_outputs.py::test_acct_008_incident_non_stacking - AssertionError: ...
+ERROR test_outputs.py::test_acct_012_countersigned_rider_applied - AssertionE...
+ERROR test_outputs.py::test_acct_015_maintenance_announced_73h_excluded - Ass...
+ERROR test_outputs.py::test_acct_019_weekend_business_hours_clock - Assertion...
+ERROR test_outputs.py::test_acct_022_credit_memo_against_oldest_overdue_ar - ...
+ERROR test_outputs.py::test_acct_026_renewal_at_risk - AssertionError: missin...
+ERROR test_outputs.py::test_acct_029_late_maintenance_notice_not_excluded - A...
+ERROR test_outputs.py::test_acct_031_monthly_cap_15_percent - AssertionError:...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-004] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-008] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-012] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-015] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-019] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-022] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-026] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-029] - AssertionErr...
+ERROR test_outputs.py::test_planted_account_full_row[ACCT-031] - AssertionErr...
+ERROR test_outputs.py::test_clean_accounts_owe_zero_with_no_false_positive_credits
+ERROR test_outputs.py::test_clean_accounts_full_rows_exact - AssertionError: ...
+ERROR test_outputs.py::test_accounts_with_credit_set_exact - AssertionError: ...
+ERROR test_outputs.py::test_credit_amounts_exact_for_credited_accounts - Asse...
+ERROR test_outputs.py::test_qualifying_incident_ids_exact_for_every_account
+ERROR test_outputs.py::test_settlement_methods_exact_for_every_account - Asse...
+ERROR test_outputs.py::test_maintenance_notice_evidence_cited - AssertionErro...
+ERROR test_outputs.py::test_rider_and_incident_evidence_cited - AssertionErro...
+ERROR test_outputs.py::test_no_unexpected_excluded_tickets - AssertionError: ...
+ERROR test_outputs.py::test_rider_only_on_countersigned_account - AssertionEr...
+ERROR test_outputs.py::test_renewal_flag_only_where_due - AssertionError: mis...
+ERROR test_outputs.py::test_evidence_ids_exact_for_every_account - AssertionE...
+ERROR test_outputs.py::test_out_of_scope_november_tickets_not_cited - Asserti...
+ERROR test_outputs.py::test_summary_total_credit - AssertionError: missing ou...
+ERROR test_outputs.py::test_summary_settlement_split - AssertionError: missin...
+ERROR test_outputs.py::test_summary_counts_and_flags - AssertionError: missin...
+ERROR test_outputs.py::test_summary_consistent_with_rows - AssertionError: mi...
+ERROR test_outputs.py::test_summary_exact - AssertionError: missing output fi...
+ERROR test_outputs.py::test_every_account_row_exact - AssertionError: missing...
+========================= 3 passed, 46 errors in 1.57s =========================
+JUNIT tests=49 passed=3 failures=0 errors=46 skipped=0 pass_ratio=0.0612
+REWARD=0.0
+EXIT_CODE=1
+reward.txt=0.0

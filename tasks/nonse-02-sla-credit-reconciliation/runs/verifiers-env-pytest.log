@@ -1,0 +1,24 @@
+# verifiers_env pytest
+# date: 2026-12-24 02:28:58 PST
+$ cd verifiers_env && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3 -m pytest -p no:cacheprovider -v tests/test_env.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w10-datavendor-non-se/nonse-02-sla-credit-reconciliation/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests/test_env.py::test_load_environment_exposes_prompt_and_paths PASSED [  8%]
+tests/test_env.py::test_environment_app_has_no_reference_material PASSED [ 16%]
+tests/test_env.py::test_noop_starter_scores_zero PASSED                  [ 25%]
+tests/test_env.py::test_naive_wall_clock_shortcut_scores_zero PASSED     [ 33%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [ 41%]
+tests/test_env.py::test_symlinked_app_dir_rejected PASSED                [ 50%]
+tests/test_env.py::test_escaping_symlink_inside_app_dir_rejected PASSED  [ 58%]
+tests/test_env.py::test_internal_symlink_inside_app_dir_rejected PASSED  [ 66%]
+tests/test_env.py::test_modified_meridian_data_rejected PASSED           [ 75%]
+tests/test_env.py::test_planted_sitecustomize_conftest_pytest_cannot_forge_reward PASSED [ 83%]
+tests/test_env.py::test_env_spoofing_does_not_break_oracle PASSED        [ 91%]
+tests/test_env.py::test_wrong_credit_total_scores_zero PASSED            [100%]
+
+============================= 12 passed in 15.86s ==============================
+EXIT_CODE=0

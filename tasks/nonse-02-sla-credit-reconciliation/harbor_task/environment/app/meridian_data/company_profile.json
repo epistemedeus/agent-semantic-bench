@@ -1,0 +1,143 @@
+{
+  "chat_channels": [
+    "#ap-ops",
+    "#ar-billing",
+    "#warehouse-receiving",
+    "#account-mgmt",
+    "#support-escalations",
+    "#vendor-compliance",
+    "#exec-finance"
+  ],
+  "company_name": "Meridian Industrial Supply Co.",
+  "disclaimer": "All entities, people, and records are fictional and synthetic.",
+  "email_domain": "meridian-ind.example",
+  "fiscal_period_covered": {
+    "calendar_days": 35,
+    "end": "2026-11-04",
+    "start": "2026-10-01"
+  },
+  "functional_currency": "USD",
+  "headquarters": {
+    "city": "Columbus",
+    "country": "US",
+    "state": "OH"
+  },
+  "industry": "B2B MRO and precision fastener distribution",
+  "key_dates": {
+    "ap_batch_review_date": "2026-11-05",
+    "sla_reconciliation_as_of": "2026-11-05",
+    "sla_service_month": "2026-10",
+    "vendor_compliance_audit_as_of": "2026-11-05"
+  },
+  "legal_form": "Ohio corporation",
+  "org_chart": [
+    {
+      "department": "Accounts Payable",
+      "email": "dana.whitfield@meridian-ind.example",
+      "employee_id": "EMP-01",
+      "name": "Dana Whitfield",
+      "title": "AP Specialist"
+    },
+    {
+      "department": "Accounts Payable",
+      "email": "marcus.hale@meridian-ind.example",
+      "employee_id": "EMP-02",
+      "name": "Marcus Hale",
+      "title": "AP Manager"
+    },
+    {
+      "department": "Finance",
+      "email": "priya.raman@meridian-ind.example",
+      "employee_id": "EMP-03",
+      "name": "Priya Raman",
+      "title": "Controller"
+    },
+    {
+      "department": "Accounts Receivable",
+      "email": "elena.voss@meridian-ind.example",
+      "employee_id": "EMP-04",
+      "name": "Elena Voss",
+      "title": "AR Specialist"
+    },
+    {
+      "department": "Accounts Receivable",
+      "email": "jonah.briggs@meridian-ind.example",
+      "employee_id": "EMP-05",
+      "name": "Jonah Briggs",
+      "title": "AR Manager"
+    },
+    {
+      "department": "Procurement",
+      "email": "theo.nakamura@meridian-ind.example",
+      "employee_id": "EMP-06",
+      "name": "Theo Nakamura",
+      "title": "Procurement Specialist"
+    },
+    {
+      "department": "Procurement",
+      "email": "helen.okafor@meridian-ind.example",
+      "employee_id": "EMP-07",
+      "name": "Helen Okafor",
+      "title": "VP Procurement"
+    },
+    {
+      "department": "Sales",
+      "email": "caleb.ortiz@meridian-ind.example",
+      "employee_id": "EMP-08",
+      "name": "Caleb Ortiz",
+      "title": "Account Manager"
+    },
+    {
+      "department": "Sales",
+      "email": "nadine.kruger@meridian-ind.example",
+      "employee_id": "EMP-09",
+      "name": "Nadine Kruger",
+      "title": "VP Sales"
+    },
+    {
+      "department": "Customer Support",
+      "email": "asha.mendel@meridian-ind.example",
+      "employee_id": "EMP-10",
+      "name": "Asha Mendel",
+      "title": "Support Lead"
+    },
+    {
+      "department": "Customer Support",
+      "email": "luis.perrin@meridian-ind.example",
+      "employee_id": "EMP-11",
+      "name": "Luis Perrin",
+      "title": "Support Engineer"
+    },
+    {
+      "department": "Compliance",
+      "email": "ruth.ellison@meridian-ind.example",
+      "employee_id": "EMP-12",
+      "name": "Ruth Ellison",
+      "title": "Compliance Officer"
+    },
+    {
+      "department": "Warehouse",
+      "email": "owen.talbot@meridian-ind.example",
+      "employee_id": "EMP-13",
+      "name": "Owen Talbot",
+      "title": "Warehouse Receiving Lead"
+    },
+    {
+      "department": "Legal",
+      "email": "simone.adler@meridian-ind.example",
+      "employee_id": "EMP-14",
+      "name": "Simone Adler",
+      "title": "General Counsel"
+    }
+  ],
+  "systems_of_record": {
+    "ap_ar_ledger.jsonl": "AP and AR subledger",
+    "chat_messages.jsonl": "Internal chat export",
+    "crm_pipeline.jsonl": "CRM accounts and contracts",
+    "emails.jsonl": "Corporate mail archive",
+    "purchase_orders.jsonl": "Procurement PO register",
+    "receiving_logs.jsonl": "Warehouse dock receipts",
+    "support_tickets.jsonl": "Support desk tickets",
+    "vendor_registry.jsonl": "Vendor master and compliance"
+  }
+}

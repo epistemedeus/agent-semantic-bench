@@ -1,0 +1,68 @@
+# verifier-oracle: isolated copy /tmp/nonse02-oracle-ES9U
+# date: 2026-12-24 02:28:56 PST
+# verifier python: Python 3.12.14, pytest pytest 9.2.0
+$ APP_DIR=/tmp/nonse02-oracle-ES9U bash harbor_task/solution/solve.sh
+wrote /tmp/nonse02-oracle-ES9U/output/sla_credit_reconciliation_2026-10.json total_credit_owed_usd_cents = 1194000
+$ APP_DIR=/tmp/nonse02-oracle-ES9U LOGS_DIR=/tmp/nonse02-oracle-ES9U/logs VERIFIER_PYTHON=/workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3 bash harbor_task/tests/test.sh
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.MU4fzp6drd
+configfile: ../../dev/null
+collecting ... collected 49 items
+
+test_outputs.py::test_output_file_exists_and_is_strict_utf8_json PASSED  [  2%]
+test_outputs.py::test_top_level_keys_exact PASSED                        [  4%]
+test_outputs.py::test_header_fields PASSED                               [  6%]
+test_outputs.py::test_all_36_accounts_present_once_and_sorted PASSED     [  8%]
+test_outputs.py::test_account_row_keys_exact PASSED                      [ 10%]
+test_outputs.py::test_account_row_types_strict PASSED                    [ 12%]
+test_outputs.py::test_sla_tier_matches_crm PASSED                        [ 14%]
+test_outputs.py::test_summary_keys_and_types PASSED                      [ 16%]
+test_outputs.py::test_row_internal_consistency PASSED                    [ 18%]
+test_outputs.py::test_acct_004_pause_window_excluded_no_credit PASSED    [ 20%]
+test_outputs.py::test_acct_008_incident_non_stacking PASSED              [ 22%]
+test_outputs.py::test_acct_012_countersigned_rider_applied PASSED        [ 24%]
+test_outputs.py::test_acct_015_maintenance_announced_73h_excluded PASSED [ 26%]
+test_outputs.py::test_acct_019_weekend_business_hours_clock PASSED       [ 28%]
+test_outputs.py::test_acct_022_credit_memo_against_oldest_overdue_ar PASSED [ 30%]
+test_outputs.py::test_acct_026_renewal_at_risk PASSED                    [ 32%]
+test_outputs.py::test_acct_029_late_maintenance_notice_not_excluded PASSED [ 34%]
+test_outputs.py::test_acct_031_monthly_cap_15_percent PASSED             [ 36%]
+test_outputs.py::test_planted_account_full_row[ACCT-004] PASSED          [ 38%]
+test_outputs.py::test_planted_account_full_row[ACCT-008] PASSED          [ 40%]
+test_outputs.py::test_planted_account_full_row[ACCT-012] PASSED          [ 42%]
+test_outputs.py::test_planted_account_full_row[ACCT-015] PASSED          [ 44%]
+test_outputs.py::test_planted_account_full_row[ACCT-019] PASSED          [ 46%]
+test_outputs.py::test_planted_account_full_row[ACCT-022] PASSED          [ 48%]
+test_outputs.py::test_planted_account_full_row[ACCT-026] PASSED          [ 51%]
+test_outputs.py::test_planted_account_full_row[ACCT-029] PASSED          [ 53%]
+test_outputs.py::test_planted_account_full_row[ACCT-031] PASSED          [ 55%]
+test_outputs.py::test_clean_accounts_count_is_27 PASSED                  [ 57%]
+test_outputs.py::test_clean_accounts_owe_zero_with_no_false_positive_credits PASSED [ 59%]
+test_outputs.py::test_clean_accounts_full_rows_exact PASSED              [ 61%]
+test_outputs.py::test_accounts_with_credit_set_exact PASSED              [ 63%]
+test_outputs.py::test_credit_amounts_exact_for_credited_accounts PASSED  [ 65%]
+test_outputs.py::test_qualifying_incident_ids_exact_for_every_account PASSED [ 67%]
+test_outputs.py::test_settlement_methods_exact_for_every_account PASSED  [ 69%]
+test_outputs.py::test_maintenance_notice_evidence_cited PASSED           [ 71%]
+test_outputs.py::test_rider_and_incident_evidence_cited PASSED           [ 73%]
+test_outputs.py::test_no_unexpected_excluded_tickets PASSED              [ 75%]
+test_outputs.py::test_rider_only_on_countersigned_account PASSED         [ 77%]
+test_outputs.py::test_renewal_flag_only_where_due PASSED                 [ 79%]
+test_outputs.py::test_evidence_ids_exact_for_every_account PASSED        [ 81%]
+test_outputs.py::test_out_of_scope_november_tickets_not_cited PASSED     [ 83%]
+test_outputs.py::test_summary_total_credit PASSED                        [ 85%]
+test_outputs.py::test_summary_settlement_split PASSED                    [ 87%]
+test_outputs.py::test_summary_counts_and_flags PASSED                    [ 89%]
+test_outputs.py::test_summary_consistent_with_rows PASSED                [ 91%]
+test_outputs.py::test_summary_exact PASSED                               [ 93%]
+test_outputs.py::test_every_account_row_exact PASSED                     [ 95%]
+test_outputs.py::test_input_meridian_data_unmodified PASSED              [ 97%]
+test_outputs.py::test_no_reference_material_leaked_into_environment PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.MU4fzp6drd/report.xml --------------
+============================== 49 passed in 1.27s ==============================
+JUNIT tests=49 passed=49 failures=0 errors=0 skipped=0 pass_ratio=1.0000
+REWARD=1.0
+EXIT_CODE=0
+reward.txt=1.0

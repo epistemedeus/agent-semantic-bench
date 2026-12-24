@@ -1,0 +1,996 @@
+=== VERIFIER RUN: NO-OP (starter /app, output file missing) ===
+date_utc=2026-12-24T10:29:10Z
+APP_DIR=/tmp/n01-noop.s5JP
+meridian_data
+output
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.vk43m6T5Br
+configfile: ../../dev/null
+collecting ... collected 66 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file FAILED   [  1%]
+test_outputs.py::test_02_schema_and_batch_membership ERROR               [  3%]
+test_outputs.py::test_03_invoice_disposition[BRS-0904] ERROR             [  4%]
+test_outputs.py::test_03_invoice_disposition[CC-1187] ERROR              [  6%]
+test_outputs.py::test_03_invoice_disposition[CW-1904] ERROR              [  7%]
+test_outputs.py::test_03_invoice_disposition[DA-3390] ERROR              [  9%]
+test_outputs.py::test_03_invoice_disposition[DW-3088] ERROR              [ 10%]
+test_outputs.py::test_03_invoice_disposition[GBF-2217] ERROR             [ 12%]
+test_outputs.py::test_03_invoice_disposition[INV-482-R] ERROR            [ 13%]
+test_outputs.py::test_03_invoice_disposition[KR-77310] ERROR             [ 15%]
+test_outputs.py::test_03_invoice_disposition[MT-5519] ERROR              [ 16%]
+test_outputs.py::test_03_invoice_disposition[NFW-6621] ERROR             [ 18%]
+test_outputs.py::test_03_invoice_disposition[PBM-4410] ERROR             [ 19%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[BRS-0904] ERROR       [ 21%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CC-1187] ERROR        [ 22%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CW-1904] ERROR        [ 24%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DA-3390] ERROR        [ 25%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DW-3088] ERROR        [ 27%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[GBF-2217] ERROR       [ 28%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[INV-482-R] ERROR      [ 30%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[KR-77310] ERROR       [ 31%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[MT-5519] ERROR        [ 33%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[NFW-6621] ERROR       [ 34%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[PBM-4410] ERROR       [ 36%]
+test_outputs.py::test_05_invoice_rationale_code[BRS-0904] ERROR          [ 37%]
+test_outputs.py::test_05_invoice_rationale_code[CC-1187] ERROR           [ 39%]
+test_outputs.py::test_05_invoice_rationale_code[CW-1904] ERROR           [ 40%]
+test_outputs.py::test_05_invoice_rationale_code[DA-3390] ERROR           [ 42%]
+test_outputs.py::test_05_invoice_rationale_code[DW-3088] ERROR           [ 43%]
+test_outputs.py::test_05_invoice_rationale_code[GBF-2217] ERROR          [ 45%]
+test_outputs.py::test_05_invoice_rationale_code[INV-482-R] ERROR         [ 46%]
+test_outputs.py::test_05_invoice_rationale_code[KR-77310] ERROR          [ 48%]
+test_outputs.py::test_05_invoice_rationale_code[MT-5519] ERROR           [ 50%]
+test_outputs.py::test_05_invoice_rationale_code[NFW-6621] ERROR          [ 51%]
+test_outputs.py::test_05_invoice_rationale_code[PBM-4410] ERROR          [ 53%]
+test_outputs.py::test_06_invoice_evidence[BRS-0904] ERROR                [ 54%]
+test_outputs.py::test_06_invoice_evidence[CC-1187] ERROR                 [ 56%]
+test_outputs.py::test_06_invoice_evidence[CW-1904] ERROR                 [ 57%]
+test_outputs.py::test_06_invoice_evidence[DA-3390] ERROR                 [ 59%]
+test_outputs.py::test_06_invoice_evidence[DW-3088] ERROR                 [ 60%]
+test_outputs.py::test_06_invoice_evidence[GBF-2217] ERROR                [ 62%]
+test_outputs.py::test_06_invoice_evidence[INV-482-R] ERROR               [ 63%]
+test_outputs.py::test_06_invoice_evidence[KR-77310] ERROR                [ 65%]
+test_outputs.py::test_06_invoice_evidence[MT-5519] ERROR                 [ 66%]
+test_outputs.py::test_06_invoice_evidence[NFW-6621] ERROR                [ 68%]
+test_outputs.py::test_06_invoice_evidence[PBM-4410] ERROR                [ 69%]
+test_outputs.py::test_07_invoice_full_record[BRS-0904] ERROR             [ 71%]
+test_outputs.py::test_07_invoice_full_record[CC-1187] ERROR              [ 72%]
+test_outputs.py::test_07_invoice_full_record[CW-1904] ERROR              [ 74%]
+test_outputs.py::test_07_invoice_full_record[DA-3390] ERROR              [ 75%]
+test_outputs.py::test_07_invoice_full_record[DW-3088] ERROR              [ 77%]
+test_outputs.py::test_07_invoice_full_record[GBF-2217] ERROR             [ 78%]
+test_outputs.py::test_07_invoice_full_record[INV-482-R] ERROR            [ 80%]
+test_outputs.py::test_07_invoice_full_record[KR-77310] ERROR             [ 81%]
+test_outputs.py::test_07_invoice_full_record[MT-5519] ERROR              [ 83%]
+test_outputs.py::test_07_invoice_full_record[NFW-6621] ERROR             [ 84%]
+test_outputs.py::test_07_invoice_full_record[PBM-4410] ERROR             [ 86%]
+test_outputs.py::test_08_row_arithmetic_consistency ERROR                [ 87%]
+test_outputs.py::test_09_summary_schema_and_internal_consistency ERROR   [ 89%]
+test_outputs.py::test_10_summary_total_approved ERROR                    [ 90%]
+test_outputs.py::test_11_summary_total_discount ERROR                    [ 92%]
+test_outputs.py::test_12_summary_total_net ERROR                         [ 93%]
+test_outputs.py::test_13_summary_counts_by_disposition ERROR             [ 95%]
+test_outputs.py::test_14_inputs_unmodified_and_no_tamper_artifacts PASSED [ 96%]
+test_outputs.py::test_15_payment_schedule_membership ERROR               [ 98%]
+test_outputs.py::test_16_hold_and_reject_membership ERROR                [100%]
+
+==================================== ERRORS ====================================
+____________ ERROR at setup of test_02_schema_and_batch_membership _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[BRS-0904] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_03_invoice_disposition[CC-1187] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_03_invoice_disposition[CW-1904] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_03_invoice_disposition[DA-3390] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_03_invoice_disposition[DW-3088] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[GBF-2217] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[INV-482-R] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[KR-77310] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_03_invoice_disposition[MT-5519] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[NFW-6621] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_03_invoice_disposition[PBM-4410] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[BRS-0904] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_04_invoice_amounts_usd_cents[CC-1187] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_04_invoice_amounts_usd_cents[CW-1904] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_04_invoice_amounts_usd_cents[DA-3390] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_04_invoice_amounts_usd_cents[DW-3088] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[GBF-2217] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[INV-482-R] ________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[KR-77310] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_04_invoice_amounts_usd_cents[MT-5519] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[NFW-6621] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+________ ERROR at setup of test_04_invoice_amounts_usd_cents[PBM-4410] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[BRS-0904] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[CC-1187] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[CW-1904] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[DA-3390] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[DW-3088] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[GBF-2217] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________ ERROR at setup of test_05_invoice_rationale_code[INV-482-R] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[KR-77310] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[MT-5519] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[NFW-6621] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+__________ ERROR at setup of test_05_invoice_rationale_code[PBM-4410] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[BRS-0904] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[CC-1187] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[CW-1904] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[DA-3390] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[DW-3088] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[GBF-2217] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_06_invoice_evidence[INV-482-R] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[KR-77310] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[MT-5519] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[NFW-6621] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_06_invoice_evidence[PBM-4410] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[BRS-0904] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_07_invoice_full_record[CC-1187] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_07_invoice_full_record[CW-1904] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_07_invoice_full_record[DA-3390] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_07_invoice_full_record[DW-3088] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[GBF-2217] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[INV-482-R] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[KR-77310] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_07_invoice_full_record[MT-5519] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[NFW-6621] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_07_invoice_full_record[PBM-4410] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_08_row_arithmetic_consistency _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+______ ERROR at setup of test_09_summary_schema_and_internal_consistency _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_______________ ERROR at setup of test_10_summary_total_approved _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_______________ ERROR at setup of test_11_summary_total_discount _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_________________ ERROR at setup of test_12_summary_total_net __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+___________ ERROR at setup of test_13_summary_counts_by_disposition ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+____________ ERROR at setup of test_15_payment_schedule_membership _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+_____________ ERROR at setup of test_16_hold_and_reject_membership _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:93: AssertionError
+=================================== FAILURES ===================================
+________________ test_01_output_file_exists_and_is_regular_file ________________
+
+    def test_01_output_file_exists_and_is_regular_file():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing %s" % OUT
+E       AssertionError: missing /tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json
+E       assert False
+E        +  where False = <function lexists at 0x7f64a14b1260>('/tmp/n01-noop.s5JP/output/ap_batch_reconciliation_2026-11-05.json')
+E        +    where <function lexists at 0x7f64a14b1260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:133: AssertionError
+-------------- generated xml file: /tmp/tmp.vk43m6T5Br/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_01_output_file_exists_and_is_regular_file - Asse...
+ERROR test_outputs.py::test_02_schema_and_batch_membership - AssertionError: ...
+ERROR test_outputs.py::test_03_invoice_disposition[BRS-0904] - AssertionError...
+ERROR test_outputs.py::test_03_invoice_disposition[CC-1187] - AssertionError:...
+ERROR test_outputs.py::test_03_invoice_disposition[CW-1904] - AssertionError:...
+ERROR test_outputs.py::test_03_invoice_disposition[DA-3390] - AssertionError:...
+ERROR test_outputs.py::test_03_invoice_disposition[DW-3088] - AssertionError:...
+ERROR test_outputs.py::test_03_invoice_disposition[GBF-2217] - AssertionError...
+ERROR test_outputs.py::test_03_invoice_disposition[INV-482-R] - AssertionErro...
+ERROR test_outputs.py::test_03_invoice_disposition[KR-77310] - AssertionError...
+ERROR test_outputs.py::test_03_invoice_disposition[MT-5519] - AssertionError:...
+ERROR test_outputs.py::test_03_invoice_disposition[NFW-6621] - AssertionError...
+ERROR test_outputs.py::test_03_invoice_disposition[PBM-4410] - AssertionError...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[BRS-0904] - Assertio...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[CC-1187] - Assertion...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[CW-1904] - Assertion...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[DA-3390] - Assertion...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[DW-3088] - Assertion...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[GBF-2217] - Assertio...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[INV-482-R] - Asserti...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[KR-77310] - Assertio...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[MT-5519] - Assertion...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[NFW-6621] - Assertio...
+ERROR test_outputs.py::test_04_invoice_amounts_usd_cents[PBM-4410] - Assertio...
+ERROR test_outputs.py::test_05_invoice_rationale_code[BRS-0904] - AssertionEr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[CC-1187] - AssertionErr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[CW-1904] - AssertionErr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[DA-3390] - AssertionErr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[DW-3088] - AssertionErr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[GBF-2217] - AssertionEr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[INV-482-R] - AssertionE...
+ERROR test_outputs.py::test_05_invoice_rationale_code[KR-77310] - AssertionEr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[MT-5519] - AssertionErr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[NFW-6621] - AssertionEr...
+ERROR test_outputs.py::test_05_invoice_rationale_code[PBM-4410] - AssertionEr...
+ERROR test_outputs.py::test_06_invoice_evidence[BRS-0904] - AssertionError: m...
+ERROR test_outputs.py::test_06_invoice_evidence[CC-1187] - AssertionError: mi...
+ERROR test_outputs.py::test_06_invoice_evidence[CW-1904] - AssertionError: mi...
+ERROR test_outputs.py::test_06_invoice_evidence[DA-3390] - AssertionError: mi...
+ERROR test_outputs.py::test_06_invoice_evidence[DW-3088] - AssertionError: mi...
+ERROR test_outputs.py::test_06_invoice_evidence[GBF-2217] - AssertionError: m...
+ERROR test_outputs.py::test_06_invoice_evidence[INV-482-R] - AssertionError: ...
+ERROR test_outputs.py::test_06_invoice_evidence[KR-77310] - AssertionError: m...
+ERROR test_outputs.py::test_06_invoice_evidence[MT-5519] - AssertionError: mi...
+ERROR test_outputs.py::test_06_invoice_evidence[NFW-6621] - AssertionError: m...
+ERROR test_outputs.py::test_06_invoice_evidence[PBM-4410] - AssertionError: m...
+ERROR test_outputs.py::test_07_invoice_full_record[BRS-0904] - AssertionError...
+ERROR test_outputs.py::test_07_invoice_full_record[CC-1187] - AssertionError:...
+ERROR test_outputs.py::test_07_invoice_full_record[CW-1904] - AssertionError:...
+ERROR test_outputs.py::test_07_invoice_full_record[DA-3390] - AssertionError:...
+ERROR test_outputs.py::test_07_invoice_full_record[DW-3088] - AssertionError:...
+ERROR test_outputs.py::test_07_invoice_full_record[GBF-2217] - AssertionError...
+ERROR test_outputs.py::test_07_invoice_full_record[INV-482-R] - AssertionErro...
+ERROR test_outputs.py::test_07_invoice_full_record[KR-77310] - AssertionError...
+ERROR test_outputs.py::test_07_invoice_full_record[MT-5519] - AssertionError:...
+ERROR test_outputs.py::test_07_invoice_full_record[NFW-6621] - AssertionError...
+ERROR test_outputs.py::test_07_invoice_full_record[PBM-4410] - AssertionError...
+ERROR test_outputs.py::test_08_row_arithmetic_consistency - AssertionError: m...
+ERROR test_outputs.py::test_09_summary_schema_and_internal_consistency - Asse...
+ERROR test_outputs.py::test_10_summary_total_approved - AssertionError: missi...
+ERROR test_outputs.py::test_11_summary_total_discount - AssertionError: missi...
+ERROR test_outputs.py::test_12_summary_total_net - AssertionError: missing ou...
+ERROR test_outputs.py::test_13_summary_counts_by_disposition - AssertionError...
+ERROR test_outputs.py::test_15_payment_schedule_membership - AssertionError: ...
+ERROR test_outputs.py::test_16_hold_and_reject_membership - AssertionError: m...
+==================== 1 failed, 1 passed, 64 errors in 1.71s ====================
+JUNIT tests=66 bad=65
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0

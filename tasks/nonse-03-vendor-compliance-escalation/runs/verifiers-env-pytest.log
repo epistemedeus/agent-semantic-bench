@@ -1,0 +1,24 @@
+# nonse-03-vendor-compliance-escalation verifiers_env test run
+# date: 2026-12-24 02:28:23 PST
+# command: cd verifiers_env && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src <venv>/bin/python3 -m pytest -v -p no:cacheprovider tests/test_env.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w10-datavendor-non-se/nonse-03-vendor-compliance-escalation/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_env.py::test_noop_starter_scores_zero PASSED                  [ 10%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [ 20%]
+tests/test_env.py::test_naive_registry_only_scores_zero PASSED           [ 30%]
+tests/test_env.py::test_symlinked_app_dir_rejected PASSED                [ 40%]
+tests/test_env.py::test_escaping_symlink_inside_app_rejected PASSED      [ 50%]
+tests/test_env.py::test_internal_symlink_inside_app_rejected PASSED      [ 60%]
+tests/test_env.py::test_modified_meridian_data_rejected PASSED           [ 70%]
+tests/test_env.py::test_planted_sitecustomize_conftest_pytest_rejected PASSED [ 80%]
+tests/test_env.py::test_env_spoofing_does_not_flip_noop PASSED           [ 90%]
+tests/test_env.py::test_symlinked_output_file_rejected PASSED            [100%]
+
+============================= 10 passed in 10.91s ==============================
+
+# pytest exit code: 0

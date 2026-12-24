@@ -1,0 +1,24 @@
+=== VERIFIERS_ENV PYTEST ===
+date_utc=2026-12-24T10:29:18Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w10-datavendor-non-se/nonse-01-ap-three-way-match/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests/test_env.py::test_noop_missing_output_scores_zero PASSED           [  7%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [ 15%]
+tests/test_env.py::test_oracle_is_deterministic_on_second_run PASSED     [ 23%]
+tests/test_env.py::test_symlinked_app_dir_rejected PASSED                [ 30%]
+tests/test_env.py::test_escaping_symlink_inside_app_rejected PASSED      [ 38%]
+tests/test_env.py::test_internal_symlink_inside_app_rejected PASSED      [ 46%]
+tests/test_env.py::test_symlinked_output_file_rejected PASSED            [ 53%]
+tests/test_env.py::test_modified_meridian_data_rejected PASSED           [ 61%]
+tests/test_env.py::test_modified_policy_rejected PASSED                  [ 69%]
+tests/test_env.py::test_planted_sitecustomize_and_conftest_rejected PASSED [ 76%]
+tests/test_env.py::test_env_spoofing_cannot_force_pass_on_noop PASSED    [ 84%]
+tests/test_env.py::test_malformed_output_scores_zero PASSED              [ 92%]
+tests/test_env.py::test_closed_invoice_included_scores_zero PASSED       [100%]
+
+============================= 13 passed in 14.62s ==============================
+pytest exit=0

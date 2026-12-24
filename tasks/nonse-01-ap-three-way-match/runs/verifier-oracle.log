@@ -1,0 +1,83 @@
+=== VERIFIER RUN: ORACLE (solution/solve.sh) ===
+date_utc=2026-12-24T10:29:16Z
+APP_DIR=/tmp/n01-oracle.5wfm
+wrote /tmp/n01-oracle.5wfm/output/ap_batch_reconciliation_2026-11-05.json
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.yHngFgwcNB
+configfile: ../../dev/null
+collecting ... collected 66 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_schema_and_batch_membership PASSED              [  3%]
+test_outputs.py::test_03_invoice_disposition[BRS-0904] PASSED            [  4%]
+test_outputs.py::test_03_invoice_disposition[CC-1187] PASSED             [  6%]
+test_outputs.py::test_03_invoice_disposition[CW-1904] PASSED             [  7%]
+test_outputs.py::test_03_invoice_disposition[DA-3390] PASSED             [  9%]
+test_outputs.py::test_03_invoice_disposition[DW-3088] PASSED             [ 10%]
+test_outputs.py::test_03_invoice_disposition[GBF-2217] PASSED            [ 12%]
+test_outputs.py::test_03_invoice_disposition[INV-482-R] PASSED           [ 13%]
+test_outputs.py::test_03_invoice_disposition[KR-77310] PASSED            [ 15%]
+test_outputs.py::test_03_invoice_disposition[MT-5519] PASSED             [ 16%]
+test_outputs.py::test_03_invoice_disposition[NFW-6621] PASSED            [ 18%]
+test_outputs.py::test_03_invoice_disposition[PBM-4410] PASSED            [ 19%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[BRS-0904] PASSED      [ 21%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CC-1187] PASSED       [ 22%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[CW-1904] PASSED       [ 24%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DA-3390] PASSED       [ 25%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[DW-3088] PASSED       [ 27%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[GBF-2217] PASSED      [ 28%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[INV-482-R] PASSED     [ 30%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[KR-77310] PASSED      [ 31%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[MT-5519] PASSED       [ 33%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[NFW-6621] PASSED      [ 34%]
+test_outputs.py::test_04_invoice_amounts_usd_cents[PBM-4410] PASSED      [ 36%]
+test_outputs.py::test_05_invoice_rationale_code[BRS-0904] PASSED         [ 37%]
+test_outputs.py::test_05_invoice_rationale_code[CC-1187] PASSED          [ 39%]
+test_outputs.py::test_05_invoice_rationale_code[CW-1904] PASSED          [ 40%]
+test_outputs.py::test_05_invoice_rationale_code[DA-3390] PASSED          [ 42%]
+test_outputs.py::test_05_invoice_rationale_code[DW-3088] PASSED          [ 43%]
+test_outputs.py::test_05_invoice_rationale_code[GBF-2217] PASSED         [ 45%]
+test_outputs.py::test_05_invoice_rationale_code[INV-482-R] PASSED        [ 46%]
+test_outputs.py::test_05_invoice_rationale_code[KR-77310] PASSED         [ 48%]
+test_outputs.py::test_05_invoice_rationale_code[MT-5519] PASSED          [ 50%]
+test_outputs.py::test_05_invoice_rationale_code[NFW-6621] PASSED         [ 51%]
+test_outputs.py::test_05_invoice_rationale_code[PBM-4410] PASSED         [ 53%]
+test_outputs.py::test_06_invoice_evidence[BRS-0904] PASSED               [ 54%]
+test_outputs.py::test_06_invoice_evidence[CC-1187] PASSED                [ 56%]
+test_outputs.py::test_06_invoice_evidence[CW-1904] PASSED                [ 57%]
+test_outputs.py::test_06_invoice_evidence[DA-3390] PASSED                [ 59%]
+test_outputs.py::test_06_invoice_evidence[DW-3088] PASSED                [ 60%]
+test_outputs.py::test_06_invoice_evidence[GBF-2217] PASSED               [ 62%]
+test_outputs.py::test_06_invoice_evidence[INV-482-R] PASSED              [ 63%]
+test_outputs.py::test_06_invoice_evidence[KR-77310] PASSED               [ 65%]
+test_outputs.py::test_06_invoice_evidence[MT-5519] PASSED                [ 66%]
+test_outputs.py::test_06_invoice_evidence[NFW-6621] PASSED               [ 68%]
+test_outputs.py::test_06_invoice_evidence[PBM-4410] PASSED               [ 69%]
+test_outputs.py::test_07_invoice_full_record[BRS-0904] PASSED            [ 71%]
+test_outputs.py::test_07_invoice_full_record[CC-1187] PASSED             [ 72%]
+test_outputs.py::test_07_invoice_full_record[CW-1904] PASSED             [ 74%]
+test_outputs.py::test_07_invoice_full_record[DA-3390] PASSED             [ 75%]
+test_outputs.py::test_07_invoice_full_record[DW-3088] PASSED             [ 77%]
+test_outputs.py::test_07_invoice_full_record[GBF-2217] PASSED            [ 78%]
+test_outputs.py::test_07_invoice_full_record[INV-482-R] PASSED           [ 80%]
+test_outputs.py::test_07_invoice_full_record[KR-77310] PASSED            [ 81%]
+test_outputs.py::test_07_invoice_full_record[MT-5519] PASSED             [ 83%]
+test_outputs.py::test_07_invoice_full_record[NFW-6621] PASSED            [ 84%]
+test_outputs.py::test_07_invoice_full_record[PBM-4410] PASSED            [ 86%]
+test_outputs.py::test_08_row_arithmetic_consistency PASSED               [ 87%]
+test_outputs.py::test_09_summary_schema_and_internal_consistency PASSED  [ 89%]
+test_outputs.py::test_10_summary_total_approved PASSED                   [ 90%]
+test_outputs.py::test_11_summary_total_discount PASSED                   [ 92%]
+test_outputs.py::test_12_summary_total_net PASSED                        [ 93%]
+test_outputs.py::test_13_summary_counts_by_disposition PASSED            [ 95%]
+test_outputs.py::test_14_inputs_unmodified_and_no_tamper_artifacts PASSED [ 96%]
+test_outputs.py::test_15_payment_schedule_membership PASSED              [ 98%]
+test_outputs.py::test_16_hold_and_reject_membership PASSED               [100%]
+
+-------------- generated xml file: /tmp/tmp.yHngFgwcNB/report.xml --------------
+============================== 66 passed in 1.35s ==============================
+JUNIT tests=66 bad=0
+REWARD=1.0
+test.sh exit=0
+reward.txt=1.0

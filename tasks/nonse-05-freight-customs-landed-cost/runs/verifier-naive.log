@@ -1,0 +1,1535 @@
+=== VERIFIER RUN: NAIVE SHORTCUT (recomputes from shipments, tariff and broker invoices; applies HMF to air, no MPF min/max clamp, treats any USMCA email as valid, bills DDP duty/fees to importer, ignores CBP reclassification rulings, congestion free-time extensions, duplicate demurrage lines and short-landed cartons) ===
+date_utc=2026-12-24T11:01:03Z
+APP_DIR=/tmp/n05-naive.UeWk
+enterprise_data
+output
+wrote naive output
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.jMpmxSc2B4
+configfile: ../../dev/null
+collecting ... collected 83 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  2%]
+test_outputs.py::test_03_all_40_shipments_present_sorted_and_typed PASSED [  3%]
+test_outputs.py::test_04_clean_shipments_first_half_full_records FAILED  [  4%]
+test_outputs.py::test_05_clean_shipments_second_half_full_records FAILED [  6%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-003] FAILED    [  7%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-007] FAILED    [  8%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-011] FAILED    [  9%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-014] PASSED    [ 10%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-018] FAILED    [ 12%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-022] FAILED    [ 13%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-026] FAILED    [ 14%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-029] FAILED    [ 15%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-033] FAILED    [ 16%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-037] FAILED    [ 18%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-003] PASSED [ 19%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-007] PASSED [ 20%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-011] PASSED [ 21%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-014] PASSED [ 22%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-018] PASSED [ 24%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-022] PASSED [ 25%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-026] FAILED [ 26%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-029] PASSED [ 27%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-033] PASSED [ 28%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-037] FAILED [ 30%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-003] FAILED   [ 31%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-007] FAILED   [ 32%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-011] FAILED   [ 33%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-014] PASSED   [ 34%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-018] FAILED   [ 36%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-022] FAILED   [ 37%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-026] FAILED   [ 38%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-029] PASSED   [ 39%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-033] PASSED   [ 40%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-037] FAILED   [ 42%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-003] PASSED [ 43%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-007] PASSED [ 44%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-011] PASSED [ 45%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-014] PASSED [ 46%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-018] PASSED [ 48%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-022] PASSED [ 49%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-026] PASSED [ 50%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-029] FAILED [ 51%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-033] FAILED [ 53%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-037] PASSED [ 54%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-003] FAILED [ 55%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-007] FAILED [ 56%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-011] FAILED [ 57%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-014] PASSED [ 59%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-018] FAILED [ 60%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-022] FAILED [ 61%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-026] FAILED [ 62%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-029] FAILED [ 63%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-033] FAILED [ 65%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-037] FAILED [ 66%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-003] FAILED    [ 67%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-007] FAILED    [ 68%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-011] FAILED    [ 69%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-014] PASSED    [ 71%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-018] FAILED    [ 72%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-022] FAILED    [ 73%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-026] FAILED    [ 74%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-029] FAILED    [ 75%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-033] FAILED    [ 77%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-037] FAILED    [ 78%]
+test_outputs.py::test_13_air_hmf_is_zero_on_every_air_shipment FAILED    [ 79%]
+test_outputs.py::test_14_mpf_within_min_max_bounds FAILED                [ 80%]
+test_outputs.py::test_15_ddp_shipments_have_zero_duty_mpf_hmf FAILED     [ 81%]
+test_outputs.py::test_16_cif_and_ddp_freight_insurance_zero PASSED       [ 83%]
+test_outputs.py::test_17_half_even_rounding_ties PASSED                  [ 84%]
+test_outputs.py::test_18_dispute_membership FAILED                       [ 85%]
+test_outputs.py::test_19_row_arithmetic_consistency PASSED               [ 86%]
+test_outputs.py::test_20_summary_schema_and_internal_consistency PASSED  [ 87%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_duty_usd_cents] FAILED [ 89%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_mpf_usd_cents] FAILED [ 90%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_hmf_usd_cents] FAILED [ 91%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_demurrage_usd_cents] FAILED [ 92%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_landed_cost_usd_cents] FAILED [ 93%]
+test_outputs.py::test_21_summary_totals_exact[total_billed_usd_cents] PASSED [ 95%]
+test_outputs.py::test_21_summary_totals_exact[total_variance_usd_cents] FAILED [ 96%]
+test_outputs.py::test_21_summary_totals_exact[total_dispute_claim_usd_cents] FAILED [ 97%]
+test_outputs.py::test_22_summary_counts_by_disposition FAILED            [ 98%]
+test_outputs.py::test_23_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_04_clean_shipments_first_half_full_records ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_04_clean_shipments_first_half_full_records(rows):
+        bad = []
+        for sid in CLEAN[:15]:
+            r = rows.get(sid, {})
+            if any(r.get(f) != GT[sid][f] for f in ROW_KEYS):
+                bad.append(sid)
+>       assert not bad, ("clean shipments incorrect", bad)
+E       AssertionError: ('clean shipments incorrect', ['SHP-2026-005', 'SHP-2026-009', 'SHP-2026-016', 'SHP-2026-017'])
+E       assert not ['SHP-2026-005', 'SHP-2026-009', 'SHP-2026-016', 'SHP-2026-017']
+
+test_outputs.py:189: AssertionError
+_______________ test_05_clean_shipments_second_half_full_records _______________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_05_clean_shipments_second_half_full_records(rows):
+        bad = []
+        for sid in CLEAN[15:]:
+            r = rows.get(sid, {})
+            if any(r.get(f) != GT[sid][f] for f in ROW_KEYS):
+                bad.append(sid)
+>       assert not bad, ("clean shipments incorrect", bad)
+E       AssertionError: ('clean shipments incorrect', ['SHP-2026-024', 'SHP-2026-027', 'SHP-2026-028', 'SHP-2026-035'])
+E       assert not ['SHP-2026-024', 'SHP-2026-027', 'SHP-2026-028', 'SHP-2026-035']
+
+test_outputs.py:198: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-003] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-003', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_HMF_NOT_APPLICABLE')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_HMF_NOT_APPLICABLE'
+E             
+E             - DISPUTE_HMF_NOT_APPLICABLE
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-007] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-007', 'disposition', 'DISPUTE_OTHER', 'expected', 'DISPUTE_MPF_MIN_MAX')
+E           assert 'DISPUTE_OTHER' == 'DISPUTE_MPF_MIN_MAX'
+E             
+E             - DISPUTE_MPF_MIN_MAX
+E             + DISPUTE_OTHER
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-011] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-011', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_MPF_MIN_MAX')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_MPF_MIN_MAX'
+E             
+E             - DISPUTE_MPF_MIN_MAX
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-018] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-018', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_USMCA_PREFERENCE')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_USMCA_PREFERENCE'
+E             
+E             - DISPUTE_USMCA_PREFERENCE
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-022] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-022', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_DDP_SELLER_LIABLE')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_DDP_SELLER_LIABLE'
+E             
+E             - DISPUTE_DDP_SELLER_LIABLE
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-026] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-026', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_HTS_RECLASSIFICATION')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_HTS_RECLASSIFICATION'
+E             
+E             - DISPUTE_HTS_RECLASSIFICATION
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-029] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-029', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_DEMURRAGE_FREE_TIME')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_DEMURRAGE_FREE_TIME'
+E             
+E             - DISPUTE_DEMURRAGE_FREE_TIME
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-033] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-033', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_DUPLICATE_CHARGE')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_DUPLICATE_CHARGE'
+E             
+E             - DISPUTE_DUPLICATE_CHARGE
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+________________ test_06_discrepancy_disposition[SHP-2026-037] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_06_discrepancy_disposition(rows, sid):
+>       _check_fields(rows, sid, ["disposition"])
+
+test_outputs.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037', fields = ['disposition']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-037', 'disposition', 'NO_DISCREPANCY', 'expected', 'DISPUTE_SHORT_LANDED')
+E           assert 'NO_DISCREPANCY' == 'DISPUTE_SHORT_LANDED'
+E             
+E             - DISPUTE_SHORT_LANDED
+E             + NO_DISCREPANCY
+
+test_outputs.py:138: AssertionError
+___________ test_07_discrepancy_customs_value_and_hts[SHP-2026-026] ____________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_07_discrepancy_customs_value_and_hts(rows, sid):
+>       _check_fields(rows, sid, ["audited_customs_value_usd_cents", "audited_hts_code"])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+fields = ['audited_customs_value_usd_cents', 'audited_hts_code']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-026', 'audited_hts_code', '8501.10.4040', 'expected', '8483.40.5010')
+E           assert '8501.10.4040' == '8483.40.5010'
+E             
+E             - 8483.40.5010
+E             + 8501.10.4040
+
+test_outputs.py:138: AssertionError
+___________ test_07_discrepancy_customs_value_and_hts[SHP-2026-037] ____________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_07_discrepancy_customs_value_and_hts(rows, sid):
+>       _check_fields(rows, sid, ["audited_customs_value_usd_cents", "audited_hts_code"])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+fields = ['audited_customs_value_usd_cents', 'audited_hts_code']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-037', 'audited_customs_value_usd_cents', 4351900, 'expected', 2977616)
+E           assert 4351900 == 2977616
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-003] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-003', 'audited_hmf_usd_cents', 10812, 'expected', 0)
+E           assert 10812 == 0
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-007] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-007', 'audited_mpf_usd_cents', 1420, 'expected', 3271)
+E           assert 1420 == 3271
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-011] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-011', 'audited_mpf_usd_cents', 74303, 'expected', 63462)
+E           assert 74303 == 63462
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-018] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-018', 'audited_duty_usd_cents', 0, 'expected', 203662)
+E           assert 0 == 203662
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-022] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-022', 'audited_duty_usd_cents', 374436, 'expected', 0)
+E           assert 374436 == 0
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-026] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-026', 'audited_duty_usd_cents', 143018, 'expected', 81260)
+E           assert 143018 == 81260
+
+test_outputs.py:138: AssertionError
+________________ test_08_discrepancy_duty_mpf_hmf[SHP-2026-037] ________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_08_discrepancy_duty_mpf_hmf(rows, sid):
+>       _check_fields(rows, sid, ["audited_duty_usd_cents", "audited_mpf_usd_cents", "audited_hmf_usd_cents"])
+
+test_outputs.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+fields = ['audited_duty_usd_cents', 'audited_mpf_usd_cents', 'audited_hmf_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-037', 'audited_duty_usd_cents', 1201124, 'expected', 821822)
+E           assert 1201124 == 821822
+
+test_outputs.py:138: AssertionError
+___________ test_09_discrepancy_freight_demurrage_exam[SHP-2026-029] ___________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_09_discrepancy_freight_demurrage_exam(rows, sid):
+>       _check_fields(rows, sid, ["audited_freight_usd_cents", "audited_insurance_usd_cents",
+                                  "audited_demurrage_usd_cents", "audited_exam_fee_usd_cents"])
+
+test_outputs.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+fields = ['audited_freight_usd_cents', 'audited_insurance_usd_cents', 'audited_demurrage_usd_cents', 'audited_exam_fee_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-029', 'audited_demurrage_usd_cents', 175000, 'expected', 70000)
+E           assert 175000 == 70000
+
+test_outputs.py:138: AssertionError
+___________ test_09_discrepancy_freight_demurrage_exam[SHP-2026-033] ___________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_09_discrepancy_freight_demurrage_exam(rows, sid):
+>       _check_fields(rows, sid, ["audited_freight_usd_cents", "audited_insurance_usd_cents",
+                                  "audited_demurrage_usd_cents", "audited_exam_fee_usd_cents"])
+
+test_outputs.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+fields = ['audited_freight_usd_cents', 'audited_insurance_usd_cents', 'audited_demurrage_usd_cents', 'audited_exam_fee_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-033', 'audited_demurrage_usd_cents', 140000, 'expected', 70000)
+E           assert 140000 == 70000
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-003] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-003', 'audited_broker_charges_usd_cents', 2231752, 'expected', 2220940)
+E           assert 2231752 == 2220940
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-007] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-007', 'audited_broker_charges_usd_cents', 14969, 'expected', 16820)
+E           assert 14969 == 16820
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-011] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-011', 'audited_broker_charges_usd_cents', 7467699, 'expected', 7456858)
+E           assert 7467699 == 7456858
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-018] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-018', 'audited_broker_charges_usd_cents', 285276, 'expected', 488938)
+E           assert 285276 == 488938
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-022] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-022', 'audited_broker_charges_usd_cents', 449551, 'expected', 35000)
+E           assert 449551 == 35000
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-026] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-026', 'audited_broker_charges_usd_cents', 160837, 'expected', 99079)
+E           assert 160837 == 99079
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-029] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-029', 'audited_broker_charges_usd_cents', 970520, 'expected', 865520)
+E           assert 970520 == 865520
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-033] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-033', 'audited_broker_charges_usd_cents', 165262, 'expected', 95262)
+E           assert 165262 == 95262
+
+test_outputs.py:138: AssertionError
+________ test_10_discrepancy_landed_cost_billed_variance[SHP-2026-037] _________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_10_discrepancy_landed_cost_billed_variance(rows, sid):
+>       _check_fields(rows, sid, ["audited_broker_charges_usd_cents", "audited_total_landed_cost_usd_cents",
+                                  "billed_total_usd_cents", "variance_usd_cents"])
+
+test_outputs.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+fields = ['audited_broker_charges_usd_cents', 'audited_total_landed_cost_usd_cents', 'billed_total_usd_cents', 'variance_usd_cents']
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-037', 'audited_broker_charges_usd_cents', 1221639, 'expected', 835858)
+E           assert 1221639 == 835858
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-003] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-003'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-003', 'audited_broker_charges_usd_cents', 2231752, 'expected', 2220940)
+E           assert 2231752 == 2220940
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-007] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-007'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-007', 'audited_broker_charges_usd_cents', 14969, 'expected', 16820)
+E           assert 14969 == 16820
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-011] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-011'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-011', 'audited_broker_charges_usd_cents', 7467699, 'expected', 7456858)
+E           assert 7467699 == 7456858
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-018] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-018'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-018', 'audited_broker_charges_usd_cents', 285276, 'expected', 488938)
+E           assert 285276 == 488938
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-022] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-022'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-022', 'audited_broker_charges_usd_cents', 449551, 'expected', 35000)
+E           assert 449551 == 35000
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-026] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-026'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-026', 'audited_broker_charges_usd_cents', 160837, 'expected', 99079)
+E           assert 160837 == 99079
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-029] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-029'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-029', 'audited_broker_charges_usd_cents', 970520, 'expected', 865520)
+E           assert 970520 == 865520
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-033] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-033'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-033', 'audited_broker_charges_usd_cents', 165262, 'expected', 95262)
+E           assert 165262 == 95262
+
+test_outputs.py:138: AssertionError
+________________ test_12_discrepancy_full_record[SHP-2026-037] _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+
+    @pytest.mark.parametrize("sid", TRAPS)
+    def test_12_discrepancy_full_record(rows, sid):
+>       _check_fields(rows, sid, ROW_KEYS)
+
+test_outputs.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+sid = 'SHP-2026-037'
+fields = ['audited_broker_charges_usd_cents', 'audited_customs_value_usd_cents', 'audited_demurrage_usd_cents', 'audited_duty_usd_cents', 'audited_exam_fee_usd_cents', 'audited_freight_usd_cents', ...]
+
+    def _check_fields(rows, sid, fields):
+        r = _row(rows, sid)
+        g = GT[sid]
+        for f in fields:
+            got, want = r.get(f), g[f]
+            if f in INT_KEYS:
+                assert _is_int(got), (sid, f, "must be an integer number of USD cents", got)
+>           assert got == want, (sid, f, got, "expected", want)
+E           AssertionError: ('SHP-2026-037', 'audited_broker_charges_usd_cents', 1221639, 'expected', 835858)
+E           assert 1221639 == 835858
+
+test_outputs.py:138: AssertionError
+________________ test_13_air_hmf_is_zero_on_every_air_shipment _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_13_air_hmf_is_zero_on_every_air_shipment(rows):
+        for sid, g in GT.items():
+            if g["transport_mode"] == "AIR":
+>               assert _row(rows, sid).get("audited_hmf_usd_cents") == 0, sid
+E               AssertionError: SHP-2026-003
+E               assert 10812 == 0
+E                +  where 10812 = <built-in method get of dict object at 0x7fde91882300>('audited_hmf_usd_cents')
+E                +    where <built-in method get of dict object at 0x7fde91882300> = {'shipment_id': 'SHP-2026-003', 'supplier_id': 'SUP-101', 'incoterm': 'FOB', 'transport_mode': 'AIR', ...}.get
+E                +      where {'shipment_id': 'SHP-2026-003', 'supplier_id': 'SUP-101', 'incoterm': 'FOB', 'transport_mode': 'AIR', ...} = _row({'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, 'SHP-2026-002': {'shipment_id': 'SHP-2026-002', 'supplier_id': 'SUP-105', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, 'SHP-2026-003': {'shipment_id': 'SHP-2026-003', 'supplier_id': 'SUP-101', 'incoterm': 'FOB', 'transport_mode': 'AIR', ...}, 'SHP-2026-004': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}, 'SHP-2026-003')
+
+test_outputs.py:238: AssertionError
+______________________ test_14_mpf_within_min_max_bounds _______________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_14_mpf_within_min_max_bounds(rows):
+        for sid, r in rows.items():
+            if GT[sid]["incoterm"] == "DDP":
+                continue
+            v = r.get("audited_mpf_usd_cents")
+>           assert _is_int(v) and 3271 <= v <= 63462, (sid, v)
+E           AssertionError: ('SHP-2026-007', 1420)
+E           assert (True and 3271 <= 1420)
+E            +  where True = _is_int(1420)
+
+test_outputs.py:246: AssertionError
+_________________ test_15_ddp_shipments_have_zero_duty_mpf_hmf _________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_15_ddp_shipments_have_zero_duty_mpf_hmf(rows):
+        for sid, g in GT.items():
+            if g["incoterm"] == "DDP":
+                r = _row(rows, sid)
+>               assert [r.get("audited_duty_usd_cents"), r.get("audited_mpf_usd_cents"),
+                        r.get("audited_hmf_usd_cents")] == [0, 0, 0], sid
+E               AssertionError: SHP-2026-009
+E               assert [0, 21056, 7598] == [0, 0, 0]
+E                 
+E                 At index 1 diff: 21056 != 0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                       0,
+E                 -     0,...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+test_outputs.py:253: AssertionError
+__________________________ test_18_dispute_membership __________________________
+
+rows = {'SHP-2026-001': {'shipment_id': 'SHP-2026-001', 'supplier_id': 'SUP-108', 'incoterm': 'FOB', 'transport_mode': 'OCEAN...04': {'shipment_id': 'SHP-2026-004', 'supplier_id': 'SUP-109', 'incoterm': 'FOB', 'transport_mode': 'OCEAN', ...}, ...}
+
+    def test_18_dispute_membership(rows):
+        got = sorted(k for k, r in rows.items() if r.get("disposition") != "NO_DISCREPANCY")
+        want = sorted(k for k, g in GT.items() if g["disposition"] != "NO_DISCREPANCY")
+>       assert got == want, {"disputed": got, "expected": want}
+E       AssertionError: {'disputed': ['SHP-2026-007', 'SHP-2026-009', 'SHP-2026-014', 'SHP-2026-016', 'SHP-2026-017', 'SHP-2026-024', ...], 'expected': ['SHP-2026-003', 'SHP-2026-007', 'SHP-2026-011', 'SHP-2026-014', 'SHP-2026-018', 'SHP-2026-022', ...]}
+E       assert ['SHP-2026-00...026-024', ...] == ['SHP-2026-00...026-022', ...]
+E         
+E         At index 0 diff: 'SHP-2026-007' != 'SHP-2026-003'
+E         Right contains 3 more items, first extra item: 'SHP-2026-029'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'SHP-2026-003',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:272: AssertionError
+__________ test_21_summary_totals_exact[total_audited_duty_usd_cents] __________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_audited_duty_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_audited_duty_usd_cents', 25736648, 'expected', 25031864)
+E       assert (True and 25736648 == 25031864)
+E        +  where True = _is_int(25736648)
+
+test_outputs.py:321: AssertionError
+__________ test_21_summary_totals_exact[total_audited_mpf_usd_cents] ___________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_audited_mpf_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_audited_mpf_usd_cents', 814192, 'expected', 721942)
+E       assert (True and 814192 == 721942)
+E        +  where True = _is_int(814192)
+
+test_outputs.py:321: AssertionError
+__________ test_21_summary_totals_exact[total_audited_hmf_usd_cents] ___________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_audited_hmf_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_audited_hmf_usd_cents', 293804, 'expected', 237224)
+E       assert (True and 293804 == 237224)
+E        +  where True = _is_int(293804)
+
+test_outputs.py:321: AssertionError
+_______ test_21_summary_totals_exact[total_audited_demurrage_usd_cents] ________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_audited_demurrage_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_audited_demurrage_usd_cents', 927500, 'expected', 752500)
+E       assert (True and 927500 == 752500)
+E        +  where True = _is_int(927500)
+
+test_outputs.py:321: AssertionError
+______ test_21_summary_totals_exact[total_audited_landed_cost_usd_cents] _______
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_audited_landed_cost_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_audited_landed_cost_usd_cents', 266605863, 'expected', 264202965)
+E       assert (True and 266605863 == 264202965)
+E        +  where True = _is_int(266605863)
+
+test_outputs.py:321: AssertionError
+____________ test_21_summary_totals_exact[total_variance_usd_cents] ____________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_variance_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_variance_usd_cents', 296631, 'expected', 1325245)
+E       assert (True and 296631 == 1325245)
+E        +  where True = _is_int(296631)
+
+test_outputs.py:321: AssertionError
+_________ test_21_summary_totals_exact[total_dispute_claim_usd_cents] __________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+field = 'total_dispute_claim_usd_cents'
+
+    @pytest.mark.parametrize("field", ["total_audited_duty_usd_cents", "total_audited_mpf_usd_cents",
+                                       "total_audited_hmf_usd_cents", "total_audited_demurrage_usd_cents",
+                                       "total_audited_landed_cost_usd_cents", "total_billed_usd_cents",
+                                       "total_variance_usd_cents", "total_dispute_claim_usd_cents"])
+    def test_21_summary_totals_exact(doc, field):
+        v = doc["summary"][field]
+>       assert _is_int(v) and v == GT_SUMMARY[field], (field, v, "expected", GT_SUMMARY[field])
+E       AssertionError: ('total_dispute_claim_usd_cents', 471315, 'expected', 1528207)
+E       assert (True and 471315 == 1528207)
+E        +  where True = _is_int(471315)
+
+test_outputs.py:321: AssertionError
+____________________ test_22_summary_counts_by_disposition _____________________
+
+doc = {'audit_name': 'landed_cost_audit_40_shipments', 'importer': 'Cascadia Robotics & Motion Components Inc.', 'shipments'..._audited_duty_usd_cents': 25736648, 'total_audited_mpf_usd_cents': 814192, 'total_audited_hmf_usd_cents': 293804, ...}}
+
+    def test_22_summary_counts_by_disposition(doc):
+>       assert doc["summary"]["counts_by_disposition"] == GT_SUMMARY["counts_by_disposition"]
+E       AssertionError: assert {'NO_DISCREPA...ENCE': 1, ...} == {'DISPUTE_DDP...ABLE': 1, ...}
+E         
+E         Differing items:
+E         {'DISPUTE_DDP_SELLER_LIABLE': 0} != {'DISPUTE_DDP_SELLER_LIABLE': 1}
+E         {'DISPUTE_DUPLICATE_CHARGE': 0} != {'DISPUTE_DUPLICATE_CHARGE': 1}
+E         {'DISPUTE_DEMURRAGE_FREE_TIME': 0} != {'DISPUTE_DEMURRAGE_FREE_TIME': 1}
+E         {'DISPUTE_HTS_RECLASSIFICATION': 0} != {'DISPUTE_HTS_RECLASSIFICATION': 1}
+E         {'DISPUTE_SHORT_LANDED': 0} != {'DISPUTE_SHORT_LANDED': 1}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:325: AssertionError
+-------------- generated xml file: /tmp/tmp.jMpmxSc2B4/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_04_clean_shipments_first_half_full_records - Ass...
+FAILED test_outputs.py::test_05_clean_shipments_second_half_full_records - As...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-003] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-007] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-011] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-018] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-022] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-026] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-029] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-033] - Asser...
+FAILED test_outputs.py::test_06_discrepancy_disposition[SHP-2026-037] - Asser...
+FAILED test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-026]
+FAILED test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-037]
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-003] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-007] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-011] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-018] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-022] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-026] - Asse...
+FAILED test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-037] - Asse...
+FAILED test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-029]
+FAILED test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-033]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-003]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-007]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-011]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-018]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-022]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-026]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-029]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-033]
+FAILED test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-037]
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-003] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-007] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-011] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-018] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-022] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-026] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-029] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-033] - Asser...
+FAILED test_outputs.py::test_12_discrepancy_full_record[SHP-2026-037] - Asser...
+FAILED test_outputs.py::test_13_air_hmf_is_zero_on_every_air_shipment - Asser...
+FAILED test_outputs.py::test_14_mpf_within_min_max_bounds - AssertionError: (...
+FAILED test_outputs.py::test_15_ddp_shipments_have_zero_duty_mpf_hmf - Assert...
+FAILED test_outputs.py::test_18_dispute_membership - AssertionError: {'disput...
+FAILED test_outputs.py::test_21_summary_totals_exact[total_audited_duty_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_audited_mpf_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_audited_hmf_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_audited_demurrage_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_audited_landed_cost_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_variance_usd_cents]
+FAILED test_outputs.py::test_21_summary_totals_exact[total_dispute_claim_usd_cents]
+FAILED test_outputs.py::test_22_summary_counts_by_disposition - AssertionErro...
+======================== 52 failed, 31 passed in 2.02s =========================
+JUNIT tests=83 bad=52
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0
+--- naive decisions ---
+SHP-2026-001 NO_DISCREPANCY 2300
+SHP-2026-002 NO_DISCREPANCY 0
+SHP-2026-003 NO_DISCREPANCY 0
+SHP-2026-004 NO_DISCREPANCY 0
+SHP-2026-005 NO_DISCREPANCY -4912
+SHP-2026-006 NO_DISCREPANCY 0
+SHP-2026-007 DISPUTE_OTHER 12000
+SHP-2026-008 NO_DISCREPANCY 0
+SHP-2026-009 DISPUTE_MPF_MIN_MAX -28654
+SHP-2026-010 NO_DISCREPANCY -3100
+SHP-2026-011 NO_DISCREPANCY 0
+SHP-2026-012 NO_DISCREPANCY 0
+SHP-2026-013 NO_DISCREPANCY 0
+SHP-2026-014 DISPUTE_USMCA_PREFERENCE 459315
+SHP-2026-015 NO_DISCREPANCY 0
+SHP-2026-016 DISPUTE_OTHER -5006
+SHP-2026-017 DISPUTE_MPF_MIN_MAX -16556
+SHP-2026-018 NO_DISCREPANCY 0
+SHP-2026-019 NO_DISCREPANCY 0
+SHP-2026-020 NO_DISCREPANCY 0
+SHP-2026-021 NO_DISCREPANCY 0
+SHP-2026-022 NO_DISCREPANCY 0
+SHP-2026-023 NO_DISCREPANCY 0
+SHP-2026-024 DISPUTE_MPF_MIN_MAX -110477
+SHP-2026-025 NO_DISCREPANCY 0
+SHP-2026-026 NO_DISCREPANCY 0
+SHP-2026-027 NO_DISCREPANCY -4116
+SHP-2026-028 NO_DISCREPANCY 1470
+SHP-2026-029 NO_DISCREPANCY 0
+SHP-2026-030 NO_DISCREPANCY 1500
+SHP-2026-031 NO_DISCREPANCY 0
+SHP-2026-032 NO_DISCREPANCY 0
+SHP-2026-033 NO_DISCREPANCY 0
+SHP-2026-034 NO_DISCREPANCY 0
+SHP-2026-035 DISPUTE_OTHER -7133
+SHP-2026-036 NO_DISCREPANCY 0
+SHP-2026-037 NO_DISCREPANCY 0
+SHP-2026-038 NO_DISCREPANCY 0
+SHP-2026-039 NO_DISCREPANCY 0
+SHP-2026-040 NO_DISCREPANCY 0
+naive pass ratio = 31/83 = 0.3735 (< 0.4); binary REWARD=0.0

@@ -1,0 +1,68 @@
+{
+  "description": "Synthetic tariff schedule for the Cascadia Robotics landed cost audit (FY2026).",
+  "hts_codes": {
+    "8482.10.5044": {
+      "description": "Ball bearings, radial, single row",
+      "base_duty_rate": "0.090"
+    },
+    "8483.40.5010": {
+      "description": "Gear boxes and speed changers, fixed ratio",
+      "base_duty_rate": "0.025"
+    },
+    "8483.90.5080": {
+      "description": "Parts of gears and gearing, other",
+      "base_duty_rate": "0.028"
+    },
+    "8501.10.4040": {
+      "description": "Electric motors, AC, under 18.65 W",
+      "base_duty_rate": "0.044"
+    },
+    "8501.52.8040": {
+      "description": "AC motors, multi-phase, 750 W to 14.92 kW",
+      "base_duty_rate": "0.000"
+    },
+    "8544.42.9090": {
+      "description": "Insulated conductors fitted with connectors, not exceeding 1000 V",
+      "base_duty_rate": "0.026"
+    },
+    "9031.80.8085": {
+      "description": "Measuring or checking instruments, other",
+      "base_duty_rate": "0.017"
+    }
+  },
+  "section_301_surtax_by_origin": {
+    "CN": {
+      "8483.40.5010": "0.25",
+      "8482.10.5044": "0.25",
+      "8501.10.4040": "0.25",
+      "8501.52.8040": "0.25",
+      "9031.80.8085": "0.25",
+      "8544.42.9090": "0.25",
+      "8483.90.5080": "0.25"
+    }
+  },
+  "usmca_preferential": {
+    "eligible_origins": [
+      "CA",
+      "MX"
+    ],
+    "preferential_duty_rate": "0.000",
+    "condition": "valid signed USMCA certification of origin on file"
+  },
+  "mpf": {
+    "rate": "0.003464",
+    "min_usd_cents": 3271,
+    "max_usd_cents": 63462,
+    "basis": "per formal entry"
+  },
+  "hmf": {
+    "rate": "0.00125",
+    "applies_to_modes": [
+      "OCEAN"
+    ]
+  },
+  "demurrage": {
+    "rate_usd_cents_per_container_per_day": 17500
+  },
+  "customs_exam_fee_usd_cents": 28500
+}

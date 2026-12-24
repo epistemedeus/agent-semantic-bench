@@ -1,0 +1,1407 @@
+=== VERIFIER RUN: NAIVE SHORTCUT (global amendment release date for protocol versions and eGFR cut-off, trusts any quoted protocol_waiver_id, ignores EDC outage pauses and UTC offsets, ignores grace memos, suspension, and enrollment caps) ===
+date_utc=2026-12-24T11:01:08Z
+APP_DIR=/tmp/n06-naive.qbcpZI
+naive wrote output
+--- naive site ratings and deviations ---
+SITE-01 8 {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0} 0 COMPLIANT
+    SUBJ-0101|ICF_SUPERSEDED_VERSION MAJOR ['SITE-01', 'SUBJ-0101']
+SITE-02 8 {'CRITICAL': 0, 'MAJOR': 0, 'MINOR': 1} 0 COMPLIANT
+    SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14 MINOR ['SUBJ-0205', 'VIS-0050']
+SITE-03 8 {'CRITICAL': 3, 'MAJOR': 1, 'MINOR': 0} 3 AUDIT_HOLD
+    SUBJ-0301|SAE_LATE_REPORT CRITICAL ['SAE-0001', 'SUBJ-0301']
+    SUBJ-0302|SAE_LATE_REPORT CRITICAL ['SAE-0002', 'SUBJ-0302']
+    SUBJ-0304|ICF_OBTAINED_BY_UNAUTHORIZED_STAFF MAJOR ['SITE-03', 'SUBJ-0304']
+    SUBJ-0305|SAE_LATE_REPORT CRITICAL ['SAE-0003', 'SUBJ-0305']
+SITE-04 8 {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0} 0 CAPA_REQUIRED
+    SUBJ-0401|ICF_SIGNED_AFTER_SCREENING CRITICAL ['SITE-04', 'SUBJ-0401']
+    SUBJ-0402|ICF_SUPERSEDED_VERSION MAJOR ['SITE-04', 'SUBJ-0402']
+    SUBJ-0403|ICF_SUPERSEDED_VERSION MAJOR ['SITE-04', 'SUBJ-0403']
+    SUBJ-0405|ICF_SUPERSEDED_VERSION MAJOR ['SITE-04', 'SUBJ-0405']
+SITE-05 8 {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1} 0 CAPA_REQUIRED
+    SUBJ-0501|PROHIBITED_CONMED|clarithromycin MAJOR ['SUBJ-0501', 'VIS-0130']
+    SUBJ-0503|PROHIBITED_CONMED|ketoconazole MAJOR ['SUBJ-0503', 'VIS-0137']
+    SUBJ-0504|VISIT_OUT_OF_WINDOW|Day 56 MINOR ['SUBJ-0504', 'VIS-0144']
+SITE-06 8 {'CRITICAL': 0, 'MAJOR': 0, 'MINOR': 0} 0 COMPLIANT
+SITE-07 8 {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 0} 0 CAPA_REQUIRED
+    SUBJ-0701|ICF_SUPERSEDED_VERSION MAJOR ['SITE-07', 'SUBJ-0701']
+    SUBJ-0702|ICF_SUPERSEDED_VERSION MAJOR ['SITE-07', 'SUBJ-0702']
+SITE-08 8 {'CRITICAL': 2, 'MAJOR': 2, 'MINOR': 0} 2 AUDIT_HOLD
+    SUBJ-0801|SAE_LATE_REPORT CRITICAL ['SAE-0005', 'SUBJ-0801']
+    SUBJ-0803|SAE_NOT_REPORTED CRITICAL ['SAE-0006', 'SUBJ-0803']
+    SUBJ-0805|VISIT_MISSED|Day 56 MAJOR ['SUBJ-0805', 'VIS-0244']
+    SUBJ-0806|MISSED_LAB_DRAW|Day 28 MAJOR ['SUBJ-0806', 'VIS-0247']
+[
+ {
+  "waiver_id": "WVR-204-002",
+  "subject_id": "SUBJ-0201",
+  "site_id": "SITE-02",
+  "criterion": "WASHOUT",
+  "excused_code": "INCL_WASHOUT_MINOR_MISS",
+  "evidence_ids": [
+   "SITE-02",
+   "SUBJ-0201",
+   "WVR-204-002"
+  ]
+ },
+ {
+  "waiver_id": "WVR-204-005",
+  "subject_id": "SUBJ-0202",
+  "site_id": "SITE-02",
+  "criterion": "WASHOUT",
+  "excused_code": "INCL_WASHOUT_MINOR_MISS",
+  "evidence_ids": [
+   "SITE-02",
+   "SUBJ-0202",
+   "WVR-204-005"
+  ]
+ },
+ {
+  "waiver_id": "WVR-204-008",
+  "subject_id": "SUBJ-0203",
+  "site_id": "SITE-02",
+  "criterion": "AGE",
+  "excused_code": "INCL_AGE_MINOR_MISS",
+  "evidence_ids": [
+   "SITE-02",
+   "SUBJ-0203",
+   "WVR-204-008"
+  ]
+ },
+ {
+  "waiver_id": "WVR-204-011",
+  "subject_id": "SUBJ-0703",
+  "site_id": "SITE-07",
+  "criterion": "WASHOUT",
+  "excused_code": "INCL_WASHOUT_MINOR_MISS",
+  "evidence_ids": [
+   "SITE-07",
+   "SUBJ-0703",
+   "WVR-204-011"
+  ]
+ },
+ {
+  "waiver_id": "WVR-204-014",
+  "subject_id": "SUBJ-0704",
+  "site_id": "SITE-07",
+  "criterion": "AGE",
+  "excused_code": "INCL_AGE_MINOR_MISS",
+  "evidence_ids": [
+   "SITE-07",
+   "SUBJ-0704",
+   "WVR-204-014"
+  ]
+ }
+]
+{'sites_audited': 8, 'subjects_audited': 64, 'total_deviations': 19, 'deviation_counts': {'CRITICAL': 6, 'MAJOR': 11, 'MINOR': 2}, 'late_or_unreported_sae_count': 5, 'site_rating_counts': {'AUDIT_HOLD': 2, 'CAPA_REQUIRED': 3, 'COMPLIANT': 3}, 'waived_exception_count': 5}
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.psVz4nHDCG
+configfile: ../../dev/null
+collecting ... collected 92 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  2%]
+test_outputs.py::test_03_deviation_record_schema PASSED                  [  3%]
+test_outputs.py::test_04_site_compliance_rating[SITE-01] FAILED          [  4%]
+test_outputs.py::test_04_site_compliance_rating[SITE-02] FAILED          [  5%]
+test_outputs.py::test_04_site_compliance_rating[SITE-03] PASSED          [  6%]
+test_outputs.py::test_04_site_compliance_rating[SITE-04] PASSED          [  7%]
+test_outputs.py::test_04_site_compliance_rating[SITE-05] PASSED          [  8%]
+test_outputs.py::test_04_site_compliance_rating[SITE-06] FAILED          [  9%]
+test_outputs.py::test_04_site_compliance_rating[SITE-07] PASSED          [ 10%]
+test_outputs.py::test_04_site_compliance_rating[SITE-08] PASSED          [ 11%]
+test_outputs.py::test_05_site_deviation_counts[SITE-01] FAILED           [ 13%]
+test_outputs.py::test_05_site_deviation_counts[SITE-02] FAILED           [ 14%]
+test_outputs.py::test_05_site_deviation_counts[SITE-03] FAILED           [ 15%]
+test_outputs.py::test_05_site_deviation_counts[SITE-04] FAILED           [ 16%]
+test_outputs.py::test_05_site_deviation_counts[SITE-05] PASSED           [ 17%]
+test_outputs.py::test_05_site_deviation_counts[SITE-06] FAILED           [ 18%]
+test_outputs.py::test_05_site_deviation_counts[SITE-07] FAILED           [ 19%]
+test_outputs.py::test_05_site_deviation_counts[SITE-08] PASSED           [ 20%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-01] FAILED        [ 21%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-02] FAILED        [ 22%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-03] FAILED        [ 23%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-04] FAILED        [ 25%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-05] PASSED        [ 26%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-06] FAILED        [ 27%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-07] FAILED        [ 28%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-08] PASSED        [ 29%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-01] FAILED [ 30%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-02] FAILED [ 31%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-03] PASSED [ 32%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-04] PASSED [ 33%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-05] PASSED [ 34%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-06] FAILED [ 35%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-07] FAILED [ 36%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-08] PASSED [ 38%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-01] FAILED   [ 39%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-02] FAILED   [ 40%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-03] FAILED   [ 41%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-04] FAILED   [ 42%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-05] PASSED   [ 43%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-06] FAILED   [ 44%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-07] FAILED   [ 45%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-08] FAILED   [ 46%]
+test_outputs.py::test_09_site_full_record[SITE-01] FAILED                [ 47%]
+test_outputs.py::test_09_site_full_record[SITE-02] FAILED                [ 48%]
+test_outputs.py::test_09_site_full_record[SITE-03] FAILED                [ 50%]
+test_outputs.py::test_09_site_full_record[SITE-04] FAILED                [ 51%]
+test_outputs.py::test_09_site_full_record[SITE-05] PASSED                [ 52%]
+test_outputs.py::test_09_site_full_record[SITE-06] FAILED                [ 53%]
+test_outputs.py::test_09_site_full_record[SITE-07] FAILED                [ 54%]
+test_outputs.py::test_09_site_full_record[SITE-08] FAILED                [ 55%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0101] FAILED [ 56%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0103] FAILED [ 57%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0201] PASSED [ 58%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0202] FAILED [ 59%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0203] FAILED [ 60%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0301] FAILED [ 61%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0302] PASSED [ 63%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0304] PASSED [ 64%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0305] PASSED [ 65%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0401] PASSED [ 66%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0402] FAILED [ 67%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0403] PASSED [ 68%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0405] PASSED [ 69%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0501] PASSED [ 70%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0502] PASSED [ 71%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0503] PASSED [ 72%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0601] FAILED [ 73%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0603] PASSED [ 75%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0604] FAILED [ 76%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0703] FAILED [ 77%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0704] FAILED [ 78%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0708] FAILED [ 79%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0801] PASSED [ 80%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0803] PASSED [ 81%]
+test_outputs.py::test_11_no_screen_failure_subjects_reported PASSED      [ 82%]
+test_outputs.py::test_12_waived_exceptions_schema PASSED                 [ 83%]
+test_outputs.py::test_13_waived_exceptions_exact FAILED                  [ 84%]
+test_outputs.py::test_14_invalid_waiver_claims_not_listed FAILED         [ 85%]
+test_outputs.py::test_15_summary_schema_and_internal_consistency PASSED  [ 86%]
+test_outputs.py::test_16_summary_exact FAILED                            [ 88%]
+test_outputs.py::test_17_site_ratings_partition FAILED                   [ 89%]
+test_outputs.py::test_18_counts_match_listed_deviations PASSED           [ 90%]
+test_outputs.py::test_19_inputs_unmodified_and_no_tamper_artifacts PASSED [ 91%]
+test_outputs.py::test_20_global_deviation_key_set_exact FAILED           [ 92%]
+test_outputs.py::test_21_global_critical_deviation_set_exact FAILED      [ 93%]
+test_outputs.py::test_22_global_major_deviation_set_exact FAILED         [ 94%]
+test_outputs.py::test_23_sae_reporting_deviation_set_exact FAILED        [ 95%]
+test_outputs.py::test_24_icf_version_deviation_set_exact FAILED          [ 96%]
+test_outputs.py::test_25_summary_site_rating_counts_exact FAILED         [ 97%]
+test_outputs.py::test_26_summary_deviation_counts_exact FAILED           [ 98%]
+test_outputs.py::test_27_waived_exception_ids_exact FAILED               [100%]
+
+=================================== FAILURES ===================================
+___________________ test_04_site_compliance_rating[SITE-01] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_04_site_compliance_rating(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("compliance_rating") == GT_SITES[sid]["compliance_rating"], (sid, s.get("compliance_rating"),
+                                                                                 "expected", GT_SITES[sid]["compliance_rating"])
+E       AssertionError: ('SITE-01', 'COMPLIANT', 'expected', 'CAPA_REQUIRED')
+E       assert 'COMPLIANT' == 'CAPA_REQUIRED'
+E         
+E         - CAPA_REQUIRED
+E         + COMPLIANT
+
+test_outputs.py:381: AssertionError
+___________________ test_04_site_compliance_rating[SITE-02] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_04_site_compliance_rating(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("compliance_rating") == GT_SITES[sid]["compliance_rating"], (sid, s.get("compliance_rating"),
+                                                                                 "expected", GT_SITES[sid]["compliance_rating"])
+E       AssertionError: ('SITE-02', 'COMPLIANT', 'expected', 'CAPA_REQUIRED')
+E       assert 'COMPLIANT' == 'CAPA_REQUIRED'
+E         
+E         - CAPA_REQUIRED
+E         + COMPLIANT
+
+test_outputs.py:381: AssertionError
+___________________ test_04_site_compliance_rating[SITE-06] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_04_site_compliance_rating(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("compliance_rating") == GT_SITES[sid]["compliance_rating"], (sid, s.get("compliance_rating"),
+                                                                                 "expected", GT_SITES[sid]["compliance_rating"])
+E       AssertionError: ('SITE-06', 'COMPLIANT', 'expected', 'AUDIT_HOLD')
+E       assert 'COMPLIANT' == 'AUDIT_HOLD'
+E         
+E         - AUDIT_HOLD
+E         + COMPLIANT
+
+test_outputs.py:381: AssertionError
+____________________ test_05_site_deviation_counts[SITE-01] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-01', {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0}, 'expected', {'CRITICAL': 1, 'MAJOR': 1, 'MINOR': 0})
+E       assert {'CRITICAL': ...1, 'MINOR': 0} == {'CRITICAL': ...1, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'CRITICAL': 0} != {'CRITICAL': 1}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+____________________ test_05_site_deviation_counts[SITE-02] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-02', {'CRITICAL': 0, 'MAJOR': 0, 'MINOR': 1}, 'expected', {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1})
+E       assert {'CRITICAL': ...0, 'MINOR': 1} == {'CRITICAL': ...2, 'MINOR': 1}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 0} != {'MAJOR': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+____________________ test_05_site_deviation_counts[SITE-03] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-03'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-03', {'CRITICAL': 3, 'MAJOR': 1, 'MINOR': 0}, 'expected', {'CRITICAL': 2, 'MAJOR': 1, 'MINOR': 0})
+E       assert {'CRITICAL': ...1, 'MINOR': 0} == {'CRITICAL': ...1, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'CRITICAL': 3} != {'CRITICAL': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+____________________ test_05_site_deviation_counts[SITE-04] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-04'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-04', {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'expected', {'CRITICAL': 1, 'MAJOR': 2, 'MINOR': 0})
+E       assert {'CRITICAL': ...3, 'MINOR': 0} == {'CRITICAL': ...2, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 3} != {'MAJOR': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+____________________ test_05_site_deviation_counts[SITE-06] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-06', {'CRITICAL': 0, 'MAJOR': 0, 'MINOR': 0}, 'expected', {'CRITICAL': 2, 'MAJOR': 0, 'MINOR': 0})
+E       assert {'CRITICAL': ...0, 'MINOR': 0} == {'CRITICAL': ...0, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'CRITICAL': 0} != {'CRITICAL': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+____________________ test_05_site_deviation_counts[SITE-07] ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-07'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_05_site_deviation_counts(sites, sid):
+        s = _site(sites, sid)
+>       assert s.get("deviation_counts") == GT_SITES[sid]["deviation_counts"], (sid, s.get("deviation_counts"),
+                                                                              "expected", GT_SITES[sid]["deviation_counts"])
+E       AssertionError: ('SITE-07', {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 0}, 'expected', {'CRITICAL': 0, 'MAJOR': 3, 'MINOR': 0})
+E       assert {'CRITICAL': ...2, 'MINOR': 0} == {'CRITICAL': ...3, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 2} != {'MAJOR': 3}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:388: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-01] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-01', {'missing': ['SUBJ-0101|INCL_EGFR_BELOW_CUTOFF', 'SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE'], 'unexpected': ['SUBJ-0101|ICF_SUPERSEDED_VERSION']})
+E       assert {'SUBJ-0101|I...EDED_VERSION'} == {'SUBJ-0101|I...OVED_AT_SITE'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0101|ICF_SUPERSEDED_VERSION'
+E         Extra items in the right set:
+E         'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF'
+E         'SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE'
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-02] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-02', {'missing': ['SUBJ-0202|INCL_WASHOUT_MINOR_MISS', 'SUBJ-0203|INCL_AGE_MINOR_MISS'], 'unexpected': []})
+E       assert {'SUBJ-0205|V...INDOW|Day 14'} == {'SUBJ-0202|I...INDOW|Day 14'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0203|INCL_AGE_MINOR_MISS'
+E         'SUBJ-0202|INCL_WASHOUT_MINOR_MISS'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-03] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-03'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-03', {'missing': [], 'unexpected': ['SUBJ-0301|SAE_LATE_REPORT']})
+E       assert {'SUBJ-0301|S..._LATE_REPORT'} == {'SUBJ-0302|S..._LATE_REPORT'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0301|SAE_LATE_REPORT'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E         +     'SUBJ-0301|SAE_LATE_REPORT',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-04] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-04'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-04', {'missing': [], 'unexpected': ['SUBJ-0402|ICF_SUPERSEDED_VERSION']})
+E       assert {'SUBJ-0401|I...EDED_VERSION'} == {'SUBJ-0401|I...EDED_VERSION'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0402|ICF_SUPERSEDED_VERSION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'SUBJ-0401|ICF_SIGNED_AFTER_SCREENING',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-06] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-06', {'missing': ['SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION', 'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'], 'unexpected': []})
+E       assert set() == {'SUBJ-0601|R...E_SUSPENSION'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION'
+E         'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+__________________ test_06_site_deviation_set_exact[SITE-07] ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-07'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_06_site_deviation_set_exact(sites, sid):
+        got = set(_devs(_site(sites, sid)))
+        want = set(_gt_devs(sid))
+>       assert got == want, (sid, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SITE-07', {'missing': ['SUBJ-0703|INCL_WASHOUT_MINOR_MISS', 'SUBJ-0704|INCL_AGE_MINOR_MISS', 'SUBJ-0708|ENROLLMENT_OVER_CAP'], 'unexpected': ['SUBJ-0701|ICF_SUPERSEDED_VERSION', 'SUBJ-0702|ICF_SUPERSEDED_VERSION']})
+E       assert {'SUBJ-0701|I...EDED_VERSION'} == {'SUBJ-0703|I...ENT_OVER_CAP'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0701|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0702|ICF_SUPERSEDED_VERSION'
+E         Extra items in the right set:
+E         'SUBJ-0708|ENROLLMENT_OVER_CAP'
+E         'SUBJ-0704|INCL_AGE_MINOR_MISS'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:397: AssertionError
+______________ test_07_site_deviation_severity_and_code[SITE-01] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_07_site_deviation_severity_and_code(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-01', 'missing', 'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF')
+E           assert 'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF' in {'SUBJ-0101|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0101|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0101', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}}
+
+test_outputs.py:404: AssertionError
+______________ test_07_site_deviation_severity_and_code[SITE-02] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_07_site_deviation_severity_and_code(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-02', 'missing', 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS')
+E           assert 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS' in {'SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14': {'deviation_key': 'SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14', 'subject_id': 'SUBJ-0205', 'severity': 'MINOR', 'code': 'VISIT_OUT_OF_WINDOW', ...}}
+
+test_outputs.py:404: AssertionError
+______________ test_07_site_deviation_severity_and_code[SITE-06] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_07_site_deviation_severity_and_code(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-06', 'missing', 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION')
+E           assert 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION' in {}
+
+test_outputs.py:404: AssertionError
+______________ test_07_site_deviation_severity_and_code[SITE-07] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-07'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_07_site_deviation_severity_and_code(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-07', 'missing', 'SUBJ-0703|INCL_WASHOUT_MINOR_MISS')
+E           assert 'SUBJ-0703|INCL_WASHOUT_MINOR_MISS' in {'SUBJ-0701|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0701|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0701', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}, 'SUBJ-0702|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0702|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0702', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}}
+
+test_outputs.py:404: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-01] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-01', 'missing', 'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF')
+E           assert 'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF' in {'SUBJ-0101|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0101|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0101', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}}
+
+test_outputs.py:415: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-02] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-02', 'missing', 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS')
+E           assert 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS' in {'SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14': {'deviation_key': 'SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14', 'subject_id': 'SUBJ-0205', 'severity': 'MINOR', 'code': 'VISIT_OUT_OF_WINDOW', ...}}
+
+test_outputs.py:415: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-03] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-03'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+            assert k in got, (sid, "missing", k)
+>           assert got[k].get("evidence_ids") == g["evidence_ids"], (sid, k, got[k].get("evidence_ids"),
+                                                                     "expected", g["evidence_ids"])
+E           AssertionError: ('SITE-03', 'SUBJ-0302|SAE_LATE_REPORT', ['SAE-0002', 'SUBJ-0302'], 'expected', ['EML-0032', 'MSG-0008', 'SAE-0002', 'SUBJ-0302'])
+E           assert ['SAE-0002', 'SUBJ-0302'] == ['EML-0032', ..., 'SUBJ-0302']
+E             
+E             At index 0 diff: 'SAE-0002' != 'EML-0032'
+E             Right contains 2 more items, first extra item: 'SAE-0002'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0032',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:416: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-04] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-04'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+            assert k in got, (sid, "missing", k)
+>           assert got[k].get("evidence_ids") == g["evidence_ids"], (sid, k, got[k].get("evidence_ids"),
+                                                                     "expected", g["evidence_ids"])
+E           AssertionError: ('SITE-04', 'SUBJ-0403|ICF_SUPERSEDED_VERSION', ['SITE-04', 'SUBJ-0403'], 'expected', ['EML-0018', 'SITE-04', 'SUBJ-0403'])
+E           assert ['SITE-04', 'SUBJ-0403'] == ['EML-0018', ..., 'SUBJ-0403']
+E             
+E             At index 0 diff: 'SITE-04' != 'EML-0018'
+E             Right contains one more item: 'SUBJ-0403'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0018',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:416: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-06] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-06', 'missing', 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION')
+E           assert 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION' in {}
+
+test_outputs.py:415: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-07] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-07'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+>           assert k in got, (sid, "missing", k)
+E           AssertionError: ('SITE-07', 'missing', 'SUBJ-0703|INCL_WASHOUT_MINOR_MISS')
+E           assert 'SUBJ-0703|INCL_WASHOUT_MINOR_MISS' in {'SUBJ-0701|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0701|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0701', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}, 'SUBJ-0702|ICF_SUPERSEDED_VERSION': {'deviation_key': 'SUBJ-0702|ICF_SUPERSEDED_VERSION', 'subject_id': 'SUBJ-0702', 'severity': 'MAJOR', 'code': 'ICF_SUPERSEDED_VERSION', ...}}
+
+test_outputs.py:415: AssertionError
+________________ test_08_site_deviation_evidence_exact[SITE-08] ________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-08'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_08_site_deviation_evidence_exact(sites, sid):
+        got = _devs(_site(sites, sid))
+        for k, g in _gt_devs(sid).items():
+            assert k in got, (sid, "missing", k)
+>           assert got[k].get("evidence_ids") == g["evidence_ids"], (sid, k, got[k].get("evidence_ids"),
+                                                                     "expected", g["evidence_ids"])
+E           AssertionError: ('SITE-08', 'SUBJ-0801|SAE_LATE_REPORT', ['SAE-0005', 'SUBJ-0801'], 'expected', ['EML-0033', 'MSG-0013', 'SAE-0005', 'SUBJ-0801'])
+E           assert ['SAE-0005', 'SUBJ-0801'] == ['EML-0033', ..., 'SUBJ-0801']
+E             
+E             At index 0 diff: 'SAE-0005' != 'EML-0033'
+E             Right contains 2 more items, first extra item: 'SAE-0005'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'EML-0033',...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_outputs.py:416: AssertionError
+______________________ test_09_site_full_record[SITE-01] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-01'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+>       assert s.get("compliance_rating") == g["compliance_rating"], sid
+E       AssertionError: SITE-01
+E       assert 'COMPLIANT' == 'CAPA_REQUIRED'
+E         
+E         - CAPA_REQUIRED
+E         + COMPLIANT
+
+test_outputs.py:424: AssertionError
+______________________ test_09_site_full_record[SITE-02] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-02'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+>       assert s.get("compliance_rating") == g["compliance_rating"], sid
+E       AssertionError: SITE-02
+E       assert 'COMPLIANT' == 'CAPA_REQUIRED'
+E         
+E         - CAPA_REQUIRED
+E         + COMPLIANT
+
+test_outputs.py:424: AssertionError
+______________________ test_09_site_full_record[SITE-03] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-03'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+        assert s.get("compliance_rating") == g["compliance_rating"], sid
+>       assert s.get("deviation_counts") == g["deviation_counts"], sid
+E       AssertionError: SITE-03
+E       assert {'CRITICAL': ...1, 'MINOR': 0} == {'CRITICAL': ...1, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'CRITICAL': 3} != {'CRITICAL': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:425: AssertionError
+______________________ test_09_site_full_record[SITE-04] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-04'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+        assert s.get("compliance_rating") == g["compliance_rating"], sid
+>       assert s.get("deviation_counts") == g["deviation_counts"], sid
+E       AssertionError: SITE-04
+E       assert {'CRITICAL': ...3, 'MINOR': 0} == {'CRITICAL': ...2, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 3} != {'MAJOR': 2}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:425: AssertionError
+______________________ test_09_site_full_record[SITE-06] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-06'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+>       assert s.get("compliance_rating") == g["compliance_rating"], sid
+E       AssertionError: SITE-06
+E       assert 'COMPLIANT' == 'AUDIT_HOLD'
+E         
+E         - AUDIT_HOLD
+E         + COMPLIANT
+
+test_outputs.py:424: AssertionError
+______________________ test_09_site_full_record[SITE-07] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-07'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+        assert s.get("compliance_rating") == g["compliance_rating"], sid
+>       assert s.get("deviation_counts") == g["deviation_counts"], sid
+E       AssertionError: SITE-07
+E       assert {'CRITICAL': ...2, 'MINOR': 0} == {'CRITICAL': ...3, 'MINOR': 0}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 2} != {'MAJOR': 3}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:425: AssertionError
+______________________ test_09_site_full_record[SITE-08] _______________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sid = 'SITE-08'
+
+    @pytest.mark.parametrize("sid", SITE_IDS)
+    def test_09_site_full_record(sites, sid):
+        s = _site(sites, sid)
+        g = GT_SITES[sid]
+        assert s.get("compliance_rating") == g["compliance_rating"], sid
+        assert s.get("deviation_counts") == g["deviation_counts"], sid
+        assert s.get("late_or_unreported_sae_count") == g["late_or_unreported_sae_count"], sid
+        assert s.get("subjects_audited") == g["subjects_audited"], sid
+>       assert s.get("deviations") == g["deviations"], (sid, "deviation records differ")
+E       AssertionError: ('SITE-08', 'deviation records differ')
+E       assert [{'deviation_...B_DRAW', ...}] == [{'deviation_...B_DRAW', ...}]
+E         
+E         At index 0 diff: {'deviation_key': 'SUBJ-0801|SAE_LATE_REPORT', 'subject_id': 'SUBJ-0801', 'severity': 'CRITICAL', 'code': 'SAE_LATE_REPORT', 'visit_name': None, 'evidence_ids': ['SAE-0005', 'SUBJ-0801']} != {'deviation_key': 'SUBJ-0801|SAE_LATE_REPORT', 'subject_id': 'SUBJ-0801', 'severity': 'CRITICAL', 'code': 'SAE_LATE_REPORT', 'visit_name': None, 'evidence_ids': ['EML-0033', 'MSG-0013', 'SAE-0005', 'SUBJ-0801']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               {
+E                   'deviation_key': 'SUBJ-0801|SAE_LATE_REPORT',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:428: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0101] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0101'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0101', {'missing': ['SUBJ-0101|INCL_EGFR_BELOW_CUTOFF'], 'unexpected': ['SUBJ-0101|ICF_SUPERSEDED_VERSION']})
+E       assert {'SUBJ-0101|I...EDED_VERSION'} == {'SUBJ-0101|I...BELOW_CUTOFF'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0101|ICF_SUPERSEDED_VERSION'
+E         Extra items in the right set:
+E         'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0103] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0103'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0103', {'missing': ['SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE'], 'unexpected': []})
+E       assert set() == {'SUBJ-0103|I...OVED_AT_SITE'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0202] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0202'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0202', {'missing': ['SUBJ-0202|INCL_WASHOUT_MINOR_MISS'], 'unexpected': []})
+E       assert set() == {'SUBJ-0202|I...T_MINOR_MISS'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0202|INCL_WASHOUT_MINOR_MISS'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0202|INCL_WASHOUT_MINOR_MISS',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0203] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0203'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0203', {'missing': ['SUBJ-0203|INCL_AGE_MINOR_MISS'], 'unexpected': []})
+E       assert set() == {'SUBJ-0203|I...E_MINOR_MISS'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0203|INCL_AGE_MINOR_MISS'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0203|INCL_AGE_MINOR_MISS',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0301] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0301'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0301', {'missing': [], 'unexpected': ['SUBJ-0301|SAE_LATE_REPORT']})
+E       assert {'SUBJ-0301|SAE_LATE_REPORT'} == set()
+E         
+E         Extra items in the left set:
+E         'SUBJ-0301|SAE_LATE_REPORT'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - set()
+E         + {
+E         +     'SUBJ-0301|SAE_LATE_REPORT',
+E         + }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0402] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0402'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0402', {'missing': [], 'unexpected': ['SUBJ-0402|ICF_SUPERSEDED_VERSION']})
+E       assert {'SUBJ-0402|I...EDED_VERSION'} == set()
+E         
+E         Extra items in the left set:
+E         'SUBJ-0402|ICF_SUPERSEDED_VERSION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - set()
+E         + {
+E         +     'SUBJ-0402|ICF_SUPERSEDED_VERSION',
+E         + }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0601] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0601'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0601', {'missing': ['SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION'], 'unexpected': []})
+E       assert set() == {'SUBJ-0601|R...E_SUSPENSION'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0604] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0604'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0604', {'missing': ['SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'], 'unexpected': []})
+E       assert set() == {'SUBJ-0604|R...E_SUSPENSION'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0703] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0703'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0703', {'missing': ['SUBJ-0703|INCL_WASHOUT_MINOR_MISS'], 'unexpected': []})
+E       assert set() == {'SUBJ-0703|I...T_MINOR_MISS'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0703|INCL_WASHOUT_MINOR_MISS'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0703|INCL_WASHOUT_MINOR_MISS',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0704] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0704'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0704', {'missing': ['SUBJ-0704|INCL_AGE_MINOR_MISS'], 'unexpected': []})
+E       assert set() == {'SUBJ-0704|I...E_MINOR_MISS'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0704|INCL_AGE_MINOR_MISS'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0704|INCL_AGE_MINOR_MISS',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________ test_10_trap_subject_deviations_exact[SUBJ-0708] _______________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+sub = 'SUBJ-0708'
+
+    @pytest.mark.parametrize("sub", TRAP_SUBJECTS)
+    def test_10_trap_subject_deviations_exact(sites, sub):
+        got = _subject_devs(sites, sub)
+        want = _gt_subject_devs(sub)
+>       assert got == want, (sub, {"missing": sorted(want - got), "unexpected": sorted(got - want)})
+E       AssertionError: ('SUBJ-0708', {'missing': ['SUBJ-0708|ENROLLMENT_OVER_CAP'], 'unexpected': []})
+E       assert set() == {'SUBJ-0708|E...ENT_OVER_CAP'}
+E         
+E         Extra items in the right set:
+E         'SUBJ-0708|ENROLLMENT_OVER_CAP'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + set()
+E         - {
+E         -     'SUBJ-0708|ENROLLMENT_OVER_CAP',
+E         - }
+
+test_outputs.py:436: AssertionError
+_______________________ test_13_waived_exceptions_exact ________________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_13_waived_exceptions_exact(doc):
+>       assert doc.get("waived_exceptions") == GT_WAIVED, doc.get("waived_exceptions")
+E       AssertionError: [{'waiver_id': 'WVR-204-002', 'subject_id': 'SUBJ-0201', 'site_id': 'SITE-02', 'criterion': 'WASHOUT', ...}, {'waiver_id': 'WVR-204-005', 'subject_id': 'SUBJ-0202', 'site_id': 'SITE-02', 'criterion': 'WASHOUT', ...}, {'waiver_id': 'WVR-204-008', 'subject_id': 'SUBJ-0203', 'site_id': 'SITE-02', 'criterion': 'AGE', ...}, {'waiver_id': 'WVR-204-011', 'subject_id': 'SUBJ-0703', 'site_id': 'SITE-07', 'criterion': 'WASHOUT', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}]
+E       assert [{'waiver_id'...: 'AGE', ...}] == [{'waiver_id'...ASHOUT', ...}]
+E         
+E         At index 0 diff: {'waiver_id': 'WVR-204-002', 'subject_id': 'SUBJ-0201', 'site_id': 'SITE-02', 'criterion': 'WASHOUT', 'excused_code': 'INCL_WASHOUT_MINOR_MISS', 'evidence_ids': ['SITE-02', 'SUBJ-0201', 'WVR-204-002']} != {'waiver_id': 'WVR-204-002', 'subject_id': 'SUBJ-0201', 'site_id': 'SITE-02', 'criterion': 'WASHOUT', 'excused_code': 'INCL_WASHOUT_MINOR_MISS', 'evidence_ids': ['EML-0019', 'EML-0020', 'SITE-02', 'SUBJ-0201', 'WVR-204-002']}
+E         Left contains 4 more items, first extra item: {'waiver_id': 'WVR-204-005', 'subject_id': 'SUBJ-0202', 'site_id': 'SITE-02', 'crit...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:462: AssertionError
+___________________ test_14_invalid_waiver_claims_not_listed ___________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_14_invalid_waiver_claims_not_listed(doc):
+        ids = {x.get("waiver_id") for x in doc.get("waived_exceptions", []) if isinstance(x, dict)}
+        for bad in ("WVR-204-005", "WVR-204-008", "WVR-204-011", "WVR-204-014"):
+>           assert bad not in ids, "invalid waiver listed as waived exception: %s" % bad
+E           AssertionError: invalid waiver listed as waived exception: WVR-204-005
+E           assert 'WVR-204-005' not in {'WVR-204-002', 'WVR-204-005', 'WVR-204-008', 'WVR-204-011', 'WVR-204-014'}
+
+test_outputs.py:468: AssertionError
+____________________________ test_16_summary_exact _____________________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_16_summary_exact(doc):
+>       assert doc.get("trial_summary") == GT_SUMMARY, doc.get("trial_summary")
+E       AssertionError: {'sites_audited': 8, 'subjects_audited': 64, 'total_deviations': 19, 'deviation_counts': {'CRITICAL': 6, 'MAJOR': 11, 'MINOR': 2}, ...}
+E       assert {'sites_audit...NOR': 2}, ...} == {'sites_audit...NOR': 2}, ...}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'waived_exception_count': 5} != {'waived_exception_count': 1}
+E         {'site_rating_counts': {'AUDIT_HOLD': 2, 'CAPA_REQUIRED': 3, 'COMPLIANT': 3}} != {'site_rating_counts': {'AUDIT_HOLD': 3, 'CAPA_REQUIRED': 5, 'COMPLIANT': 0}}
+E         {'late_or_unreported_sae_count': 5} != {'late_or_unreported_sae_count': 4}
+E         {'total_deviations': 19} != {'total_deviations': 23}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:492: AssertionError
+________________________ test_17_site_ratings_partition ________________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_17_site_ratings_partition(sites):
+        got = {sid: _site(sites, sid).get("compliance_rating") for sid in SITE_IDS}
+        want = {sid: GT_SITES[sid]["compliance_rating"] for sid in SITE_IDS}
+>       assert got == want, {"got": got, "expected": want}
+E       AssertionError: {'got': {'SITE-01': 'COMPLIANT', 'SITE-02': 'COMPLIANT', 'SITE-03': 'AUDIT_HOLD', 'SITE-04': 'CAPA_REQUIRED', ...}, 'expected': {'SITE-01': 'CAPA_REQUIRED', 'SITE-02': 'CAPA_REQUIRED', 'SITE-03': 'AUDIT_HOLD', 'SITE-04': 'CAPA_REQUIRED', ...}}
+E       assert {'SITE-01': '...EQUIRED', ...} == {'SITE-01': '...EQUIRED', ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'SITE-01': 'COMPLIANT'} != {'SITE-01': 'CAPA_REQUIRED'}
+E         {'SITE-06': 'COMPLIANT'} != {'SITE-06': 'AUDIT_HOLD'}
+E         {'SITE-02': 'COMPLIANT'} != {'SITE-02': 'CAPA_REQUIRED'}
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:498: AssertionError
+____________________ test_20_global_deviation_key_set_exact ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_20_global_deviation_key_set_exact(sites):
+        got, want = set(_all(sites)), set(_gt_all())
+>       assert got == want, {"missing": sorted(want - got), "unexpected": sorted(got - want)}
+E       AssertionError: {'missing': ['SUBJ-0101|INCL_EGFR_BELOW_CUTOFF', 'SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE', 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS', 'SUBJ-0203|INCL_AGE_MINOR_MISS', 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION', 'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION', ...], 'unexpected': ['SUBJ-0101|ICF_SUPERSEDED_VERSION', 'SUBJ-0301|SAE_LATE_REPORT', 'SUBJ-0402|ICF_SUPERSEDED_VERSION', 'SUBJ-0701|ICF_SUPERSEDED_VERSION', 'SUBJ-0702|ICF_SUPERSEDED_VERSION']}
+E       assert {'SUBJ-0101|I..._REPORT', ...} == {'SUBJ-0101|I..._REPORT', ...}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0701|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0402|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0101|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0702|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0301|SAE_LATE_REPORT'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:549: AssertionError
+_________________ test_21_global_critical_deviation_set_exact __________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_21_global_critical_deviation_set_exact(sites):
+        got = {k for k, x in _all(sites).items() if x.get("severity") == "CRITICAL"}
+        want = {k for k, x in _gt_all().items() if x["severity"] == "CRITICAL"}
+>       assert got == want, {"missing": sorted(want - got), "unexpected": sorted(got - want)}
+E       AssertionError: {'missing': ['SUBJ-0101|INCL_EGFR_BELOW_CUTOFF', 'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION', 'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'], 'unexpected': ['SUBJ-0301|SAE_LATE_REPORT']}
+E       assert {'SUBJ-0301|S...NOT_REPORTED'} == {'SUBJ-0101|I...PENSION', ...}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0301|SAE_LATE_REPORT'
+E         Extra items in the right set:
+E         'SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION'
+E         'SUBJ-0101|INCL_EGFR_BELOW_CUTOFF'
+E         'SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:555: AssertionError
+___________________ test_22_global_major_deviation_set_exact ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_22_global_major_deviation_set_exact(sites):
+        got = {k for k, x in _all(sites).items() if x.get("severity") == "MAJOR"}
+        want = {k for k, x in _gt_all().items() if x["severity"] == "MAJOR"}
+>       assert got == want, {"missing": sorted(want - got), "unexpected": sorted(got - want)}
+E       AssertionError: {'missing': ['SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE', 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS', 'SUBJ-0203|INCL_AGE_MINOR_MISS', 'SUBJ-0703|INCL_WASHOUT_MINOR_MISS', 'SUBJ-0704|INCL_AGE_MINOR_MISS', 'SUBJ-0708|ENROLLMENT_OVER_CAP'], 'unexpected': ['SUBJ-0101|ICF_SUPERSEDED_VERSION', 'SUBJ-0402|ICF_SUPERSEDED_VERSION', 'SUBJ-0701|ICF_SUPERSEDED_VERSION', 'SUBJ-0702|ICF_SUPERSEDED_VERSION']}
+E       assert {'SUBJ-0101|I...romycin', ...} == {'SUBJ-0103|I...VERSION', ...}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0701|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0702|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0402|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0101|ICF_SUPERSEDED_VERSION'
+E         Extra items in the right set:...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:561: AssertionError
+__________________ test_23_sae_reporting_deviation_set_exact ___________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_23_sae_reporting_deviation_set_exact(sites):
+        got = {k for k, x in _all(sites).items() if x.get("code") in ("SAE_LATE_REPORT", "SAE_NOT_REPORTED")}
+        want = {k for k, x in _gt_all().items() if x["code"] in ("SAE_LATE_REPORT", "SAE_NOT_REPORTED")}
+>       assert got == want, {"missing": sorted(want - got), "unexpected": sorted(got - want)}
+E       AssertionError: {'missing': [], 'unexpected': ['SUBJ-0301|SAE_LATE_REPORT']}
+E       assert {'SUBJ-0301|S...NOT_REPORTED'} == {'SUBJ-0302|S...NOT_REPORTED'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0301|SAE_LATE_REPORT'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E         +     'SUBJ-0301|SAE_LATE_REPORT',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:567: AssertionError
+___________________ test_24_icf_version_deviation_set_exact ____________________
+
+sites = {'SITE-01': {'site_id': 'SITE-01', 'subjects_audited': 8, 'deviation_counts': {'CRITICAL': 0, 'MAJOR': 1, 'MINOR': 0},...audited': 8, 'deviation_counts': {'CRITICAL': 1, 'MAJOR': 3, 'MINOR': 0}, 'late_or_unreported_sae_count': 0, ...}, ...}
+
+    def test_24_icf_version_deviation_set_exact(sites):
+        codes = ("ICF_VERSION_NOT_APPROVED_AT_SITE", "ICF_SUPERSEDED_VERSION", "ICF_SIGNED_AFTER_SCREENING")
+        got = {k for k, x in _all(sites).items() if x.get("code") in codes}
+        want = {k for k, x in _gt_all().items() if x["code"] in codes}
+>       assert got == want, {"missing": sorted(want - got), "unexpected": sorted(got - want)}
+E       AssertionError: {'missing': ['SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE'], 'unexpected': ['SUBJ-0101|ICF_SUPERSEDED_VERSION', 'SUBJ-0402|ICF_SUPERSEDED_VERSION', 'SUBJ-0701|ICF_SUPERSEDED_VERSION', 'SUBJ-0702|ICF_SUPERSEDED_VERSION']}
+E       assert {'SUBJ-0101|I...VERSION', ...} == {'SUBJ-0103|I...EDED_VERSION'}
+E         
+E         Extra items in the left set:
+E         'SUBJ-0701|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0702|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0402|ICF_SUPERSEDED_VERSION'
+E         'SUBJ-0101|ICF_SUPERSEDED_VERSION'
+E         Extra items in the right set:...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:574: AssertionError
+___________________ test_25_summary_site_rating_counts_exact ___________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_25_summary_site_rating_counts_exact(doc):
+>       assert doc["trial_summary"].get("site_rating_counts") == GT_SUMMARY["site_rating_counts"], doc["trial_summary"]
+E       AssertionError: {'sites_audited': 8, 'subjects_audited': 64, 'total_deviations': 19, 'deviation_counts': {'CRITICAL': 6, 'MAJOR': 11, 'MINOR': 2}, ...}
+E       assert {'AUDIT_HOLD'...COMPLIANT': 3} == {'AUDIT_HOLD'...COMPLIANT': 0}
+E         
+E         Differing items:
+E         {'AUDIT_HOLD': 2} != {'AUDIT_HOLD': 3}
+E         {'COMPLIANT': 3} != {'COMPLIANT': 0}
+E         {'CAPA_REQUIRED': 3} != {'CAPA_REQUIRED': 5}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:578: AssertionError
+____________________ test_26_summary_deviation_counts_exact ____________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_26_summary_deviation_counts_exact(doc):
+        s = doc["trial_summary"]
+>       assert s.get("deviation_counts") == GT_SUMMARY["deviation_counts"], s.get("deviation_counts")
+E       AssertionError: {'CRITICAL': 6, 'MAJOR': 11, 'MINOR': 2}
+E       assert {'CRITICAL': ...1, 'MINOR': 2} == {'CRITICAL': ...3, 'MINOR': 2}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'MAJOR': 11} != {'MAJOR': 13}
+E         {'CRITICAL': 6} != {'CRITICAL': 8}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:583: AssertionError
+______________________ test_27_waived_exception_ids_exact ______________________
+
+doc = {'protocol_id': 'NRM-204', 'audit_date': '2026-11-30', 'sites': [{'site_id': 'SITE-01', 'subjects_audited': 8, 'deviat...T', ...}, {'waiver_id': 'WVR-204-014', 'subject_id': 'SUBJ-0704', 'site_id': 'SITE-07', 'criterion': 'AGE', ...}], ...}
+
+    def test_27_waived_exception_ids_exact(doc):
+        got = sorted((x.get("subject_id"), x.get("waiver_id")) for x in doc.get("waived_exceptions", []))
+        want = sorted((x["subject_id"], x["waiver_id"]) for x in GT_WAIVED)
+>       assert got == want, {"got": got, "expected": want}
+E       AssertionError: {'got': [('SUBJ-0201', 'WVR-204-002'), ('SUBJ-0202', 'WVR-204-005'), ('SUBJ-0203', 'WVR-204-008'), ('SUBJ-0703', 'WVR-204-011'), ('SUBJ-0704', 'WVR-204-014')], 'expected': [('SUBJ-0201', 'WVR-204-002')]}
+E       assert [('SUBJ-0201'...WVR-204-014')] == [('SUBJ-0201', 'WVR-204-002')]
+E         
+E         Left contains 4 more items, first extra item: ('SUBJ-0202', 'WVR-204-005')
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               (
+E                   'SUBJ-0201',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:592: AssertionError
+-------------- generated xml file: /tmp/tmp.psVz4nHDCG/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_04_site_compliance_rating[SITE-01] - AssertionEr...
+FAILED test_outputs.py::test_04_site_compliance_rating[SITE-02] - AssertionEr...
+FAILED test_outputs.py::test_04_site_compliance_rating[SITE-06] - AssertionEr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-01] - AssertionErr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-02] - AssertionErr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-03] - AssertionErr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-04] - AssertionErr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-06] - AssertionErr...
+FAILED test_outputs.py::test_05_site_deviation_counts[SITE-07] - AssertionErr...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-01] - Assertion...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-02] - Assertion...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-03] - Assertion...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-04] - Assertion...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-06] - Assertion...
+FAILED test_outputs.py::test_06_site_deviation_set_exact[SITE-07] - Assertion...
+FAILED test_outputs.py::test_07_site_deviation_severity_and_code[SITE-01] - A...
+FAILED test_outputs.py::test_07_site_deviation_severity_and_code[SITE-02] - A...
+FAILED test_outputs.py::test_07_site_deviation_severity_and_code[SITE-06] - A...
+FAILED test_outputs.py::test_07_site_deviation_severity_and_code[SITE-07] - A...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-01] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-02] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-03] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-04] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-06] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-07] - Asse...
+FAILED test_outputs.py::test_08_site_deviation_evidence_exact[SITE-08] - Asse...
+FAILED test_outputs.py::test_09_site_full_record[SITE-01] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-02] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-03] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-04] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-06] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-07] - AssertionError: S...
+FAILED test_outputs.py::test_09_site_full_record[SITE-08] - AssertionError: (...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0101] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0103] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0202] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0203] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0301] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0402] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0601] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0604] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0703] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0704] - As...
+FAILED test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0708] - As...
+FAILED test_outputs.py::test_13_waived_exceptions_exact - AssertionError: [{'...
+FAILED test_outputs.py::test_14_invalid_waiver_claims_not_listed - AssertionE...
+FAILED test_outputs.py::test_16_summary_exact - AssertionError: {'sites_audit...
+FAILED test_outputs.py::test_17_site_ratings_partition - AssertionError: {'go...
+FAILED test_outputs.py::test_20_global_deviation_key_set_exact - AssertionErr...
+FAILED test_outputs.py::test_21_global_critical_deviation_set_exact - Asserti...
+FAILED test_outputs.py::test_22_global_major_deviation_set_exact - AssertionE...
+FAILED test_outputs.py::test_23_sae_reporting_deviation_set_exact - Assertion...
+FAILED test_outputs.py::test_24_icf_version_deviation_set_exact - AssertionEr...
+FAILED test_outputs.py::test_25_summary_site_rating_counts_exact - AssertionE...
+FAILED test_outputs.py::test_26_summary_deviation_counts_exact - AssertionErr...
+FAILED test_outputs.py::test_27_waived_exception_ids_exact - AssertionError: ...
+======================== 56 failed, 36 passed in 2.07s =========================
+JUNIT tests=92 bad=56
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0

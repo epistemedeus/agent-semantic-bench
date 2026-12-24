@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/nonse-06-clinical-trial-protocol-audit"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "non-se-agentic-work"
+difficulty = "hard"
+target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
+difficulty_explanation = "Clinical trial site compliance audit over a synthetic multi-file Protocol NRM-204 dataset (sites, enrollment, visits, SAE reports, IRB/CRA email, clinical ops chat). Coupled traps: protocol v3.0 eGFR cut-off applies only from each site's own IRB approval date, ICF versions signed before site approval, re-consent grace windows, consent dated after screening, consent by unauthorized staff, Medical Monitor waivers that are valid only if written, signed by the Medical Monitor, approved strictly before randomization, and not rescinded, site suspension periods, enrollment caps, visit windows, prohibited medication washout boundaries, and SAE 24-hour clocks paused only by sponsor-verified EDC outages with UTC offset conversion. A naive audit that uses the global amendment date, trusts any quoted waiver id, and ignores outage pauses passes well under 40 percent of checks."
+tags = ["clinical-trial", "protocol-deviation", "gcp", "pharmacovigilance", "non-se", "agentic-work", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

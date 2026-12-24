@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonse-05-freight-customs-landed-cost"
+version = "0.1.0"
+description = "Harbor 1.4 and verifiers environment for the Cascadia freight landed cost audit non-SE agentic work task."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

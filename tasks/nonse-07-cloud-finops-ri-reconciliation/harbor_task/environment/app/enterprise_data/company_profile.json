@@ -1,0 +1,42 @@
+{
+  "company": "Stratos Data Systems Inc.",
+  "domain": "stratos-sys.example",
+  "fictional": true,
+  "note": "All records are synthetic and generated for evaluation. No real customer, vendor, or billing data.",
+  "reconciliation_period": "2026-11",
+  "period_start_utc": "2026-11-01T00:00:00Z",
+  "period_end_utc": "2026-12-01T00:00:00Z",
+  "period_hours": 720,
+  "cost_centers": [
+    {
+      "cost_center": "CC-CORE",
+      "name": "Core Platform"
+    },
+    {
+      "cost_center": "CC-ML",
+      "name": "Machine Learning"
+    },
+    {
+      "cost_center": "CC-DATA",
+      "name": "Data Engineering"
+    },
+    {
+      "cost_center": "CC-EDGE",
+      "name": "Edge Delivery"
+    },
+    {
+      "cost_center": "CC-SEC",
+      "name": "Security"
+    },
+    {
+      "cost_center": "CC-SANDBOX",
+      "name": "Sandbox and Experimentation"
+    }
+  ],
+  "providers": [
+    "AWS",
+    "GCP"
+  ],
+  "currency": "USD",
+  "money_unit": "integer USD cents"
+}

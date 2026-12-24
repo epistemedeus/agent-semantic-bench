@@ -1,0 +1,664 @@
+# runs/verifier-naive.log  nonse-04-asc606-deferred-revenue  captured 2026-12-24T11:00:32Z
+isolated APP_DIR copy: /tmp/nonse04_app.dXaVdZ
+naive shortcut exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.oKxDniOA8I
+configfile: ../../dev/null
+collecting ... collected 33 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  3%]
+test_outputs.py::test_02_schema_and_contract_membership PASSED           [  6%]
+test_outputs.py::test_03_summary_schema PASSED                           [  9%]
+test_outputs.py::test_10_contract_hca_c_1001 FAILED                      [ 12%]
+test_outputs.py::test_11_contract_hca_c_1002 FAILED                      [ 15%]
+test_outputs.py::test_12_contract_hca_c_1003 FAILED                      [ 18%]
+test_outputs.py::test_13_contract_hca_c_1004 FAILED                      [ 21%]
+test_outputs.py::test_14_contract_hca_c_1005 FAILED                      [ 24%]
+test_outputs.py::test_15_contract_hca_c_1006 FAILED                      [ 27%]
+test_outputs.py::test_16_contract_hca_c_1007 FAILED                      [ 30%]
+test_outputs.py::test_17_contract_hca_c_1008 FAILED                      [ 33%]
+test_outputs.py::test_18_contract_hca_c_1009 FAILED                      [ 36%]
+test_outputs.py::test_19_contract_hca_c_1010 FAILED                      [ 39%]
+test_outputs.py::test_20_contract_hca_c_1011 FAILED                      [ 42%]
+test_outputs.py::test_21_contract_hca_c_1012 FAILED                      [ 45%]
+test_outputs.py::test_22_contract_hca_c_1013 FAILED                      [ 48%]
+test_outputs.py::test_23_contract_hca_c_1014 FAILED                      [ 51%]
+test_outputs.py::test_24_contract_hca_c_1015 FAILED                      [ 54%]
+test_outputs.py::test_25_contract_hca_c_1016 FAILED                      [ 57%]
+test_outputs.py::test_26_contract_hca_c_1017 FAILED                      [ 60%]
+test_outputs.py::test_27_contract_hca_c_1018 FAILED                      [ 63%]
+test_outputs.py::test_28_contract_hca_c_1019 FAILED                      [ 66%]
+test_outputs.py::test_29_contract_hca_c_1020 FAILED                      [ 69%]
+test_outputs.py::test_30_contract_hca_c_1021 FAILED                      [ 72%]
+test_outputs.py::test_31_contract_hca_c_1022 FAILED                      [ 75%]
+test_outputs.py::test_60_summary_opening_balances FAILED                 [ 78%]
+test_outputs.py::test_61_summary_q4_billings FAILED                      [ 81%]
+test_outputs.py::test_62_summary_q4_revenue FAILED                       [ 84%]
+test_outputs.py::test_63_summary_ending_balances FAILED                  [ 87%]
+test_outputs.py::test_64_summary_counts FAILED                           [ 90%]
+test_outputs.py::test_65_summary_consistent_with_rows_and_rollforward PASSED [ 93%]
+test_outputs.py::test_66_deferred_contract_currency_balances FAILED      [ 96%]
+test_outputs.py::test_67_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_10_contract_hca_c_1001 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1001'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1001', 'recognized_q4_revenue_usd_cents', 3000000, 3024658)
+E           assert 3000000 == 3024658
+
+test_outputs.py:111: AssertionError
+_________________________ test_11_contract_hca_c_1002 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1002'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1002', 'recognized_q4_revenue_usd_cents', 2192582, 2198321)
+E           assert 2192582 == 2198321
+
+test_outputs.py:111: AssertionError
+_________________________ test_12_contract_hca_c_1003 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1003'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1003', 'recognized_q4_revenue_usd_cents', 1888800, 2380406)
+E           assert 1888800 == 2380406
+
+test_outputs.py:111: AssertionError
+_________________________ test_13_contract_hca_c_1004 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1004'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1004', 'recognized_q4_revenue_usd_cents', 1329480, 1340408)
+E           assert 1329480 == 1340408
+
+test_outputs.py:111: AssertionError
+_________________________ test_14_contract_hca_c_1005 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1005'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1005', 'recognized_q4_revenue_usd_cents', 913993, 1668402)
+E           assert 913993 == 1668402
+
+test_outputs.py:111: AssertionError
+_________________________ test_15_contract_hca_c_1006 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1006'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1006', 'recognized_q4_revenue_usd_cents', 912500, 920000)
+E           assert 912500 == 920000
+
+test_outputs.py:111: AssertionError
+_________________________ test_16_contract_hca_c_1007 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1007'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1007', 'recognized_q4_revenue_usd_cents', 4043082, 3784730)
+E           assert 4043082 == 3784730
+
+test_outputs.py:111: AssertionError
+_________________________ test_17_contract_hca_c_1008 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1008'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1008', 'recognized_q4_revenue_usd_cents', 1250000, 1280000)
+E           assert 1250000 == 1280000
+
+test_outputs.py:111: AssertionError
+_________________________ test_18_contract_hca_c_1009 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1009'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1009', 'recognized_q4_revenue_usd_cents', 3144879, 3176710)
+E           assert 3144879 == 3176710
+
+test_outputs.py:111: AssertionError
+_________________________ test_19_contract_hca_c_1010 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1010'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1010', 'recognized_q4_revenue_usd_cents', 1085180, 1086732)
+E           assert 1085180 == 1086732
+
+test_outputs.py:111: AssertionError
+_________________________ test_20_contract_hca_c_1011 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1011'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1011', 'recognized_q4_revenue_usd_cents', 2011140, 2027670)
+E           assert 2011140 == 2027670
+
+test_outputs.py:111: AssertionError
+_________________________ test_21_contract_hca_c_1012 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1012'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1012', 'recognized_q4_revenue_usd_cents', 1564560, 1577107)
+E           assert 1564560 == 1577107
+
+test_outputs.py:111: AssertionError
+_________________________ test_22_contract_hca_c_1013 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1013'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1013', 'recognized_q4_revenue_usd_cents', 15500000, 15512329)
+E           assert 15500000 == 15512329
+
+test_outputs.py:111: AssertionError
+_________________________ test_23_contract_hca_c_1014 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1014'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1014', 'recognized_q4_revenue_usd_cents', 1364612, 1375832)
+E           assert 1364612 == 1375832
+
+test_outputs.py:111: AssertionError
+_________________________ test_24_contract_hca_c_1015 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1015'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1015', 'recognized_q4_revenue_usd_cents', 1069950, 1801472)
+E           assert 1069950 == 1801472
+
+test_outputs.py:111: AssertionError
+_________________________ test_25_contract_hca_c_1016 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1016'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1016', 'recognized_q4_revenue_usd_cents', 5357142, 5383561)
+E           assert 5357142 == 5383561
+
+test_outputs.py:111: AssertionError
+_________________________ test_26_contract_hca_c_1017 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1017'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1017', 'recognized_q4_revenue_usd_cents', 1081322, 1085089)
+E           assert 1081322 == 1085089
+
+test_outputs.py:111: AssertionError
+_________________________ test_27_contract_hca_c_1018 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1018'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1018', 'recognized_q4_revenue_usd_cents', 700000, 552000)
+E           assert 700000 == 552000
+
+test_outputs.py:111: AssertionError
+_________________________ test_28_contract_hca_c_1019 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1019'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1019', 'recognized_q4_revenue_usd_cents', 4841600, 3158548)
+E           assert 4841600 == 3158548
+
+test_outputs.py:111: AssertionError
+_________________________ test_29_contract_hca_c_1020 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1020'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1020', 'recognized_q4_revenue_usd_cents', 1188320, 1205024)
+E           assert 1188320 == 1205024
+
+test_outputs.py:111: AssertionError
+_________________________ test_30_contract_hca_c_1021 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1021'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1021', 'recognized_q4_revenue_usd_cents', 8650000, 8669726)
+E           assert 8650000 == 8669726
+
+test_outputs.py:111: AssertionError
+_________________________ test_31_contract_hca_c_1022 __________________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def t_contract(rows):
+>       _amounts(rows, cid)
+
+test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+cid = 'HCA-C-1022'
+
+    def _amounts(rows, cid):
+        r = _row(rows, cid)
+        g = GT[cid]
+        for f in AMOUNT_KEYS:
+            assert _is_int(r.get(f)), (cid, f, r.get(f))
+>           assert r[f] == g[f], (cid, f, r[f], g[f])
+E           AssertionError: ('HCA-C-1022', 'recognized_q4_revenue_usd_cents', 1140930, 1150309)
+E           assert 1140930 == 1150309
+
+test_outputs.py:111: AssertionError
+_______________________ test_60_summary_opening_balances _______________________
+
+doc = {'reporting_date': '2026-12-31', 'period': '2026-Q4', 'functional_currency': 'USD', 'contracts': [{'contract_id': 'HCA...006', 'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 912500, ...}, ...], ...}
+
+    def test_60_summary_opening_balances(doc):
+        s = doc["summary"]
+        assert s["contract_count"] == GT_SUMMARY["contract_count"]
+>       assert s["opening_deferred_revenue_usd_cents"] == GT_SUMMARY["opening_deferred_revenue_usd_cents"], s["opening_deferred_revenue_usd_cents"]
+E       AssertionError: 82212349
+E       assert 82212349 == 73184884
+
+test_outputs.py:189: AssertionError
+_________________________ test_61_summary_q4_billings __________________________
+
+doc = {'reporting_date': '2026-12-31', 'period': '2026-Q4', 'functional_currency': 'USD', 'contracts': [{'contract_id': 'HCA...006', 'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 912500, ...}, ...], ...}
+
+    def test_61_summary_q4_billings(doc):
+>       assert doc["summary"]["q4_billings_usd_cents"] == GT_SUMMARY["q4_billings_usd_cents"], doc["summary"]["q4_billings_usd_cents"]
+E       AssertionError: 32998592
+E       assert 32998592 == 33793626
+
+test_outputs.py:194: AssertionError
+__________________________ test_62_summary_q4_revenue __________________________
+
+doc = {'reporting_date': '2026-12-31', 'period': '2026-Q4', 'functional_currency': 'USD', 'contracts': [{'contract_id': 'HCA...006', 'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 912500, ...}, ...], ...}
+
+    def test_62_summary_q4_revenue(doc):
+>       assert doc["summary"]["q4_recognized_revenue_usd_cents"] == GT_SUMMARY["q4_recognized_revenue_usd_cents"], doc["summary"]["q4_recognized_revenue_usd_cents"]
+E       AssertionError: 64230072
+E       assert 64230072 == 64359034
+
+test_outputs.py:198: AssertionError
+_______________________ test_63_summary_ending_balances ________________________
+
+doc = {'reporting_date': '2026-12-31', 'period': '2026-Q4', 'functional_currency': 'USD', 'contracts': [{'contract_id': 'HCA...006', 'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 912500, ...}, ...], ...}
+
+    def test_63_summary_ending_balances(doc):
+        s = doc["summary"]
+>       assert s["ending_deferred_revenue_usd_cents"] == GT_SUMMARY["ending_deferred_revenue_usd_cents"], s["ending_deferred_revenue_usd_cents"]
+E       AssertionError: 56525481
+E       assert 56525481 == 48187637
+
+test_outputs.py:203: AssertionError
+____________________________ test_64_summary_counts ____________________________
+
+doc = {'reporting_date': '2026-12-31', 'period': '2026-Q4', 'functional_currency': 'USD', 'contracts': [{'contract_id': 'HCA...006', 'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 912500, ...}, ...], ...}
+
+    def test_64_summary_counts(doc):
+        s = doc["summary"]
+>       assert s["counts_by_modification_treatment"] == GT_SUMMARY["counts_by_modification_treatment"], s["counts_by_modification_treatment"]
+E       AssertionError: {'NONE': 14, 'UNAPPROVED_CONCESSION_IGNORED': 1, 'SEPARATE_CONTRACT': 1, 'PROSPECTIVE_REALLOCATION': 0, ...}
+E       assert {'NONE': 14, ...TION': 0, ...} == {'NONE': 14, ...TION': 1, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'PROSPECTIVE_REALLOCATION': 0} != {'PROSPECTIVE_REALLOCATION': 1}
+E         {'CUMULATIVE_CATCH_UP': 5} != {'CUMULATIVE_CATCH_UP': 2}
+E         {'UNAPPROVED_CONCESSION_IGNORED': 1} != {'UNAPPROVED_CONCESSION_IGNORED': 3}
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:209: AssertionError
+_________________ test_66_deferred_contract_currency_balances __________________
+
+rows = {'HCA-C-1001': {'contract_id': 'HCA-C-1001', 'customer_id': 'CUST-01', 'contract_currency': 'USD', 'recognized_q4_reve...A-C-1004', 'customer_id': 'CUST-04', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1329480, ...}, ...}
+
+    def test_66_deferred_contract_currency_balances(rows):
+        bad = {k: (rows.get(k, {}).get("ending_deferred_revenue_contract_minor"), g["ending_deferred_revenue_contract_minor"])
+               for k, g in GT.items()
+               if rows.get(k, {}).get("ending_deferred_revenue_contract_minor") != g["ending_deferred_revenue_contract_minor"]
+               or rows.get(k, {}).get("ending_contract_asset_contract_minor") != g["ending_contract_asset_contract_minor"]}
+>       assert not bad, bad
+E       AssertionError: {'HCA-C-1002': (1296089, 1293151), 'HCA-C-1004': (3000000, 2978630), 'HCA-C-1005': (2171507, 1479452), 'HCA-C-1006': (446111, 450000), ...}
+E       assert not {'HCA-C-1002': (1296089, 1293151), 'HCA-C-1004': (3000000, 2978630), 'HCA-C-1005': (2171507, 1479452), 'HCA-C-1006': (446111, 450000), ...}
+
+test_outputs.py:232: AssertionError
+-------------- generated xml file: /tmp/tmp.oKxDniOA8I/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_10_contract_hca_c_1001 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_11_contract_hca_c_1002 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_12_contract_hca_c_1003 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_13_contract_hca_c_1004 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_14_contract_hca_c_1005 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_15_contract_hca_c_1006 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_16_contract_hca_c_1007 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_17_contract_hca_c_1008 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_18_contract_hca_c_1009 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_19_contract_hca_c_1010 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_20_contract_hca_c_1011 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_21_contract_hca_c_1012 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_22_contract_hca_c_1013 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_23_contract_hca_c_1014 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_24_contract_hca_c_1015 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_25_contract_hca_c_1016 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_26_contract_hca_c_1017 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_27_contract_hca_c_1018 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_28_contract_hca_c_1019 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_29_contract_hca_c_1020 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_30_contract_hca_c_1021 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_31_contract_hca_c_1022 - AssertionError: ('HCA-C...
+FAILED test_outputs.py::test_60_summary_opening_balances - AssertionError: 82...
+FAILED test_outputs.py::test_61_summary_q4_billings - AssertionError: 32998592
+FAILED test_outputs.py::test_62_summary_q4_revenue - AssertionError: 64230072
+FAILED test_outputs.py::test_63_summary_ending_balances - AssertionError: 565...
+FAILED test_outputs.py::test_64_summary_counts - AssertionError: {'NONE': 14,...
+FAILED test_outputs.py::test_66_deferred_contract_currency_balances - Asserti...
+========================= 28 failed, 5 passed in 1.55s =========================
+JUNIT tests=33 bad=28
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0
+naive shortcut: 30/360 proration, non-distinct implementation recognized at go-live, Sales-only concessions trusted, extension treated as cumulative catch-up, provisioning delay and early cash receipt ignored
+naive pass ratio = 5/33 = 0.1515 (< 0.4); binary REWARD=0.0

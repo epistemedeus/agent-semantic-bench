@@ -1,0 +1,80 @@
+=== VERIFIER RUN: ORACLE (solution/solve.sh) ===
+date_utc=2026-12-24T10:59:41Z
+APP_DIR=/tmp/n07-oracle.HbYLVL (isolated /tmp copy of harbor_task/environment/app)
+wrote /tmp/n07-oracle.HbYLVL/output/finops_nov_2026_reconciliation.json
+--- verifier ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.VJhuykAEpv
+configfile: ../../dev/null
+collecting ... collected 62 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  3%]
+test_outputs.py::test_03_commitments_membership_and_order PASSED         [  4%]
+test_outputs.py::test_04_cost_centers_membership_and_order PASSED        [  6%]
+test_outputs.py::test_05_adjustments_membership PASSED                   [  8%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-01] PASSED [  9%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-02] PASSED [ 11%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-03] PASSED [ 12%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-04] PASSED [ 14%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-05] PASSED [ 16%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-06] PASSED [ 17%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-07] PASSED [ 19%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-08] PASSED [ 20%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-09] PASSED [ 22%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-10] PASSED [ 24%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-11] PASSED [ 25%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-12] PASSED [ 27%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-13] PASSED [ 29%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-14] PASSED [ 30%]
+test_outputs.py::test_07_commitment_evidence[CMT-01] PASSED              [ 32%]
+test_outputs.py::test_07_commitment_evidence[CMT-02] PASSED              [ 33%]
+test_outputs.py::test_07_commitment_evidence[CMT-03] PASSED              [ 35%]
+test_outputs.py::test_07_commitment_evidence[CMT-04] PASSED              [ 37%]
+test_outputs.py::test_07_commitment_evidence[CMT-05] PASSED              [ 38%]
+test_outputs.py::test_07_commitment_evidence[CMT-06] PASSED              [ 40%]
+test_outputs.py::test_07_commitment_evidence[CMT-07] PASSED              [ 41%]
+test_outputs.py::test_07_commitment_evidence[CMT-08] PASSED              [ 43%]
+test_outputs.py::test_07_commitment_evidence[CMT-09] PASSED              [ 45%]
+test_outputs.py::test_07_commitment_evidence[CMT-10] PASSED              [ 46%]
+test_outputs.py::test_07_commitment_evidence[CMT-11] PASSED              [ 48%]
+test_outputs.py::test_07_commitment_evidence[CMT-12] PASSED              [ 50%]
+test_outputs.py::test_07_commitment_evidence[CMT-13] PASSED              [ 51%]
+test_outputs.py::test_07_commitment_evidence[CMT-14] PASSED              [ 53%]
+test_outputs.py::test_08_cost_center_chargeback[CC-CORE] PASSED          [ 54%]
+test_outputs.py::test_08_cost_center_chargeback[CC-ML] PASSED            [ 56%]
+test_outputs.py::test_08_cost_center_chargeback[CC-DATA] PASSED          [ 58%]
+test_outputs.py::test_08_cost_center_chargeback[CC-EDGE] PASSED          [ 59%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SEC] PASSED           [ 61%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SANDBOX] PASSED       [ 62%]
+test_outputs.py::test_09_cost_center_evidence[CC-CORE] PASSED            [ 64%]
+test_outputs.py::test_09_cost_center_evidence[CC-ML] PASSED              [ 66%]
+test_outputs.py::test_09_cost_center_evidence[CC-DATA] PASSED            [ 67%]
+test_outputs.py::test_09_cost_center_evidence[CC-EDGE] PASSED            [ 69%]
+test_outputs.py::test_09_cost_center_evidence[CC-SEC] PASSED             [ 70%]
+test_outputs.py::test_09_cost_center_evidence[CC-SANDBOX] PASSED         [ 72%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-01] PASSED               [ 74%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-02] PASSED               [ 75%]
+test_outputs.py::test_11_no_spurious_edp_adjustment PASSED               [ 77%]
+test_outputs.py::test_12_summary_schema PASSED                           [ 79%]
+test_outputs.py::test_13_summary_values[commitment_count] PASSED         [ 80%]
+test_outputs.py::test_13_summary_values[cost_center_count] PASSED        [ 82%]
+test_outputs.py::test_13_summary_values[org_utilization_bps] PASSED      [ 83%]
+test_outputs.py::test_13_summary_values[total_commitment_cost_usd_cents] PASSED [ 85%]
+test_outputs.py::test_13_summary_values[total_edp_discount_usd_cents] PASSED [ 87%]
+test_outputs.py::test_13_summary_values[total_invoice_adjustment_usd_cents] PASSED [ 88%]
+test_outputs.py::test_13_summary_values[total_marketplace_usd_cents] PASSED [ 90%]
+test_outputs.py::test_13_summary_values[total_net_chargeback_usd_cents] PASSED [ 91%]
+test_outputs.py::test_13_summary_values[total_unused_waste_usd_cents] PASSED [ 93%]
+test_outputs.py::test_13_summary_values[total_utilized_commitment_usd_cents] PASSED [ 95%]
+test_outputs.py::test_14_summary_consistent_with_rows PASSED             [ 96%]
+test_outputs.py::test_15_waste_owners PASSED                             [ 98%]
+test_outputs.py::test_16_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.VJhuykAEpv/report.xml --------------
+============================== 62 passed in 1.45s ==============================
+JUNIT tests=62 bad=0
+REWARD=1.0
+test.sh exit=0
+reward.txt=1.0

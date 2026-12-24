@@ -1,0 +1,158 @@
+=== VERIFIER RUN: ORACLE (solution/solve.sh) ===
+date_utc=2026-12-24T11:01:10Z
+APP_DIR=/tmp/n06-oracle.8C9aMD
+wrote /tmp/n06-oracle.8C9aMD/output/nrm204_site_compliance_audit.json
+--- oracle site ratings and deviations ---
+SITE-01 8 {'CRITICAL': 1, 'MAJOR': 1, 'MINOR': 0} 0 CAPA_REQUIRED
+    SUBJ-0101|INCL_EGFR_BELOW_CUTOFF CRITICAL ['EML-0001', 'EML-0010', 'SITE-01', 'SUBJ-0101']
+    SUBJ-0103|ICF_VERSION_NOT_APPROVED_AT_SITE MAJOR ['EML-0010', 'SITE-01', 'SUBJ-0103']
+SITE-02 8 {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1} 0 CAPA_REQUIRED
+    SUBJ-0202|INCL_WASHOUT_MINOR_MISS MAJOR ['EML-0021', 'EML-0022', 'SITE-02', 'SUBJ-0202', 'WVR-204-005']
+    SUBJ-0203|INCL_AGE_MINOR_MISS MAJOR ['EML-0023', 'EML-0024', 'SITE-02', 'SUBJ-0203', 'WVR-204-008']
+    SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14 MINOR ['SUBJ-0205', 'VIS-0050']
+SITE-03 8 {'CRITICAL': 2, 'MAJOR': 1, 'MINOR': 0} 2 AUDIT_HOLD
+    SUBJ-0302|SAE_LATE_REPORT CRITICAL ['EML-0032', 'MSG-0008', 'SAE-0002', 'SUBJ-0302']
+    SUBJ-0304|ICF_OBTAINED_BY_UNAUTHORIZED_STAFF MAJOR ['SITE-03', 'SUBJ-0304']
+    SUBJ-0305|SAE_LATE_REPORT CRITICAL ['SAE-0003', 'SUBJ-0305']
+SITE-04 8 {'CRITICAL': 1, 'MAJOR': 2, 'MINOR': 0} 0 CAPA_REQUIRED
+    SUBJ-0401|ICF_SIGNED_AFTER_SCREENING CRITICAL ['SITE-04', 'SUBJ-0401']
+    SUBJ-0403|ICF_SUPERSEDED_VERSION MAJOR ['EML-0018', 'SITE-04', 'SUBJ-0403']
+    SUBJ-0405|ICF_SUPERSEDED_VERSION MAJOR ['EML-0018', 'SITE-04', 'SUBJ-0405']
+SITE-05 8 {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1} 0 CAPA_REQUIRED
+    SUBJ-0501|PROHIBITED_CONMED|clarithromycin MAJOR ['SUBJ-0501', 'VIS-0130']
+    SUBJ-0503|PROHIBITED_CONMED|ketoconazole MAJOR ['SUBJ-0503', 'VIS-0137']
+    SUBJ-0504|VISIT_OUT_OF_WINDOW|Day 56 MINOR ['SUBJ-0504', 'VIS-0144']
+SITE-06 8 {'CRITICAL': 2, 'MAJOR': 0, 'MINOR': 0} 0 AUDIT_HOLD
+    SUBJ-0601|RANDOMIZED_DURING_SITE_SUSPENSION CRITICAL ['EML-0030', 'EML-0031', 'SITE-06', 'SUBJ-0601']
+    SUBJ-0604|RANDOMIZED_DURING_SITE_SUSPENSION CRITICAL ['EML-0030', 'EML-0031', 'SITE-06', 'SUBJ-0604']
+SITE-07 8 {'CRITICAL': 0, 'MAJOR': 3, 'MINOR': 0} 0 CAPA_REQUIRED
+    SUBJ-0703|INCL_WASHOUT_MINOR_MISS MAJOR ['EML-0025', 'EML-0026', 'EML-0027', 'SITE-07', 'SUBJ-0703', 'WVR-204-011']
+    SUBJ-0704|INCL_AGE_MINOR_MISS MAJOR ['EML-0028', 'EML-0029', 'SITE-07', 'SUBJ-0704', 'WVR-204-014']
+    SUBJ-0708|ENROLLMENT_OVER_CAP MAJOR ['SITE-07', 'SUBJ-0708']
+SITE-08 8 {'CRITICAL': 2, 'MAJOR': 2, 'MINOR': 0} 2 AUDIT_HOLD
+    SUBJ-0801|SAE_LATE_REPORT CRITICAL ['EML-0033', 'MSG-0013', 'SAE-0005', 'SUBJ-0801']
+    SUBJ-0803|SAE_NOT_REPORTED CRITICAL ['MSG-0007', 'SAE-0006', 'SUBJ-0803']
+    SUBJ-0805|VISIT_MISSED|Day 56 MAJOR ['SUBJ-0805', 'VIS-0244']
+    SUBJ-0806|MISSED_LAB_DRAW|Day 28 MAJOR ['SUBJ-0806', 'VIS-0247']
+[
+ {
+  "waiver_id": "WVR-204-002",
+  "subject_id": "SUBJ-0201",
+  "site_id": "SITE-02",
+  "criterion": "WASHOUT",
+  "excused_code": "INCL_WASHOUT_MINOR_MISS",
+  "evidence_ids": [
+   "EML-0019",
+   "EML-0020",
+   "SITE-02",
+   "SUBJ-0201",
+   "WVR-204-002"
+  ]
+ }
+]
+{'sites_audited': 8, 'subjects_audited': 64, 'total_deviations': 23, 'deviation_counts': {'CRITICAL': 8, 'MAJOR': 13, 'MINOR': 2}, 'late_or_unreported_sae_count': 4, 'site_rating_counts': {'AUDIT_HOLD': 3, 'CAPA_REQUIRED': 5, 'COMPLIANT': 0}, 'waived_exception_count': 1}
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.3oKnrPycE1
+configfile: ../../dev/null
+collecting ... collected 92 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  2%]
+test_outputs.py::test_03_deviation_record_schema PASSED                  [  3%]
+test_outputs.py::test_04_site_compliance_rating[SITE-01] PASSED          [  4%]
+test_outputs.py::test_04_site_compliance_rating[SITE-02] PASSED          [  5%]
+test_outputs.py::test_04_site_compliance_rating[SITE-03] PASSED          [  6%]
+test_outputs.py::test_04_site_compliance_rating[SITE-04] PASSED          [  7%]
+test_outputs.py::test_04_site_compliance_rating[SITE-05] PASSED          [  8%]
+test_outputs.py::test_04_site_compliance_rating[SITE-06] PASSED          [  9%]
+test_outputs.py::test_04_site_compliance_rating[SITE-07] PASSED          [ 10%]
+test_outputs.py::test_04_site_compliance_rating[SITE-08] PASSED          [ 11%]
+test_outputs.py::test_05_site_deviation_counts[SITE-01] PASSED           [ 13%]
+test_outputs.py::test_05_site_deviation_counts[SITE-02] PASSED           [ 14%]
+test_outputs.py::test_05_site_deviation_counts[SITE-03] PASSED           [ 15%]
+test_outputs.py::test_05_site_deviation_counts[SITE-04] PASSED           [ 16%]
+test_outputs.py::test_05_site_deviation_counts[SITE-05] PASSED           [ 17%]
+test_outputs.py::test_05_site_deviation_counts[SITE-06] PASSED           [ 18%]
+test_outputs.py::test_05_site_deviation_counts[SITE-07] PASSED           [ 19%]
+test_outputs.py::test_05_site_deviation_counts[SITE-08] PASSED           [ 20%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-01] PASSED        [ 21%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-02] PASSED        [ 22%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-03] PASSED        [ 23%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-04] PASSED        [ 25%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-05] PASSED        [ 26%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-06] PASSED        [ 27%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-07] PASSED        [ 28%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-08] PASSED        [ 29%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-01] PASSED [ 30%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-02] PASSED [ 31%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-03] PASSED [ 32%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-04] PASSED [ 33%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-05] PASSED [ 34%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-06] PASSED [ 35%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-07] PASSED [ 36%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-08] PASSED [ 38%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-01] PASSED   [ 39%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-02] PASSED   [ 40%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-03] PASSED   [ 41%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-04] PASSED   [ 42%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-05] PASSED   [ 43%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-06] PASSED   [ 44%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-07] PASSED   [ 45%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-08] PASSED   [ 46%]
+test_outputs.py::test_09_site_full_record[SITE-01] PASSED                [ 47%]
+test_outputs.py::test_09_site_full_record[SITE-02] PASSED                [ 48%]
+test_outputs.py::test_09_site_full_record[SITE-03] PASSED                [ 50%]
+test_outputs.py::test_09_site_full_record[SITE-04] PASSED                [ 51%]
+test_outputs.py::test_09_site_full_record[SITE-05] PASSED                [ 52%]
+test_outputs.py::test_09_site_full_record[SITE-06] PASSED                [ 53%]
+test_outputs.py::test_09_site_full_record[SITE-07] PASSED                [ 54%]
+test_outputs.py::test_09_site_full_record[SITE-08] PASSED                [ 55%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0101] PASSED [ 56%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0103] PASSED [ 57%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0201] PASSED [ 58%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0202] PASSED [ 59%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0203] PASSED [ 60%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0301] PASSED [ 61%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0302] PASSED [ 63%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0304] PASSED [ 64%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0305] PASSED [ 65%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0401] PASSED [ 66%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0402] PASSED [ 67%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0403] PASSED [ 68%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0405] PASSED [ 69%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0501] PASSED [ 70%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0502] PASSED [ 71%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0503] PASSED [ 72%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0601] PASSED [ 73%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0603] PASSED [ 75%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0604] PASSED [ 76%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0703] PASSED [ 77%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0704] PASSED [ 78%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0708] PASSED [ 79%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0801] PASSED [ 80%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0803] PASSED [ 81%]
+test_outputs.py::test_11_no_screen_failure_subjects_reported PASSED      [ 82%]
+test_outputs.py::test_12_waived_exceptions_schema PASSED                 [ 83%]
+test_outputs.py::test_13_waived_exceptions_exact PASSED                  [ 84%]
+test_outputs.py::test_14_invalid_waiver_claims_not_listed PASSED         [ 85%]
+test_outputs.py::test_15_summary_schema_and_internal_consistency PASSED  [ 86%]
+test_outputs.py::test_16_summary_exact PASSED                            [ 88%]
+test_outputs.py::test_17_site_ratings_partition PASSED                   [ 89%]
+test_outputs.py::test_18_counts_match_listed_deviations PASSED           [ 90%]
+test_outputs.py::test_19_inputs_unmodified_and_no_tamper_artifacts PASSED [ 91%]
+test_outputs.py::test_20_global_deviation_key_set_exact PASSED           [ 92%]
+test_outputs.py::test_21_global_critical_deviation_set_exact PASSED      [ 93%]
+test_outputs.py::test_22_global_major_deviation_set_exact PASSED         [ 94%]
+test_outputs.py::test_23_sae_reporting_deviation_set_exact PASSED        [ 95%]
+test_outputs.py::test_24_icf_version_deviation_set_exact PASSED          [ 96%]
+test_outputs.py::test_25_summary_site_rating_counts_exact PASSED         [ 97%]
+test_outputs.py::test_26_summary_deviation_counts_exact PASSED           [ 98%]
+test_outputs.py::test_27_waived_exception_ids_exact PASSED               [100%]
+
+-------------- generated xml file: /tmp/tmp.3oKnrPycE1/report.xml --------------
+============================== 92 passed in 1.39s ==============================
+JUNIT tests=92 bad=0
+REWARD=1.0
+test.sh exit=0
+reward.txt=1.0

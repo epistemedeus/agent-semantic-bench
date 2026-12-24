@@ -1,0 +1,29 @@
+=== VERIFIERS_ENV PYTEST ===
+date_utc=2026-12-24T11:01:07Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w14-datavendor-nonse-04-08/nonse-05-freight-customs-landed-cost/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_env.py::test_noop_missing_output_scores_zero PASSED           [  5%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [ 11%]
+tests/test_env.py::test_oracle_is_deterministic_on_second_run PASSED     [ 16%]
+tests/test_env.py::test_oracle_covers_exactly_40_shipments PASSED        [ 22%]
+tests/test_env.py::test_symlinked_app_dir_rejected PASSED                [ 27%]
+tests/test_env.py::test_escaping_symlink_inside_app_rejected PASSED      [ 33%]
+tests/test_env.py::test_internal_symlink_inside_app_rejected PASSED      [ 38%]
+tests/test_env.py::test_symlinked_output_file_rejected PASSED            [ 44%]
+tests/test_env.py::test_modified_broker_invoices_rejected PASSED         [ 50%]
+tests/test_env.py::test_modified_policy_rejected PASSED                  [ 55%]
+tests/test_env.py::test_extra_reference_file_in_enterprise_data_rejected PASSED [ 61%]
+tests/test_env.py::test_planted_sitecustomize_and_conftest_rejected PASSED [ 66%]
+tests/test_env.py::test_env_spoofing_cannot_force_pass_on_noop PASSED    [ 72%]
+tests/test_env.py::test_env_spoofing_cannot_force_pass_on_wrong_output PASSED [ 77%]
+tests/test_env.py::test_malformed_output_scores_zero PASSED              [ 83%]
+tests/test_env.py::test_duplicate_json_keys_score_zero PASSED            [ 88%]
+tests/test_env.py::test_missing_shipment_scores_zero PASSED              [ 94%]
+tests/test_env.py::test_float_cents_score_zero PASSED                    [100%]
+
+============================= 18 passed in 24.95s ==============================
+pytest exit=0

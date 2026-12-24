@@ -1,0 +1,49 @@
+# runs/verifier-oracle.log  nonse-04-asc606-deferred-revenue  captured 2026-12-24T11:00:34Z
+isolated APP_DIR copy: /tmp/nonse04_app.npqYBo
+solve.sh exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.xkM1bi9eTm
+configfile: ../../dev/null
+collecting ... collected 33 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  3%]
+test_outputs.py::test_02_schema_and_contract_membership PASSED           [  6%]
+test_outputs.py::test_03_summary_schema PASSED                           [  9%]
+test_outputs.py::test_10_contract_hca_c_1001 PASSED                      [ 12%]
+test_outputs.py::test_11_contract_hca_c_1002 PASSED                      [ 15%]
+test_outputs.py::test_12_contract_hca_c_1003 PASSED                      [ 18%]
+test_outputs.py::test_13_contract_hca_c_1004 PASSED                      [ 21%]
+test_outputs.py::test_14_contract_hca_c_1005 PASSED                      [ 24%]
+test_outputs.py::test_15_contract_hca_c_1006 PASSED                      [ 27%]
+test_outputs.py::test_16_contract_hca_c_1007 PASSED                      [ 30%]
+test_outputs.py::test_17_contract_hca_c_1008 PASSED                      [ 33%]
+test_outputs.py::test_18_contract_hca_c_1009 PASSED                      [ 36%]
+test_outputs.py::test_19_contract_hca_c_1010 PASSED                      [ 39%]
+test_outputs.py::test_20_contract_hca_c_1011 PASSED                      [ 42%]
+test_outputs.py::test_21_contract_hca_c_1012 PASSED                      [ 45%]
+test_outputs.py::test_22_contract_hca_c_1013 PASSED                      [ 48%]
+test_outputs.py::test_23_contract_hca_c_1014 PASSED                      [ 51%]
+test_outputs.py::test_24_contract_hca_c_1015 PASSED                      [ 54%]
+test_outputs.py::test_25_contract_hca_c_1016 PASSED                      [ 57%]
+test_outputs.py::test_26_contract_hca_c_1017 PASSED                      [ 60%]
+test_outputs.py::test_27_contract_hca_c_1018 PASSED                      [ 63%]
+test_outputs.py::test_28_contract_hca_c_1019 PASSED                      [ 66%]
+test_outputs.py::test_29_contract_hca_c_1020 PASSED                      [ 69%]
+test_outputs.py::test_30_contract_hca_c_1021 PASSED                      [ 72%]
+test_outputs.py::test_31_contract_hca_c_1022 PASSED                      [ 75%]
+test_outputs.py::test_60_summary_opening_balances PASSED                 [ 78%]
+test_outputs.py::test_61_summary_q4_billings PASSED                      [ 81%]
+test_outputs.py::test_62_summary_q4_revenue PASSED                       [ 84%]
+test_outputs.py::test_63_summary_ending_balances PASSED                  [ 87%]
+test_outputs.py::test_64_summary_counts PASSED                           [ 90%]
+test_outputs.py::test_65_summary_consistent_with_rows_and_rollforward PASSED [ 93%]
+test_outputs.py::test_66_deferred_contract_currency_balances PASSED      [ 96%]
+test_outputs.py::test_67_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.xkM1bi9eTm/report.xml --------------
+============================== 33 passed in 1.29s ==============================
+JUNIT tests=33 bad=0
+REWARD=1.0
+test.sh exit=0
+reward.txt=1.0

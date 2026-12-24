@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/nonse-04-asc606-deferred-revenue"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "non-se-agentic-work"
+difficulty = "hard"
+target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
+difficulty_explanation = "Multi-currency SaaS revenue recognition and ASC 606 deferred revenue reconciliation for the Q4 2026 close of a synthetic B2B SaaS company across 22 contracts in USD, EUR, GBP, and CAD. Coupled traps: deferred revenue is a non-monetary liability translated at historical billing or cash-receipt spot rates rather than the closing rate, non-distinct implementation bundled ratably with the platform, SSP relative allocation of discounted bundles, unapproved Sales concessions and credit memos that must be ignored, exact calendar-day proration, delayed provisioning shifting the service start, prospective reallocation versus cumulative catch-up modifications, separate-contract add-ons, early termination with partial refund, tiered usage overage, and contract assets translated at monthly average rates. A naive shortcut reconciliation passes well under 40 percent of checks."
+tags = ["revenue-recognition", "asc-606", "asc-830", "deferred-revenue", "multi-currency", "non-se", "agentic-work", "finance-operations", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

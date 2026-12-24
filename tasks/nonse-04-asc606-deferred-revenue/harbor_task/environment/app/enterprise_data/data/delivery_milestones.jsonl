@@ -1,0 +1,11 @@
+{"milestone_id": "MS-4001", "contract_id": "HCA-C-1001", "milestone_type": "PROVISIONING_COMPLETE", "milestone_date": "2026-01-01", "status": "COMPLETE", "notes": "Tenant provisioned on contract start"}
+{"milestone_id": "MS-3002", "contract_id": "HCA-C-1002", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-04-10", "status": "COMPLETE", "notes": "Distinct implementation accepted by customer"}
+{"milestone_id": "MS-3003", "contract_id": "HCA-C-1003", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-02-01", "status": "COMPLETE", "notes": "Onboarding completed; onboarding is not distinct"}
+{"milestone_id": "MS-3004", "contract_id": "HCA-C-1004", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-07-15", "status": "COMPLETE", "notes": "Distinct implementation accepted"}
+{"milestone_id": "MS-3010", "contract_id": "HCA-C-1010", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-05-04", "status": "COMPLETE", "notes": "Distinct implementation accepted"}
+{"milestone_id": "MS-3011", "contract_id": "HCA-C-1011", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2027-01-18", "status": "SCHEDULED", "notes": "Acceptance postponed by customer; signoff scheduled January 2027"}
+{"milestone_id": "MS-3016", "contract_id": "HCA-C-1016", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-10-09", "status": "COMPLETE", "notes": "Distinct implementation accepted in Q4"}
+{"milestone_id": "MS-3019", "contract_id": "HCA-C-1019", "milestone_type": "GO_LIVE_SIGNOFF", "milestone_date": "2026-10-05", "status": "COMPLETE", "notes": "Onboarding completed; onboarding is not distinct"}
+{"milestone_id": "MS-4018", "contract_id": "HCA-C-1018", "milestone_type": "PROVISIONING_COMPLETE", "milestone_date": "2026-11-16", "status": "COMPLETE", "notes": "Provisioning delayed by customer data readiness"}
+{"milestone_id": "MS-4020", "contract_id": "HCA-C-1020", "milestone_type": "PROVISIONING_COMPLETE", "milestone_date": "2026-10-01", "status": "COMPLETE", "notes": "Tenant provisioned on contract start"}
+{"milestone_id": "MS-4014", "contract_id": "HCA-C-1014", "milestone_type": "PROVISIONING_COMPLETE", "milestone_date": "2026-05-16", "status": "COMPLETE", "notes": "Tenant provisioned on contract start"}

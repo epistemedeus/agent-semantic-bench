@@ -1,0 +1,92 @@
+{
+  "company": "Cascadia Robotics & Motion Components Inc.",
+  "domain": "cascadia-motion.example",
+  "fictional": true,
+  "business": "Importer of servo motors, gearboxes, bearings, encoders and motion assemblies.",
+  "headquarters": "Tacoma, Washington, USA",
+  "customs_broker": "PacGate Customs Brokerage LLC",
+  "audit_period": {
+    "first_entry_date": "2026-09-08",
+    "last_entry_date": "2026-11-15"
+  },
+  "shipment_count": 40,
+  "suppliers": [
+    {
+      "supplier_id": "SUP-101",
+      "name": "Ningbo Harmonic Drive Works Co., Ltd.",
+      "country": "CN",
+      "email_domain": "ningbo-harmonic.example"
+    },
+    {
+      "supplier_id": "SUP-102",
+      "name": "Shenzhen Linear Motion Technology Co.",
+      "country": "CN",
+      "email_domain": "sz-linearmotion.example"
+    },
+    {
+      "supplier_id": "SUP-103",
+      "name": "Monterrey Precision Gearworks S.A. de C.V.",
+      "country": "MX",
+      "email_domain": "mty-gearworks.example"
+    },
+    {
+      "supplier_id": "SUP-104",
+      "name": "Osaka Servo Components K.K.",
+      "country": "JP",
+      "email_domain": "osaka-servo.example"
+    },
+    {
+      "supplier_id": "SUP-105",
+      "name": "Stuttgart Antriebstechnik GmbH",
+      "country": "DE",
+      "email_domain": "stuttgart-antrieb.example"
+    },
+    {
+      "supplier_id": "SUP-106",
+      "name": "Ontario Motion Bearings Ltd.",
+      "country": "CA",
+      "email_domain": "ontario-bearings.example"
+    },
+    {
+      "supplier_id": "SUP-107",
+      "name": "Busan Actuator Industries Co., Ltd.",
+      "country": "KR",
+      "email_domain": "busan-actuator.example"
+    },
+    {
+      "supplier_id": "SUP-108",
+      "name": "Taichung Ball Screw Manufacturing Co.",
+      "country": "TW",
+      "email_domain": "taichung-ballscrew.example"
+    },
+    {
+      "supplier_id": "SUP-109",
+      "name": "Haiphong Encoder Systems JSC",
+      "country": "VN",
+      "email_domain": "haiphong-encoder.example"
+    },
+    {
+      "supplier_id": "SUP-110",
+      "name": "Nagoya Planetary Gearbox Corp.",
+      "country": "JP",
+      "email_domain": "nagoya-gearbox.example"
+    }
+  ],
+  "staff": [
+    {
+      "name": "Marco Delgado",
+      "role": "Import Operations Lead",
+      "email": "import.ops@cascadia-motion.example"
+    },
+    {
+      "name": "Lena Okafor",
+      "role": "Customs Compliance Manager",
+      "email": "customs.compliance@cascadia-motion.example"
+    },
+    {
+      "name": "Priya Raman",
+      "role": "Controller",
+      "email": "controller@cascadia-motion.example"
+    }
+  ]
+}

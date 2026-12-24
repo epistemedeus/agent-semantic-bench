@@ -1,0 +1,1386 @@
+=== VERIFIER RUN: NO-OP (starter /app, output file missing) ===
+date_utc=2026-12-24T11:01:05Z
+APP_DIR=/tmp/n06-noop.Zr4mKO
+enterprise_data
+output
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.QeRyIIl5Nw
+configfile: ../../dev/null
+collecting ... collected 92 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file FAILED   [  1%]
+test_outputs.py::test_02_top_level_schema ERROR                          [  2%]
+test_outputs.py::test_03_deviation_record_schema ERROR                   [  3%]
+test_outputs.py::test_04_site_compliance_rating[SITE-01] ERROR           [  4%]
+test_outputs.py::test_04_site_compliance_rating[SITE-02] ERROR           [  5%]
+test_outputs.py::test_04_site_compliance_rating[SITE-03] ERROR           [  6%]
+test_outputs.py::test_04_site_compliance_rating[SITE-04] ERROR           [  7%]
+test_outputs.py::test_04_site_compliance_rating[SITE-05] ERROR           [  8%]
+test_outputs.py::test_04_site_compliance_rating[SITE-06] ERROR           [  9%]
+test_outputs.py::test_04_site_compliance_rating[SITE-07] ERROR           [ 10%]
+test_outputs.py::test_04_site_compliance_rating[SITE-08] ERROR           [ 11%]
+test_outputs.py::test_05_site_deviation_counts[SITE-01] ERROR            [ 13%]
+test_outputs.py::test_05_site_deviation_counts[SITE-02] ERROR            [ 14%]
+test_outputs.py::test_05_site_deviation_counts[SITE-03] ERROR            [ 15%]
+test_outputs.py::test_05_site_deviation_counts[SITE-04] ERROR            [ 16%]
+test_outputs.py::test_05_site_deviation_counts[SITE-05] ERROR            [ 17%]
+test_outputs.py::test_05_site_deviation_counts[SITE-06] ERROR            [ 18%]
+test_outputs.py::test_05_site_deviation_counts[SITE-07] ERROR            [ 19%]
+test_outputs.py::test_05_site_deviation_counts[SITE-08] ERROR            [ 20%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-01] ERROR         [ 21%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-02] ERROR         [ 22%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-03] ERROR         [ 23%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-04] ERROR         [ 25%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-05] ERROR         [ 26%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-06] ERROR         [ 27%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-07] ERROR         [ 28%]
+test_outputs.py::test_06_site_deviation_set_exact[SITE-08] ERROR         [ 29%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-01] ERROR [ 30%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-02] ERROR [ 31%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-03] ERROR [ 32%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-04] ERROR [ 33%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-05] ERROR [ 34%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-06] ERROR [ 35%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-07] ERROR [ 36%]
+test_outputs.py::test_07_site_deviation_severity_and_code[SITE-08] ERROR [ 38%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-01] ERROR    [ 39%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-02] ERROR    [ 40%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-03] ERROR    [ 41%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-04] ERROR    [ 42%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-05] ERROR    [ 43%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-06] ERROR    [ 44%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-07] ERROR    [ 45%]
+test_outputs.py::test_08_site_deviation_evidence_exact[SITE-08] ERROR    [ 46%]
+test_outputs.py::test_09_site_full_record[SITE-01] ERROR                 [ 47%]
+test_outputs.py::test_09_site_full_record[SITE-02] ERROR                 [ 48%]
+test_outputs.py::test_09_site_full_record[SITE-03] ERROR                 [ 50%]
+test_outputs.py::test_09_site_full_record[SITE-04] ERROR                 [ 51%]
+test_outputs.py::test_09_site_full_record[SITE-05] ERROR                 [ 52%]
+test_outputs.py::test_09_site_full_record[SITE-06] ERROR                 [ 53%]
+test_outputs.py::test_09_site_full_record[SITE-07] ERROR                 [ 54%]
+test_outputs.py::test_09_site_full_record[SITE-08] ERROR                 [ 55%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0101] ERROR  [ 56%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0103] ERROR  [ 57%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0201] ERROR  [ 58%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0202] ERROR  [ 59%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0203] ERROR  [ 60%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0301] ERROR  [ 61%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0302] ERROR  [ 63%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0304] ERROR  [ 64%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0305] ERROR  [ 65%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0401] ERROR  [ 66%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0402] ERROR  [ 67%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0403] ERROR  [ 68%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0405] ERROR  [ 69%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0501] ERROR  [ 70%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0502] ERROR  [ 71%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0503] ERROR  [ 72%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0601] ERROR  [ 73%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0603] ERROR  [ 75%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0604] ERROR  [ 76%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0703] ERROR  [ 77%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0704] ERROR  [ 78%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0708] ERROR  [ 79%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0801] ERROR  [ 80%]
+test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0803] ERROR  [ 81%]
+test_outputs.py::test_11_no_screen_failure_subjects_reported ERROR       [ 82%]
+test_outputs.py::test_12_waived_exceptions_schema ERROR                  [ 83%]
+test_outputs.py::test_13_waived_exceptions_exact ERROR                   [ 84%]
+test_outputs.py::test_14_invalid_waiver_claims_not_listed ERROR          [ 85%]
+test_outputs.py::test_15_summary_schema_and_internal_consistency ERROR   [ 86%]
+test_outputs.py::test_16_summary_exact ERROR                             [ 88%]
+test_outputs.py::test_17_site_ratings_partition ERROR                    [ 89%]
+test_outputs.py::test_18_counts_match_listed_deviations ERROR            [ 90%]
+test_outputs.py::test_19_inputs_unmodified_and_no_tamper_artifacts PASSED [ 91%]
+test_outputs.py::test_20_global_deviation_key_set_exact ERROR            [ 92%]
+test_outputs.py::test_21_global_critical_deviation_set_exact ERROR       [ 93%]
+test_outputs.py::test_22_global_major_deviation_set_exact ERROR          [ 94%]
+test_outputs.py::test_23_sae_reporting_deviation_set_exact ERROR         [ 95%]
+test_outputs.py::test_24_icf_version_deviation_set_exact ERROR           [ 96%]
+test_outputs.py::test_25_summary_site_rating_counts_exact ERROR          [ 97%]
+test_outputs.py::test_26_summary_deviation_counts_exact ERROR            [ 98%]
+test_outputs.py::test_27_waived_exception_ids_exact ERROR                [100%]
+
+==================================== ERRORS ====================================
+__________________ ERROR at setup of test_02_top_level_schema __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______________ ERROR at setup of test_03_deviation_record_schema _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-01] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-02] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-03] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-04] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-05] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-06] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-07] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_04_site_compliance_rating[SITE-08] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-01] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-02] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-03] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-04] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-05] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-06] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-07] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_05_site_deviation_counts[SITE-08] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-01] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-02] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-03] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-04] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-05] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-06] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-07] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_06_site_deviation_set_exact[SITE-08] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-01] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-02] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-03] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-04] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-05] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-06] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-07] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____ ERROR at setup of test_07_site_deviation_severity_and_code[SITE-08] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-01] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-02] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-03] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-04] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-05] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-06] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-07] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______ ERROR at setup of test_08_site_deviation_evidence_exact[SITE-08] _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-01] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-02] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-03] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-04] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-05] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-06] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-07] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_09_site_full_record[SITE-08] ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0101] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0103] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0201] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0202] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0203] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0301] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0302] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0304] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0305] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0401] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0402] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0403] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0405] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0501] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0502] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0503] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0601] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0603] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0604] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0703] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0704] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0708] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0801] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_10_trap_subject_deviations_exact[SUBJ-0803] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+________ ERROR at setup of test_11_no_screen_failure_subjects_reported _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______________ ERROR at setup of test_12_waived_exceptions_schema ______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______________ ERROR at setup of test_13_waived_exceptions_exact _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_14_invalid_waiver_claims_not_listed __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+______ ERROR at setup of test_15_summary_schema_and_internal_consistency _______
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________________ ERROR at setup of test_16_summary_exact ____________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_______________ ERROR at setup of test_17_site_ratings_partition _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_18_counts_match_listed_deviations ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_20_global_deviation_key_set_exact ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+________ ERROR at setup of test_21_global_critical_deviation_set_exact _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_22_global_major_deviation_set_exact __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_________ ERROR at setup of test_23_sae_reporting_deviation_set_exact __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_24_icf_version_deviation_set_exact ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+__________ ERROR at setup of test_25_summary_site_rating_counts_exact __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+___________ ERROR at setup of test_26_summary_deviation_counts_exact ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+_____________ ERROR at setup of test_27_waived_exception_ids_exact _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing output file: %s" % OUT
+E       AssertionError: missing output file: /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:270: AssertionError
+=================================== FAILURES ===================================
+________________ test_01_output_file_exists_and_is_regular_file ________________
+
+    def test_01_output_file_exists_and_is_regular_file():
+        assert not os.path.islink(APP), "APP_DIR is a symlink"
+>       assert os.path.lexists(OUT), "missing %s" % OUT
+E       AssertionError: missing /tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json
+E       assert False
+E        +  where False = <function lexists at 0x7f4d50359260>('/tmp/n06-noop.Zr4mKO/output/nrm204_site_compliance_audit.json')
+E        +    where <function lexists at 0x7f4d50359260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:335: AssertionError
+-------------- generated xml file: /tmp/tmp.QeRyIIl5Nw/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_01_output_file_exists_and_is_regular_file - Asse...
+ERROR test_outputs.py::test_02_top_level_schema - AssertionError: missing out...
+ERROR test_outputs.py::test_03_deviation_record_schema - AssertionError: miss...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-01] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-02] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-03] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-04] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-05] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-06] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-07] - AssertionErr...
+ERROR test_outputs.py::test_04_site_compliance_rating[SITE-08] - AssertionErr...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-01] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-02] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-03] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-04] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-05] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-06] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-07] - AssertionErro...
+ERROR test_outputs.py::test_05_site_deviation_counts[SITE-08] - AssertionErro...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-01] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-02] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-03] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-04] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-05] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-06] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-07] - AssertionE...
+ERROR test_outputs.py::test_06_site_deviation_set_exact[SITE-08] - AssertionE...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-01] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-02] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-03] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-04] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-05] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-06] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-07] - As...
+ERROR test_outputs.py::test_07_site_deviation_severity_and_code[SITE-08] - As...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-01] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-02] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-03] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-04] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-05] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-06] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-07] - Asser...
+ERROR test_outputs.py::test_08_site_deviation_evidence_exact[SITE-08] - Asser...
+ERROR test_outputs.py::test_09_site_full_record[SITE-01] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-02] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-03] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-04] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-05] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-06] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-07] - AssertionError: mi...
+ERROR test_outputs.py::test_09_site_full_record[SITE-08] - AssertionError: mi...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0101] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0103] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0201] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0202] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0203] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0301] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0302] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0304] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0305] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0401] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0402] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0403] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0405] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0501] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0502] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0503] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0601] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0603] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0604] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0703] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0704] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0708] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0801] - Ass...
+ERROR test_outputs.py::test_10_trap_subject_deviations_exact[SUBJ-0803] - Ass...
+ERROR test_outputs.py::test_11_no_screen_failure_subjects_reported - Assertio...
+ERROR test_outputs.py::test_12_waived_exceptions_schema - AssertionError: mis...
+ERROR test_outputs.py::test_13_waived_exceptions_exact - AssertionError: miss...
+ERROR test_outputs.py::test_14_invalid_waiver_claims_not_listed - AssertionEr...
+ERROR test_outputs.py::test_15_summary_schema_and_internal_consistency - Asse...
+ERROR test_outputs.py::test_16_summary_exact - AssertionError: missing output...
+ERROR test_outputs.py::test_17_site_ratings_partition - AssertionError: missi...
+ERROR test_outputs.py::test_18_counts_match_listed_deviations - AssertionErro...
+ERROR test_outputs.py::test_20_global_deviation_key_set_exact - AssertionErro...
+ERROR test_outputs.py::test_21_global_critical_deviation_set_exact - Assertio...
+ERROR test_outputs.py::test_22_global_major_deviation_set_exact - AssertionEr...
+ERROR test_outputs.py::test_23_sae_reporting_deviation_set_exact - AssertionE...
+ERROR test_outputs.py::test_24_icf_version_deviation_set_exact - AssertionErr...
+ERROR test_outputs.py::test_25_summary_site_rating_counts_exact - AssertionEr...
+ERROR test_outputs.py::test_26_summary_deviation_counts_exact - AssertionErro...
+ERROR test_outputs.py::test_27_waived_exception_ids_exact - AssertionError: m...
+==================== 1 failed, 1 passed, 90 errors in 2.18s ====================
+JUNIT tests=92 bad=91
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0

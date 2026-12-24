@@ -1,0 +1,1093 @@
+=== VERIFIER RUN: NAIVE LLM SHORTCUT (exact instance-size RI matching without normalization, Windows and dedicated usage allowed to consume Linux default RIs, Nov 16 convertible RI exchange ignored, no owner-first sharing, unused waste split pro rata across consumers, EDP applied to Marketplace, table-only evidence) ===
+date_utc=2026-12-24T10:59:39Z
+APP_DIR=/tmp/n07-naive.EdU19w (isolated /tmp copy of harbor_task/environment/app)
+--- naive shortcut output ---
+CMT-01 8167 2376
+CMT-02 10000 0
+CMT-03 2500 21600
+CMT-04 5000 12960
+CMT-05 0 14400
+CMT-06 5000 11520
+CMT-07 10000 0
+CMT-08 10000 0
+CMT-09 2500 32400
+CMT-10 6667 5040
+CMT-11 10000 0
+CMT-12 7500 6480
+CMT-13 5000 2880
+CMT-14 10000 0
+CC-CORE 63805
+CC-ML 90664
+CC-DATA 103958
+CC-EDGE 89486
+CC-SEC 86122
+CC-SANDBOX 45461
+--- verifier ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.xG81k609g1
+configfile: ../../dev/null
+collecting ... collected 62 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  3%]
+test_outputs.py::test_03_commitments_membership_and_order PASSED         [  4%]
+test_outputs.py::test_04_cost_centers_membership_and_order PASSED        [  6%]
+test_outputs.py::test_05_adjustments_membership PASSED                   [  8%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-01] FAILED [  9%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-02] PASSED [ 11%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-03] FAILED [ 12%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-04] PASSED [ 14%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-05] FAILED [ 16%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-06] PASSED [ 17%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-07] PASSED [ 19%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-08] PASSED [ 20%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-09] FAILED [ 22%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-10] FAILED [ 24%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-11] FAILED [ 25%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-12] PASSED [ 27%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-13] PASSED [ 29%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-14] PASSED [ 30%]
+test_outputs.py::test_07_commitment_evidence[CMT-01] FAILED              [ 32%]
+test_outputs.py::test_07_commitment_evidence[CMT-02] FAILED              [ 33%]
+test_outputs.py::test_07_commitment_evidence[CMT-03] FAILED              [ 35%]
+test_outputs.py::test_07_commitment_evidence[CMT-04] FAILED              [ 37%]
+test_outputs.py::test_07_commitment_evidence[CMT-05] FAILED              [ 38%]
+test_outputs.py::test_07_commitment_evidence[CMT-06] FAILED              [ 40%]
+test_outputs.py::test_07_commitment_evidence[CMT-07] FAILED              [ 41%]
+test_outputs.py::test_07_commitment_evidence[CMT-08] FAILED              [ 43%]
+test_outputs.py::test_07_commitment_evidence[CMT-09] FAILED              [ 45%]
+test_outputs.py::test_07_commitment_evidence[CMT-10] FAILED              [ 46%]
+test_outputs.py::test_07_commitment_evidence[CMT-11] FAILED              [ 48%]
+test_outputs.py::test_07_commitment_evidence[CMT-12] FAILED              [ 50%]
+test_outputs.py::test_07_commitment_evidence[CMT-13] FAILED              [ 51%]
+test_outputs.py::test_07_commitment_evidence[CMT-14] FAILED              [ 53%]
+test_outputs.py::test_08_cost_center_chargeback[CC-CORE] FAILED          [ 54%]
+test_outputs.py::test_08_cost_center_chargeback[CC-ML] FAILED            [ 56%]
+test_outputs.py::test_08_cost_center_chargeback[CC-DATA] FAILED          [ 58%]
+test_outputs.py::test_08_cost_center_chargeback[CC-EDGE] FAILED          [ 59%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SEC] FAILED           [ 61%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SANDBOX] PASSED       [ 62%]
+test_outputs.py::test_09_cost_center_evidence[CC-CORE] FAILED            [ 64%]
+test_outputs.py::test_09_cost_center_evidence[CC-ML] FAILED              [ 66%]
+test_outputs.py::test_09_cost_center_evidence[CC-DATA] FAILED            [ 67%]
+test_outputs.py::test_09_cost_center_evidence[CC-EDGE] FAILED            [ 69%]
+test_outputs.py::test_09_cost_center_evidence[CC-SEC] FAILED             [ 70%]
+test_outputs.py::test_09_cost_center_evidence[CC-SANDBOX] FAILED         [ 72%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-01] FAILED               [ 74%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-02] FAILED               [ 75%]
+test_outputs.py::test_11_no_spurious_edp_adjustment PASSED               [ 77%]
+test_outputs.py::test_12_summary_schema PASSED                           [ 79%]
+test_outputs.py::test_13_summary_values[commitment_count] PASSED         [ 80%]
+test_outputs.py::test_13_summary_values[cost_center_count] PASSED        [ 82%]
+test_outputs.py::test_13_summary_values[org_utilization_bps] FAILED      [ 83%]
+test_outputs.py::test_13_summary_values[total_commitment_cost_usd_cents] FAILED [ 85%]
+test_outputs.py::test_13_summary_values[total_edp_discount_usd_cents] FAILED [ 87%]
+test_outputs.py::test_13_summary_values[total_invoice_adjustment_usd_cents] PASSED [ 88%]
+test_outputs.py::test_13_summary_values[total_marketplace_usd_cents] PASSED [ 90%]
+test_outputs.py::test_13_summary_values[total_net_chargeback_usd_cents] FAILED [ 91%]
+test_outputs.py::test_13_summary_values[total_unused_waste_usd_cents] FAILED [ 93%]
+test_outputs.py::test_13_summary_values[total_utilized_commitment_usd_cents] FAILED [ 95%]
+test_outputs.py::test_14_summary_consistent_with_rows PASSED             [ 96%]
+test_outputs.py::test_15_waste_owners FAILED                             [ 98%]
+test_outputs.py::test_16_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_06_commitment_utilization_and_waste[CMT-01] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-01'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-01', 'utilized_commitment_usd_cents', 10584, 'expected', 12960)
+E           assert 10584 == 12960
+
+test_outputs.py:186: AssertionError
+_______________ test_06_commitment_utilization_and_waste[CMT-03] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-03'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-03', 'commitment_cost_usd_cents', 28800, 'expected', 33120)
+E           assert 28800 == 33120
+
+test_outputs.py:186: AssertionError
+_______________ test_06_commitment_utilization_and_waste[CMT-05] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-05'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-05', 'utilized_commitment_usd_cents', 0, 'expected', 14400)
+E           assert 0 == 14400
+
+test_outputs.py:186: AssertionError
+_______________ test_06_commitment_utilization_and_waste[CMT-09] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-09'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-09', 'utilized_commitment_usd_cents', 10800, 'expected', 43200)
+E           assert 10800 == 43200
+
+test_outputs.py:186: AssertionError
+_______________ test_06_commitment_utilization_and_waste[CMT-10] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-10'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-10', 'utilized_commitment_usd_cents', 10080, 'expected', 15120)
+E           assert 10080 == 15120
+
+test_outputs.py:186: AssertionError
+_______________ test_06_commitment_utilization_and_waste[CMT-11] _______________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-11'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_06_commitment_utilization_and_waste(cmts, cid):
+        r = cmts[cid]
+        g = GT_CMT[cid]
+        for f, want in zip(("commitment_cost_usd_cents", "utilized_commitment_usd_cents", "unused_waste_usd_cents",
+                            "utilization_bps"), g[3:7]):
+            assert _is_int(r.get(f)), (cid, f, "not an integer", r.get(f))
+>           assert r[f] == want, (cid, f, r[f], "expected", want)
+E           AssertionError: ('CMT-11', 'utilized_commitment_usd_cents', 21600, 'expected', 10080)
+E           assert 21600 == 10080
+
+test_outputs.py:186: AssertionError
+_____________________ test_07_commitment_evidence[CMT-01] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-01'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-CORE', ...}
+label = 'CMT-01'
+required = ['CMT-01', 'MSG-FIN-002', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-01', 'missing required evidence', ['MSG-FIN-002', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['MSG-FIN-002', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-02] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-02'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-02', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-DATA', ...}
+label = 'CMT-02'
+required = ['CMT-02', 'MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-02', 'missing required evidence', ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-03] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-03'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-03', 'provider': 'AWS', 'commitment_type': 'CONVERTIBLE_RI', 'owning_cost_center': 'CC-ML', ...}
+label = 'CMT-03'
+required = ['CMT-03', 'EML-FIN-003', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-03', 'missing required evidence', ['EML-FIN-003', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['EML-FIN-003', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-04] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-04'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}
+label = 'CMT-04'
+required = ['CMT-04', 'MSG-FIN-004', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-04', 'missing required evidence', ['MSG-FIN-004', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['MSG-FIN-004', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-05] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-05'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-05', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-EDGE', ...}
+label = 'CMT-05', required = ['CMT-05', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-05', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-06] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-06'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-06', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SANDBOX', ...}
+label = 'CMT-06'
+required = ['CMT-06', 'MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-06', 'missing required evidence', ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-07] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-07'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-07', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-CORE', ...}
+label = 'CMT-07', required = ['CMT-07', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-07', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-08] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-08'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-08', 'provider': 'AWS', 'commitment_type': 'COMPUTE_SAVINGS_PLAN', 'owning_cost_center': 'CC-CORE', ...}
+label = 'CMT-08', required = ['CMT-08', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-08', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-09] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-09'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-09', 'provider': 'GCP', 'commitment_type': 'RESOURCE_CUD', 'owning_cost_center': 'CC-DATA', ...}
+label = 'CMT-09', required = ['CMT-09', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-09', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-10] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-10'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-10', 'provider': 'GCP', 'commitment_type': 'RESOURCE_CUD', 'owning_cost_center': 'CC-EDGE', ...}
+label = 'CMT-10', required = ['CMT-10', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-10', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-11] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-11'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-11', 'provider': 'GCP', 'commitment_type': 'SPEND_CUD', 'owning_cost_center': 'CC-ML', ...}
+label = 'CMT-11', required = ['CMT-11', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-11', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-12] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-12'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-12', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SANDBOX', ...}
+label = 'CMT-12', required = ['CMT-12', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-12', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-13] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-13'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-13', 'provider': 'GCP', 'commitment_type': 'RESOURCE_CUD', 'owning_cost_center': 'CC-SEC', ...}
+label = 'CMT-13', required = ['CMT-13', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-13', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_07_commitment_evidence[CMT-14] ______________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+cid = 'CMT-14'
+
+    @pytest.mark.parametrize("cid", sorted(GT_CMT))
+    def test_07_commitment_evidence(cmts, cid):
+>       _check_evidence(cmts[cid], cid, GT_CMT[cid][7])
+
+test_outputs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'commitment_id': 'CMT-14', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-EDGE', ...}
+label = 'CMT-14'
+required = ['CMT-14', 'MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CMT-14', 'missing required evidence', ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['MSG-FIN-008', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+___________________ test_08_cost_center_chargeback[CC-CORE] ____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-CORE'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_08_cost_center_chargeback(ccs, cc):
+        r = ccs[cc]
+        for f, want in zip(("commitment_covered_usd_cents", "on_demand_usd_cents", "unused_commitment_waste_usd_cents",
+                            "marketplace_usd_cents", "edp_discount_usd_cents", "net_chargeback_usd_cents"), GT_CC[cc][:6]):
+            assert _is_int(r.get(f)) and r[f] >= 0, (cc, f, r.get(f))
+>           assert r[f] == want, (cc, f, r[f], "expected", want)
+E           AssertionError: ('CC-CORE', 'commitment_covered_usd_cents', 18000, 'expected', 43200)
+E           assert 18000 == 43200
+
+test_outputs.py:201: AssertionError
+____________________ test_08_cost_center_chargeback[CC-ML] _____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-ML'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_08_cost_center_chargeback(ccs, cc):
+        r = ccs[cc]
+        for f, want in zip(("commitment_covered_usd_cents", "on_demand_usd_cents", "unused_commitment_waste_usd_cents",
+                            "marketplace_usd_cents", "edp_discount_usd_cents", "net_chargeback_usd_cents"), GT_CC[cc][:6]):
+            assert _is_int(r.get(f)) and r[f] >= 0, (cc, f, r.get(f))
+>           assert r[f] == want, (cc, f, r[f], "expected", want)
+E           AssertionError: ('CC-ML', 'commitment_covered_usd_cents', 32904, 'expected', 34704)
+E           assert 32904 == 34704
+
+test_outputs.py:201: AssertionError
+___________________ test_08_cost_center_chargeback[CC-DATA] ____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-DATA'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_08_cost_center_chargeback(ccs, cc):
+        r = ccs[cc]
+        for f, want in zip(("commitment_covered_usd_cents", "on_demand_usd_cents", "unused_commitment_waste_usd_cents",
+                            "marketplace_usd_cents", "edp_discount_usd_cents", "net_chargeback_usd_cents"), GT_CC[cc][:6]):
+            assert _is_int(r.get(f)) and r[f] >= 0, (cc, f, r.get(f))
+>           assert r[f] == want, (cc, f, r[f], "expected", want)
+E           AssertionError: ('CC-DATA', 'commitment_covered_usd_cents', 38880, 'expected', 43344)
+E           assert 38880 == 43344
+
+test_outputs.py:201: AssertionError
+___________________ test_08_cost_center_chargeback[CC-EDGE] ____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-EDGE'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_08_cost_center_chargeback(ccs, cc):
+        r = ccs[cc]
+        for f, want in zip(("commitment_covered_usd_cents", "on_demand_usd_cents", "unused_commitment_waste_usd_cents",
+                            "marketplace_usd_cents", "edp_discount_usd_cents", "net_chargeback_usd_cents"), GT_CC[cc][:6]):
+            assert _is_int(r.get(f)) and r[f] >= 0, (cc, f, r.get(f))
+>           assert r[f] == want, (cc, f, r[f], "expected", want)
+E           AssertionError: ('CC-EDGE', 'commitment_covered_usd_cents', 20880, 'expected', 31140)
+E           assert 20880 == 31140
+
+test_outputs.py:201: AssertionError
+____________________ test_08_cost_center_chargeback[CC-SEC] ____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-SEC'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_08_cost_center_chargeback(ccs, cc):
+        r = ccs[cc]
+        for f, want in zip(("commitment_covered_usd_cents", "on_demand_usd_cents", "unused_commitment_waste_usd_cents",
+                            "marketplace_usd_cents", "edp_discount_usd_cents", "net_chargeback_usd_cents"), GT_CC[cc][:6]):
+            assert _is_int(r.get(f)) and r[f] >= 0, (cc, f, r.get(f))
+>           assert r[f] == want, (cc, f, r[f], "expected", want)
+E           AssertionError: ('CC-SEC', 'commitment_covered_usd_cents', 23220, 'expected', 30240)
+E           assert 23220 == 30240
+
+test_outputs.py:201: AssertionError
+____________________ test_09_cost_center_evidence[CC-CORE] _____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-CORE'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_commitment_waste_usd_cents': 1455, ...}
+label = 'CC-CORE', required = ['EML-FIN-002', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-CORE', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_09_cost_center_evidence[CC-ML] ______________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-ML'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-ML', 'commitment_covered_usd_cents': 32904, 'on_demand_usd_cents': 27360, 'unused_commitment_waste_usd_cents': 35841, ...}
+label = 'CC-ML'
+required = ['EML-FIN-002', 'EML-FIN-003', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-ML', 'missing required evidence', ['EML-FIN-003', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['EML-FIN-003', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+____________________ test_09_cost_center_evidence[CC-DATA] _____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-DATA'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-DATA', 'commitment_covered_usd_cents': 38880, 'on_demand_usd_cents': 28020, 'unused_commitment_waste_usd_cents': 21600, ...}
+label = 'CC-DATA'
+required = ['EML-FIN-002', 'INV-AWS-08', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-DATA', 'missing required evidence', ['INV-AWS-08', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['INV-AWS-08', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+____________________ test_09_cost_center_evidence[CC-EDGE] _____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-EDGE'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-EDGE', 'commitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}
+label = 'CC-EDGE', required = ['EML-FIN-002', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-EDGE', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+_____________________ test_09_cost_center_evidence[CC-SEC] _____________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-SEC'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-SEC', 'commitment_covered_usd_cents': 23220, 'on_demand_usd_cents': 10020, 'unused_commitment_waste_usd_cents': 15840, ...}
+label = 'CC-SEC'
+required = ['EML-FIN-002', 'INV-AWS-07', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-SEC', 'missing required evidence', ['INV-AWS-07', 'FIN-CLOUD-RECON-2026-11'])
+E       assert not ['INV-AWS-07', 'FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+___________________ test_09_cost_center_evidence[CC-SANDBOX] ___________________
+
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+cc = 'CC-SANDBOX'
+
+    @pytest.mark.parametrize("cc", CCS)
+    def test_09_cost_center_evidence(ccs, cc):
+>       _check_evidence(ccs[cc], cc, GT_CC[cc][6])
+
+test_outputs.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'cost_center': 'CC-SANDBOX', 'commitment_covered_usd_cents': 33660, 'on_demand_usd_cents': 0, 'unused_commitment_waste_usd_cents': 18000, ...}
+label = 'CC-SANDBOX', required = ['EML-FIN-002', 'FIN-CLOUD-RECON-2026-11']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('CC-SANDBOX', 'missing required evidence', ['FIN-CLOUD-RECON-2026-11'])
+E       assert not ['FIN-CLOUD-RECON-2026-11']
+
+test_outputs.py:118: AssertionError
+______________________ test_10_invoice_adjustment[ADJ-01] ______________________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+aid = 'ADJ-01'
+
+    @pytest.mark.parametrize("aid", sorted(GT_ADJ))
+    def test_10_invoice_adjustment(doc, aid):
+        rows = {r.get("adjustment_id"): r for r in doc["invoice_adjustments"]}
+        assert aid in rows, (aid, "missing")
+        r = rows[aid]
+        g = GT_ADJ[aid]
+        assert (r.get("provider"), r.get("adjustment_type")) == g[:2], r
+        assert _is_int(r.get("amount_usd_cents")) and r["amount_usd_cents"] == g[2], r
+>       _check_evidence(r, aid, g[3])
+
+test_outputs.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'adjustment_id': 'ADJ-01', 'provider': 'AWS', 'adjustment_type': 'DUPLICATE_CHARGE', 'amount_usd_cents': 27500, ...}
+label = 'ADJ-01', required = ['EML-FIN-005', 'INV-AWS-05', 'INV-AWS-06']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('ADJ-01', 'missing required evidence', ['EML-FIN-005'])
+E       assert not ['EML-FIN-005']
+
+test_outputs.py:118: AssertionError
+______________________ test_10_invoice_adjustment[ADJ-02] ______________________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+aid = 'ADJ-02'
+
+    @pytest.mark.parametrize("aid", sorted(GT_ADJ))
+    def test_10_invoice_adjustment(doc, aid):
+        rows = {r.get("adjustment_id"): r for r in doc["invoice_adjustments"]}
+        assert aid in rows, (aid, "missing")
+        r = rows[aid]
+        g = GT_ADJ[aid]
+        assert (r.get("provider"), r.get("adjustment_type")) == g[:2], r
+        assert _is_int(r.get("amount_usd_cents")) and r["amount_usd_cents"] == g[2], r
+>       _check_evidence(r, aid, g[3])
+
+test_outputs.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = {'adjustment_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}
+label = 'ADJ-02', required = ['EML-FIN-004', 'INV-GCP-04']
+
+    def _check_evidence(row, label, required):
+        ev = row.get("evidence_ids")
+        assert isinstance(ev, list) and ev, (label, "evidence_ids missing", ev)
+        assert all(isinstance(x, str) and x for x in ev), (label, ev)
+        assert len(ev) == len(set(ev)) and ev == sorted(ev), (label, "evidence_ids must be sorted and unique", ev)
+        known = _known_ids()
+        bad = [x for x in ev if x not in known]
+        assert not bad, (label, "unknown evidence ids", bad)
+        missing = [x for x in required if x not in ev]
+>       assert not missing, (label, "missing required evidence", missing)
+E       AssertionError: ('ADJ-02', 'missing required evidence', ['INV-GCP-04'])
+E       assert not ['INV-GCP-04']
+
+test_outputs.py:118: AssertionError
+_________________ test_13_summary_values[org_utilization_bps] __________________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'org_utilization_bps'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('org_utilization_bps', 6044, 'expected', 7683)
+E       assert (True and 6044 == 7683)
+E        +  where True = _is_int(6044)
+
+test_outputs.py:239: AssertionError
+___________ test_13_summary_values[total_commitment_cost_usd_cents] ____________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'total_commitment_cost_usd_cents'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('total_commitment_cost_usd_cents', 277200, 'expected', 281520)
+E       assert (True and 277200 == 281520)
+E        +  where True = _is_int(277200)
+
+test_outputs.py:239: AssertionError
+_____________ test_13_summary_values[total_edp_discount_usd_cents] _____________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'total_edp_discount_usd_cents'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('total_edp_discount_usd_cents', 48604, 'expected', 34101)
+E       assert (True and 48604 == 34101)
+E        +  where True = _is_int(48604)
+
+test_outputs.py:239: AssertionError
+____________ test_13_summary_values[total_net_chargeback_usd_cents] ____________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'total_net_chargeback_usd_cents'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('total_net_chargeback_usd_cents', 479496, 'expected', 410263)
+E       assert (True and 479496 == 410263)
+E        +  where True = _is_int(479496)
+
+test_outputs.py:239: AssertionError
+_____________ test_13_summary_values[total_unused_waste_usd_cents] _____________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'total_unused_waste_usd_cents'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('total_unused_waste_usd_cents', 109656, 'expected', 65232)
+E       assert (True and 109656 == 65232)
+E        +  where True = _is_int(109656)
+
+test_outputs.py:239: AssertionError
+_________ test_13_summary_values[total_utilized_commitment_usd_cents] __________
+
+doc = {'period': '2026-11', 'commitments': [{'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI',...nt_id': 'ADJ-02', 'provider': 'GCP', 'adjustment_type': 'UNAPPLIED_CREDIT_MEMO', 'amount_usd_cents': 18450, ...}], ...}
+key = 'total_utilized_commitment_usd_cents'
+
+    @pytest.mark.parametrize("key", sorted(GT_SUM))
+    def test_13_summary_values(doc, key):
+        v = doc["summary"][key]
+>       assert _is_int(v) and v == GT_SUM[key], (key, v, "expected", GT_SUM[key])
+E       AssertionError: ('total_utilized_commitment_usd_cents', 167544, 'expected', 216288)
+E       assert (True and 167544 == 216288)
+E        +  where True = _is_int(167544)
+
+test_outputs.py:239: AssertionError
+_____________________________ test_15_waste_owners _____________________________
+
+cmts = {'CMT-01': {'commitment_id': 'CMT-01', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-...mmitment_id': 'CMT-04', 'provider': 'AWS', 'commitment_type': 'STANDARD_RI', 'owning_cost_center': 'CC-SEC', ...}, ...}
+ccs = {'CC-CORE': {'cost_center': 'CC-CORE', 'commitment_covered_usd_cents': 18000, 'on_demand_usd_cents': 49320, 'unused_co...mitment_covered_usd_cents': 20880, 'on_demand_usd_cents': 61680, 'unused_commitment_waste_usd_cents': 16920, ...}, ...}
+
+    def test_15_waste_owners(cmts, ccs):
+        owners = {}
+        for cid, r in cmts.items():
+            owners[r["owning_cost_center"]] = owners.get(r["owning_cost_center"], 0) + r["unused_waste_usd_cents"]
+        got = {cc: ccs[cc]["unused_commitment_waste_usd_cents"] for cc in CCS}
+        want = {cc: owners.get(cc, 0) for cc in CCS}
+>       assert got == want, (got, want)
+E       AssertionError: ({'CC-CORE': 1455, 'CC-ML': 35841, 'CC-DATA': 21600, 'CC-EDGE': 16920, ...}, {'CC-CORE': 2376, 'CC-ML': 21600, 'CC-DATA': 32400, 'CC-EDGE': 19440, ...})
+E       assert {'CC-CORE': 1...': 16920, ...} == {'CC-CORE': 2...': 19440, ...}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'CC-ML': 35841} != {'CC-ML': 21600}
+E         {'CC-CORE': 1455} != {'CC-CORE': 2376}
+E         {'CC-DATA': 21600} != {'CC-DATA': 32400}
+E         {'CC-EDGE': 16920} != {'CC-EDGE': 19440}...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_outputs.py:256: AssertionError
+-------------- generated xml file: /tmp/tmp.xG81k609g1/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-01] - As...
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-03] - As...
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-05] - As...
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-09] - As...
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-10] - As...
+FAILED test_outputs.py::test_06_commitment_utilization_and_waste[CMT-11] - As...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-01] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-02] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-03] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-04] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-05] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-06] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-07] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-08] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-09] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-10] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-11] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-12] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-13] - AssertionError:...
+FAILED test_outputs.py::test_07_commitment_evidence[CMT-14] - AssertionError:...
+FAILED test_outputs.py::test_08_cost_center_chargeback[CC-CORE] - AssertionEr...
+FAILED test_outputs.py::test_08_cost_center_chargeback[CC-ML] - AssertionErro...
+FAILED test_outputs.py::test_08_cost_center_chargeback[CC-DATA] - AssertionEr...
+FAILED test_outputs.py::test_08_cost_center_chargeback[CC-EDGE] - AssertionEr...
+FAILED test_outputs.py::test_08_cost_center_chargeback[CC-SEC] - AssertionErr...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-CORE] - AssertionErro...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-ML] - AssertionError:...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-DATA] - AssertionErro...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-EDGE] - AssertionErro...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-SEC] - AssertionError...
+FAILED test_outputs.py::test_09_cost_center_evidence[CC-SANDBOX] - AssertionE...
+FAILED test_outputs.py::test_10_invoice_adjustment[ADJ-01] - AssertionError: ...
+FAILED test_outputs.py::test_10_invoice_adjustment[ADJ-02] - AssertionError: ...
+FAILED test_outputs.py::test_13_summary_values[org_utilization_bps] - Asserti...
+FAILED test_outputs.py::test_13_summary_values[total_commitment_cost_usd_cents]
+FAILED test_outputs.py::test_13_summary_values[total_edp_discount_usd_cents]
+FAILED test_outputs.py::test_13_summary_values[total_net_chargeback_usd_cents]
+FAILED test_outputs.py::test_13_summary_values[total_unused_waste_usd_cents]
+FAILED test_outputs.py::test_13_summary_values[total_utilized_commitment_usd_cents]
+FAILED test_outputs.py::test_15_waste_owners - AssertionError: ({'CC-CORE': 1...
+======================== 40 failed, 22 passed in 1.73s =========================
+JUNIT tests=62 bad=40
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0
+naive pass ratio = 22/62 = 0.3548 (< 0.4); binary REWARD=0.0

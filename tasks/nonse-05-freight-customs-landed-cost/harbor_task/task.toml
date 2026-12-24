@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/nonse-05-freight-customs-landed-cost"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "non-se-agentic-work"
+difficulty = "hard"
+target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
+difficulty_explanation = "Freight customs tariff and landed-cost discrepancy audit over 40 synthetic international import shipments of Cascadia Robotics & Motion Components Inc. (shipment records, broker invoices, CBP ruling and USMCA emails, logistics chat, HTS tariff schedule, weekly customs FX rates). Ten shipments hide coupled traps: HMF billed on an air shipment, MPF below the minimum combined with an unsupported exam fee, MPF above the maximum, a valid signed USMCA certification ignored by the broker, an unsigned USMCA draft that does not qualify, a DDP shipment where the seller owes duty and fees, a CBP binding ruling that reclassifies the HTS code, a congestion notice extending demurrage free time, a duplicated demurrage line, and short-landed cartons reducing customs value. Distractors include rescinded congestion notices, clean DDP shipments, small variances inside the USD 50.00 threshold, and half-cent FX rounding ties. A naive shortcut that ignores these cross-document rules passes well under 40 percent of checks."
+tags = ["freight", "customs", "landed-cost", "tariff", "hts", "usmca", "demurrage", "non-se", "agentic-work", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

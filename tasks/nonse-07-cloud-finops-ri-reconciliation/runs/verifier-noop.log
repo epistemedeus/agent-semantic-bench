@@ -1,0 +1,874 @@
+=== VERIFIER RUN: NO-OP (no output file written) ===
+date_utc=2026-12-24T10:59:37Z
+APP_DIR=/tmp/n07-noop.MGwnrN (isolated /tmp copy of harbor_task/environment/app)
+--- verifier ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.QKLoN4uzbk
+configfile: ../../dev/null
+collecting ... collected 62 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file FAILED   [  1%]
+test_outputs.py::test_02_top_level_schema ERROR                          [  3%]
+test_outputs.py::test_03_commitments_membership_and_order ERROR          [  4%]
+test_outputs.py::test_04_cost_centers_membership_and_order ERROR         [  6%]
+test_outputs.py::test_05_adjustments_membership ERROR                    [  8%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-01] ERROR  [  9%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-02] ERROR  [ 11%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-03] ERROR  [ 12%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-04] ERROR  [ 14%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-05] ERROR  [ 16%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-06] ERROR  [ 17%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-07] ERROR  [ 19%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-08] ERROR  [ 20%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-09] ERROR  [ 22%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-10] ERROR  [ 24%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-11] ERROR  [ 25%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-12] ERROR  [ 27%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-13] ERROR  [ 29%]
+test_outputs.py::test_06_commitment_utilization_and_waste[CMT-14] ERROR  [ 30%]
+test_outputs.py::test_07_commitment_evidence[CMT-01] ERROR               [ 32%]
+test_outputs.py::test_07_commitment_evidence[CMT-02] ERROR               [ 33%]
+test_outputs.py::test_07_commitment_evidence[CMT-03] ERROR               [ 35%]
+test_outputs.py::test_07_commitment_evidence[CMT-04] ERROR               [ 37%]
+test_outputs.py::test_07_commitment_evidence[CMT-05] ERROR               [ 38%]
+test_outputs.py::test_07_commitment_evidence[CMT-06] ERROR               [ 40%]
+test_outputs.py::test_07_commitment_evidence[CMT-07] ERROR               [ 41%]
+test_outputs.py::test_07_commitment_evidence[CMT-08] ERROR               [ 43%]
+test_outputs.py::test_07_commitment_evidence[CMT-09] ERROR               [ 45%]
+test_outputs.py::test_07_commitment_evidence[CMT-10] ERROR               [ 46%]
+test_outputs.py::test_07_commitment_evidence[CMT-11] ERROR               [ 48%]
+test_outputs.py::test_07_commitment_evidence[CMT-12] ERROR               [ 50%]
+test_outputs.py::test_07_commitment_evidence[CMT-13] ERROR               [ 51%]
+test_outputs.py::test_07_commitment_evidence[CMT-14] ERROR               [ 53%]
+test_outputs.py::test_08_cost_center_chargeback[CC-CORE] ERROR           [ 54%]
+test_outputs.py::test_08_cost_center_chargeback[CC-ML] ERROR             [ 56%]
+test_outputs.py::test_08_cost_center_chargeback[CC-DATA] ERROR           [ 58%]
+test_outputs.py::test_08_cost_center_chargeback[CC-EDGE] ERROR           [ 59%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SEC] ERROR            [ 61%]
+test_outputs.py::test_08_cost_center_chargeback[CC-SANDBOX] ERROR        [ 62%]
+test_outputs.py::test_09_cost_center_evidence[CC-CORE] ERROR             [ 64%]
+test_outputs.py::test_09_cost_center_evidence[CC-ML] ERROR               [ 66%]
+test_outputs.py::test_09_cost_center_evidence[CC-DATA] ERROR             [ 67%]
+test_outputs.py::test_09_cost_center_evidence[CC-EDGE] ERROR             [ 69%]
+test_outputs.py::test_09_cost_center_evidence[CC-SEC] ERROR              [ 70%]
+test_outputs.py::test_09_cost_center_evidence[CC-SANDBOX] ERROR          [ 72%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-01] ERROR                [ 74%]
+test_outputs.py::test_10_invoice_adjustment[ADJ-02] ERROR                [ 75%]
+test_outputs.py::test_11_no_spurious_edp_adjustment ERROR                [ 77%]
+test_outputs.py::test_12_summary_schema ERROR                            [ 79%]
+test_outputs.py::test_13_summary_values[commitment_count] ERROR          [ 80%]
+test_outputs.py::test_13_summary_values[cost_center_count] ERROR         [ 82%]
+test_outputs.py::test_13_summary_values[org_utilization_bps] ERROR       [ 83%]
+test_outputs.py::test_13_summary_values[total_commitment_cost_usd_cents] ERROR [ 85%]
+test_outputs.py::test_13_summary_values[total_edp_discount_usd_cents] ERROR [ 87%]
+test_outputs.py::test_13_summary_values[total_invoice_adjustment_usd_cents] ERROR [ 88%]
+test_outputs.py::test_13_summary_values[total_marketplace_usd_cents] ERROR [ 90%]
+test_outputs.py::test_13_summary_values[total_net_chargeback_usd_cents] ERROR [ 91%]
+test_outputs.py::test_13_summary_values[total_unused_waste_usd_cents] ERROR [ 93%]
+test_outputs.py::test_13_summary_values[total_utilized_commitment_usd_cents] ERROR [ 95%]
+test_outputs.py::test_14_summary_consistent_with_rows ERROR              [ 96%]
+test_outputs.py::test_15_waste_owners ERROR                              [ 98%]
+test_outputs.py::test_16_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+==================================== ERRORS ====================================
+__________________ ERROR at setup of test_02_top_level_schema __________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_03_commitments_membership_and_order __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_________ ERROR at setup of test_04_cost_centers_membership_and_order __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_______________ ERROR at setup of test_05_adjustments_membership _______________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-01] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-02] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-03] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-04] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-05] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-06] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-07] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-08] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-09] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-10] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-11] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-12] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-13] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+______ ERROR at setup of test_06_commitment_utilization_and_waste[CMT-14] ______
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-01] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-02] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-03] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-04] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-05] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-06] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-07] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-08] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-09] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-10] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-11] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-12] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-13] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_07_commitment_evidence[CMT-14] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_08_cost_center_chargeback[CC-CORE] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________ ERROR at setup of test_08_cost_center_chargeback[CC-ML] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_08_cost_center_chargeback[CC-DATA] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_08_cost_center_chargeback[CC-EDGE] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________ ERROR at setup of test_08_cost_center_chargeback[CC-SEC] ___________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_________ ERROR at setup of test_08_cost_center_chargeback[CC-SANDBOX] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________ ERROR at setup of test_09_cost_center_evidence[CC-CORE] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_09_cost_center_evidence[CC-ML] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________ ERROR at setup of test_09_cost_center_evidence[CC-DATA] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________ ERROR at setup of test_09_cost_center_evidence[CC-EDGE] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_09_cost_center_evidence[CC-SEC] ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_09_cost_center_evidence[CC-SANDBOX] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_____________ ERROR at setup of test_10_invoice_adjustment[ADJ-01] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_____________ ERROR at setup of test_10_invoice_adjustment[ADJ-02] _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_____________ ERROR at setup of test_11_no_spurious_edp_adjustment _____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___________________ ERROR at setup of test_12_summary_schema ___________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__________ ERROR at setup of test_13_summary_values[commitment_count] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_________ ERROR at setup of test_13_summary_values[cost_center_count] __________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+________ ERROR at setup of test_13_summary_values[org_utilization_bps] _________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+__ ERROR at setup of test_13_summary_values[total_commitment_cost_usd_cents] ___
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____ ERROR at setup of test_13_summary_values[total_edp_discount_usd_cents] ____
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_ ERROR at setup of test_13_summary_values[total_invoice_adjustment_usd_cents] _
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____ ERROR at setup of test_13_summary_values[total_marketplace_usd_cents] _____
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+___ ERROR at setup of test_13_summary_values[total_net_chargeback_usd_cents] ___
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____ ERROR at setup of test_13_summary_values[total_unused_waste_usd_cents] ____
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+_ ERROR at setup of test_13_summary_values[total_utilized_commitment_usd_cents] _
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________ ERROR at setup of test_14_summary_consistent_with_rows ____________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+____________________ ERROR at setup of test_15_waste_owners ____________________
+
+    @pytest.fixture(scope="module")
+    def doc():
+>       assert os.path.lexists(OUT), "missing output"
+E       AssertionError: missing output
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:123: AssertionError
+=================================== FAILURES ===================================
+________________ test_01_output_file_exists_and_is_regular_file ________________
+
+    def test_01_output_file_exists_and_is_regular_file():
+>       assert os.path.lexists(OUT), "missing %s" % OUT
+E       AssertionError: missing /tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json
+E       assert False
+E        +  where False = <function lexists at 0x7fc7b4061260>('/tmp/n07-noop.MGwnrN/output/finops_nov_2026_reconciliation.json')
+E        +    where <function lexists at 0x7fc7b4061260> = <module 'posixpath' (frozen)>.lexists
+E        +      where <module 'posixpath' (frozen)> = os.path
+
+test_outputs.py:140: AssertionError
+-------------- generated xml file: /tmp/tmp.QKLoN4uzbk/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_01_output_file_exists_and_is_regular_file - Asse...
+ERROR test_outputs.py::test_02_top_level_schema - AssertionError: missing output
+ERROR test_outputs.py::test_03_commitments_membership_and_order - AssertionEr...
+ERROR test_outputs.py::test_04_cost_centers_membership_and_order - AssertionE...
+ERROR test_outputs.py::test_05_adjustments_membership - AssertionError: missi...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-01] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-02] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-03] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-04] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-05] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-06] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-07] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-08] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-09] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-10] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-11] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-12] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-13] - Ass...
+ERROR test_outputs.py::test_06_commitment_utilization_and_waste[CMT-14] - Ass...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-01] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-02] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-03] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-04] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-05] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-06] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-07] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-08] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-09] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-10] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-11] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-12] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-13] - AssertionError: ...
+ERROR test_outputs.py::test_07_commitment_evidence[CMT-14] - AssertionError: ...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-CORE] - AssertionErr...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-ML] - AssertionError...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-DATA] - AssertionErr...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-EDGE] - AssertionErr...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-SEC] - AssertionErro...
+ERROR test_outputs.py::test_08_cost_center_chargeback[CC-SANDBOX] - Assertion...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-CORE] - AssertionError...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-ML] - AssertionError: ...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-DATA] - AssertionError...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-EDGE] - AssertionError...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-SEC] - AssertionError:...
+ERROR test_outputs.py::test_09_cost_center_evidence[CC-SANDBOX] - AssertionEr...
+ERROR test_outputs.py::test_10_invoice_adjustment[ADJ-01] - AssertionError: m...
+ERROR test_outputs.py::test_10_invoice_adjustment[ADJ-02] - AssertionError: m...
+ERROR test_outputs.py::test_11_no_spurious_edp_adjustment - AssertionError: m...
+ERROR test_outputs.py::test_12_summary_schema - AssertionError: missing output
+ERROR test_outputs.py::test_13_summary_values[commitment_count] - AssertionEr...
+ERROR test_outputs.py::test_13_summary_values[cost_center_count] - AssertionE...
+ERROR test_outputs.py::test_13_summary_values[org_utilization_bps] - Assertio...
+ERROR test_outputs.py::test_13_summary_values[total_commitment_cost_usd_cents]
+ERROR test_outputs.py::test_13_summary_values[total_edp_discount_usd_cents]
+ERROR test_outputs.py::test_13_summary_values[total_invoice_adjustment_usd_cents]
+ERROR test_outputs.py::test_13_summary_values[total_marketplace_usd_cents] - ...
+ERROR test_outputs.py::test_13_summary_values[total_net_chargeback_usd_cents]
+ERROR test_outputs.py::test_13_summary_values[total_unused_waste_usd_cents]
+ERROR test_outputs.py::test_13_summary_values[total_utilized_commitment_usd_cents]
+ERROR test_outputs.py::test_14_summary_consistent_with_rows - AssertionError:...
+ERROR test_outputs.py::test_15_waste_owners - AssertionError: missing output
+==================== 1 failed, 1 passed, 60 errors in 1.62s ====================
+JUNIT tests=62 bad=61
+REWARD=0.0
+test.sh exit=1
+reward.txt=0.0

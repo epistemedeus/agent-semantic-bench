@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonse-04-asc606-deferred-revenue"
+version = "0.1.0"
+description = "Harbor 1.4 and verifiers environment for the Helios Cloud Analytics ASC 606 deferred revenue reconciliation non-SE agentic work task."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

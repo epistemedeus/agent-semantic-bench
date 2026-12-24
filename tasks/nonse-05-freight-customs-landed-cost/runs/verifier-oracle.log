@@ -1,0 +1,102 @@
+=== VERIFIER RUN: ORACLE (solution/solve.sh) ===
+date_utc=2026-12-24T11:01:05Z
+APP_DIR=/tmp/n05-oracle.EYpc
+enterprise_data
+output
+wrote /tmp/n05-oracle.EYpc/output/landed_cost_audit_40_shipments.json
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.2KJUgw193H
+configfile: ../../dev/null
+collecting ... collected 83 items
+
+test_outputs.py::test_01_output_file_exists_and_is_regular_file PASSED   [  1%]
+test_outputs.py::test_02_top_level_schema PASSED                         [  2%]
+test_outputs.py::test_03_all_40_shipments_present_sorted_and_typed PASSED [  3%]
+test_outputs.py::test_04_clean_shipments_first_half_full_records PASSED  [  4%]
+test_outputs.py::test_05_clean_shipments_second_half_full_records PASSED [  6%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-003] PASSED    [  7%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-007] PASSED    [  8%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-011] PASSED    [  9%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-014] PASSED    [ 10%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-018] PASSED    [ 12%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-022] PASSED    [ 13%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-026] PASSED    [ 14%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-029] PASSED    [ 15%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-033] PASSED    [ 16%]
+test_outputs.py::test_06_discrepancy_disposition[SHP-2026-037] PASSED    [ 18%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-003] PASSED [ 19%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-007] PASSED [ 20%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-011] PASSED [ 21%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-014] PASSED [ 22%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-018] PASSED [ 24%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-022] PASSED [ 25%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-026] PASSED [ 26%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-029] PASSED [ 27%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-033] PASSED [ 28%]
+test_outputs.py::test_07_discrepancy_customs_value_and_hts[SHP-2026-037] PASSED [ 30%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-003] PASSED   [ 31%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-007] PASSED   [ 32%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-011] PASSED   [ 33%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-014] PASSED   [ 34%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-018] PASSED   [ 36%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-022] PASSED   [ 37%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-026] PASSED   [ 38%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-029] PASSED   [ 39%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-033] PASSED   [ 40%]
+test_outputs.py::test_08_discrepancy_duty_mpf_hmf[SHP-2026-037] PASSED   [ 42%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-003] PASSED [ 43%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-007] PASSED [ 44%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-011] PASSED [ 45%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-014] PASSED [ 46%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-018] PASSED [ 48%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-022] PASSED [ 49%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-026] PASSED [ 50%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-029] PASSED [ 51%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-033] PASSED [ 53%]
+test_outputs.py::test_09_discrepancy_freight_demurrage_exam[SHP-2026-037] PASSED [ 54%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-003] PASSED [ 55%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-007] PASSED [ 56%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-011] PASSED [ 57%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-014] PASSED [ 59%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-018] PASSED [ 60%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-022] PASSED [ 61%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-026] PASSED [ 62%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-029] PASSED [ 63%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-033] PASSED [ 65%]
+test_outputs.py::test_10_discrepancy_landed_cost_billed_variance[SHP-2026-037] PASSED [ 66%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-003] PASSED    [ 67%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-007] PASSED    [ 68%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-011] PASSED    [ 69%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-014] PASSED    [ 71%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-018] PASSED    [ 72%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-022] PASSED    [ 73%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-026] PASSED    [ 74%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-029] PASSED    [ 75%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-033] PASSED    [ 77%]
+test_outputs.py::test_12_discrepancy_full_record[SHP-2026-037] PASSED    [ 78%]
+test_outputs.py::test_13_air_hmf_is_zero_on_every_air_shipment PASSED    [ 79%]
+test_outputs.py::test_14_mpf_within_min_max_bounds PASSED                [ 80%]
+test_outputs.py::test_15_ddp_shipments_have_zero_duty_mpf_hmf PASSED     [ 81%]
+test_outputs.py::test_16_cif_and_ddp_freight_insurance_zero PASSED       [ 83%]
+test_outputs.py::test_17_half_even_rounding_ties PASSED                  [ 84%]
+test_outputs.py::test_18_dispute_membership PASSED                       [ 85%]
+test_outputs.py::test_19_row_arithmetic_consistency PASSED               [ 86%]
+test_outputs.py::test_20_summary_schema_and_internal_consistency PASSED  [ 87%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_duty_usd_cents] PASSED [ 89%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_mpf_usd_cents] PASSED [ 90%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_hmf_usd_cents] PASSED [ 91%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_demurrage_usd_cents] PASSED [ 92%]
+test_outputs.py::test_21_summary_totals_exact[total_audited_landed_cost_usd_cents] PASSED [ 93%]
+test_outputs.py::test_21_summary_totals_exact[total_billed_usd_cents] PASSED [ 95%]
+test_outputs.py::test_21_summary_totals_exact[total_variance_usd_cents] PASSED [ 96%]
+test_outputs.py::test_21_summary_totals_exact[total_dispute_claim_usd_cents] PASSED [ 97%]
+test_outputs.py::test_22_summary_counts_by_disposition PASSED            [ 98%]
+test_outputs.py::test_23_inputs_unmodified_and_no_tamper_artifacts PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.2KJUgw193H/report.xml --------------
+============================== 83 passed in 1.41s ==============================
+JUNIT tests=83 bad=0
+REWARD=1.0
+test.sh exit=0
+reward.txt=1.0

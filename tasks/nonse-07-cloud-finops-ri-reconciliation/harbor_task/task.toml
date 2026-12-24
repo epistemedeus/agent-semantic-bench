@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "epistemedeus/nonse-07-cloud-finops-ri-reconciliation"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "non-se-agentic-work"
+difficulty = "hard"
+target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
+difficulty_explanation = "Cloud FinOps reconciliation of 14 AWS Reserved Instances, a Compute Savings Plan, and GCP CUDs against 829 daily usage rows for November 2026 across 6 cost centers. Coupled traps: regional size flexibility by normalization factor versus zonal exact-size matching, Windows and dedicated-tenancy usage that cannot consume Linux default-tenancy RIs, a convertible RI exchange effective November 16 that splits the month, owner-first sharing priority, unused commitment waste charged to the owning cost center rather than pro rata, Savings Plan allocation by highest discount, EDP 12 percent limited to first-party AWS and never Marketplace, a double-billed support fee, and an unapplied GCP SLA credit memo. Evidence is spread across commitments, usage, invoices, email, and chat. A naive shortcut scores well under 40 percent of checks."
+tags = ["finops", "cloud-cost", "reserved-instances", "savings-plans", "committed-use-discounts", "chargeback", "non-se", "agentic-work", "multi-document", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/verifiers_env/tests/test_env.py::test_noop_starter_scores_zero PASSED [ 33%]
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/verifiers_env/tests/test_env.py::test_oracle_solution_scores_one PASSED [ 66%]
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/verifiers_env/tests/test_env.py::test_symlink_app_dir_and_tamper_files_rejected PASSED [100%]
+
+============================== 3 passed in 6.57s ===============================

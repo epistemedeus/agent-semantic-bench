@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-k-x402-bazaar-v2-negotiation"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for x402 v1/v2 Bazaar negotiation and EIP-712 facilitator debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "x402",
+    "bazaar",
+    "eip712",
+    "http402",
+    "usdc",
+    "security",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-k-x402-bazaar-v2-negotiation = "task_k_x402_bazaar_v2_negotiation:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_k_x402_bazaar_v2_negotiation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

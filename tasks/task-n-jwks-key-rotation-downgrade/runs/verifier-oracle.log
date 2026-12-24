@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.ZPTXZ3XDeN
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_01_valid_eddsa_receipt_accepted PASSED             [  2%]
+test_outputs.py::test_02_alg_none_lowercase_rejected PASSED              [  5%]
+test_outputs.py::test_03_alg_none_mixed_case_rejected PASSED             [  7%]
+test_outputs.py::test_04_missing_alg_rejected PASSED                     [ 10%]
+test_outputs.py::test_05_hs256_public_key_hmac_confusion_rejected PASSED [ 12%]
+test_outputs.py::test_06_unsupported_algs_rs256_es256_hs512_rejected PASSED [ 15%]
+test_outputs.py::test_07_embedded_jwk_header_injection_rejected PASSED   [ 17%]
+test_outputs.py::test_08_jku_and_x5u_header_injection_rejected_without_fetch PASSED [ 20%]
+test_outputs.py::test_09_unknown_crit_header_rejected PASSED             [ 23%]
+test_outputs.py::test_10_malleable_signature_s_ge_L_and_padded_b64_rejected PASSED [ 25%]
+test_outputs.py::test_11_missing_kid_rejected_no_first_key_fallback PASSED [ 28%]
+test_outputs.py::test_12_unknown_kid_rejected_no_first_key_fallback PASSED [ 30%]
+test_outputs.py::test_13_cross_issuer_same_kid_strictly_isolated PASSED  [ 33%]
+test_outputs.py::test_14_cross_issuer_key_borrowing_rejected PASSED      [ 35%]
+test_outputs.py::test_15_kid_whitespace_padding_rejected PASSED          [ 38%]
+test_outputs.py::test_16_kid_path_traversal_rejected PASSED              [ 41%]
+test_outputs.py::test_17_kid_unicode_homoglyph_and_zero_width_rejected PASSED [ 43%]
+test_outputs.py::test_18_unallowlisted_issuer_rejected_no_ssrf PASSED    [ 46%]
+test_outputs.py::test_19_audience_enforcement_string_and_list PASSED     [ 48%]
+test_outputs.py::test_20_exp_nbf_iat_and_required_claims_enforced PASSED [ 51%]
+test_outputs.py::test_21_revoked_and_expired_jwk_rejected PASSED         [ 53%]
+test_outputs.py::test_22_non_okp_or_wrong_use_jwk_ignored PASSED         [ 56%]
+test_outputs.py::test_23_invalid_curve_point_jwk_rejected PASSED         [ 58%]
+test_outputs.py::test_24_duplicate_kid_in_upstream_jwks_rejected_preserves_cache PASSED [ 61%]
+test_outputs.py::test_25_malformed_jws_and_bad_http_body_rejected PASSED [ 64%]
+test_outputs.py::test_26_rotation_new_kid_triggers_refresh_and_succeeds PASSED [ 66%]
+test_outputs.py::test_27_rotation_evicts_removed_old_kid_immediately PASSED [ 69%]
+test_outputs.py::test_28_upstream_500_preserves_last_known_good_cache PASSED [ 71%]
+test_outputs.py::test_29_upstream_404_preserves_last_known_good_cache PASSED [ 74%]
+test_outputs.py::test_30_upstream_empty_keys_preserves_cache PASSED      [ 76%]
+test_outputs.py::test_31_upstream_malformed_json_preserves_cache PASSED  [ 79%]
+test_outputs.py::test_32_upstream_only_invalid_keys_preserves_cache PASSED [ 82%]
+test_outputs.py::test_33_unknown_kid_storm_respects_cooldown PASSED      [ 84%]
+test_outputs.py::test_34_concurrent_rotation_single_flight PASSED        [ 87%]
+test_outputs.py::test_35_ttl_expiry_picks_up_revocation_without_new_kid PASSED [ 89%]
+test_outputs.py::test_36_healthz_returns_200 PASSED                      [ 92%]
+test_outputs.py::test_37_metrics_counts_external_verify_requests PASSED  [ 94%]
+test_outputs.py::test_38_metrics_excludes_x_pilot_qa_requests PASSED     [ 97%]
+test_outputs.py::test_39_metrics_tracks_jwks_refreshes_and_errors PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.ZPTXZ3XDeN/report.xml --------------
+============================= 39 passed in 37.12s ==============================
+
+REWARD=1.0

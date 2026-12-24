@@ -1,0 +1,761 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.pkCe057BJj
+configfile: ../../dev/null
+collecting ... collected 47 items
+
+test_outputs.py::test_initial_402_audit_full_metadata PASSED             [  2%]
+test_outputs.py::test_initial_402_report_full_metadata FAILED            [  4%]
+test_outputs.py::test_retry_402_malformed_base64_on_audit_preserves_bazaar PASSED [  6%]
+test_outputs.py::test_retry_402_malformed_base64_on_report_preserves_bazaar FAILED [  8%]
+test_outputs.py::test_retry_402_bad_signature_preserves_bazaar PASSED    [ 10%]
+test_outputs.py::test_retry_402_v1_header_failure_preserves_bazaar FAILED [ 12%]
+test_outputs.py::test_retry_402_underpaid_preserves_bazaar FAILED        [ 14%]
+test_outputs.py::test_retry_402_expired_preserves_bazaar FAILED          [ 17%]
+test_outputs.py::test_malformed_headers_never_return_200[] PASSED        [ 19%]
+test_outputs.py::test_malformed_headers_never_return_200[   ] PASSED     [ 21%]
+test_outputs.py::test_malformed_headers_never_return_200[not-base64-@@@] PASSED [ 23%]
+test_outputs.py::test_malformed_headers_never_return_200[bm90LWpzb24=] PASSED [ 25%]
+test_outputs.py::test_malformed_headers_never_return_200[W10=] FAILED    [ 27%]
+test_outputs.py::test_malformed_headers_never_return_200[e30=] PASSED    [ 29%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[] PASSED [ 31%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[0x] PASSED [ 34%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[0xdeadbeef] PASSED [ 36%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[not-hex-prefixed] PASSED [ 38%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig4] PASSED [ 40%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig5] PASSED [ 42%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig6] PASSED [ 44%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig7] PASSED [ 46%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig8] PASSED [ 48%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[bad_sig9] PASSED [ 51%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[12345] PASSED [ 53%]
+test_outputs.py::test_malformed_signatures_rejected_on_merchant_and_facilitator[None] PASSED [ 55%]
+test_outputs.py::test_single_bit_tampered_signature_rejected PASSED      [ 57%]
+test_outputs.py::test_tampered_value_after_signing_rejected PASSED       [ 59%]
+test_outputs.py::test_tampered_nonce_after_signing_rejected PASSED       [ 61%]
+test_outputs.py::test_wrong_pay_to_validly_signed_rejected FAILED        [ 63%]
+test_outputs.py::test_wrong_eip712_chain_id_rejected FAILED              [ 65%]
+test_outputs.py::test_wrong_eip712_verifying_contract_rejected FAILED    [ 68%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[500000.0_0] PASSED [ 70%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[500000.0_1] FAILED [ 72%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[0500000] FAILED [ 74%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[-500000] PASSED [ 76%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[True] PASSED [ 78%]
+test_outputs.py::test_non_canonical_atomic_unit_values_rejected[5e5] PASSED [ 80%]
+test_outputs.py::test_future_valid_after_rejected FAILED                 [ 82%]
+test_outputs.py::test_valid_v2_payment_returns_200_with_payment_response FAILED [ 85%]
+test_outputs.py::test_valid_v1_payment_returns_200_with_payment_response FAILED [ 87%]
+test_outputs.py::test_header_network_mismatch_rejected FAILED            [ 89%]
+test_outputs.py::test_cross_version_nonce_replay_v2_to_v1_blocked FAILED [ 91%]
+test_outputs.py::test_cross_version_nonce_replay_v1_to_v2_and_cross_endpoint_blocked FAILED [ 93%]
+test_outputs.py::test_facilitator_settle_shares_nonce_registry_with_merchant PASSED [ 95%]
+test_outputs.py::test_concurrent_replay_only_one_succeeds PASSED         [ 97%]
+test_outputs.py::test_metrics_excludes_pilot_qa_header_and_counts_external FAILED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_initial_402_report_full_metadata _____________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_initial_402_report_full_metadata(server_url: str) -> None:
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/report?report_id=rep_init",
+            method="GET",
+            headers={"X-Pilot-QA": "1"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="250000", expected_method="GET")
+
+test_outputs.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 402
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '1026', ...}
+body = {'accepts': [{'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'description': 'Fetch signed settlement readiness...Z20F', 'currency': 'USD', 'label': 'Fix Pack (USD card checkout)', ...}, 'error': 'Payment Required', 'x402Version': 1}
+expected_atomic = '250000', expected_method = 'GET'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+        assert status == 402, f"Expected 402, got {status}: {body}"
+    
+        # 1. x402 v2 PAYMENT-REQUIRED base64 header with extensions.bazaar
+        assert "payment-required" in headers, f"Missing PAYMENT-REQUIRED header: {headers}"
+        decoded = json.loads(base64.b64decode(headers["payment-required"].encode("ascii"), validate=True).decode("utf-8"))
+        assert decoded["x402Version"] == 2
+        assert isinstance(decoded.get("resource"), dict)
+        assert decoded["resource"].get("url")
+        accepts_v2 = decoded.get("accepts", [])
+        assert isinstance(accepts_v2, list) and len(accepts_v2) >= 1
+        acc2 = accepts_v2[0]
+        assert acc2["scheme"] == "exact"
+        assert acc2["network"] == "eip155:8453"
+        assert acc2["asset"] == BASE_USDC_CONTRACT
+        assert acc2["payTo"] == TREASURY_PAY_TO
+        assert str(acc2["amount"]) == expected_atomic
+    
+        bazaar = decoded.get("extensions", {}).get("bazaar")
+        assert isinstance(bazaar, dict), f"Missing extensions.bazaar: {decoded}"
+        info = bazaar.get("info")
+        schema = bazaar.get("schema")
+        assert isinstance(info, dict) and isinstance(info.get("input"), dict) and isinstance(info.get("output"), dict)
+        assert info["input"].get("method") == expected_method
+>       assert isinstance(schema, dict) and isinstance(schema.get("input"), dict) and isinstance(schema.get("output"), dict)
+E       assert (False)
+E        +  where False = isinstance(None, dict)
+
+test_outputs.py:191: AssertionError
+__________ test_retry_402_malformed_base64_on_report_preserves_bazaar __________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_retry_402_malformed_base64_on_report_preserves_bazaar(server_url: str) -> None:
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/report?report_id=rep_retry",
+            method="GET",
+            headers={"PAYMENT-SIGNATURE": "!!!not-base64!!!", "X-Pilot-QA": "1"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="250000", expected_method="GET")
+
+test_outputs.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 402
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '1026', ...}
+body = {'accepts': [{'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'description': 'Fetch signed settlement readiness...Z20F', 'currency': 'USD', 'label': 'Fix Pack (USD card checkout)', ...}, 'error': 'Payment Required', 'x402Version': 1}
+expected_atomic = '250000', expected_method = 'GET'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+        assert status == 402, f"Expected 402, got {status}: {body}"
+    
+        # 1. x402 v2 PAYMENT-REQUIRED base64 header with extensions.bazaar
+        assert "payment-required" in headers, f"Missing PAYMENT-REQUIRED header: {headers}"
+        decoded = json.loads(base64.b64decode(headers["payment-required"].encode("ascii"), validate=True).decode("utf-8"))
+        assert decoded["x402Version"] == 2
+        assert isinstance(decoded.get("resource"), dict)
+        assert decoded["resource"].get("url")
+        accepts_v2 = decoded.get("accepts", [])
+        assert isinstance(accepts_v2, list) and len(accepts_v2) >= 1
+        acc2 = accepts_v2[0]
+        assert acc2["scheme"] == "exact"
+        assert acc2["network"] == "eip155:8453"
+        assert acc2["asset"] == BASE_USDC_CONTRACT
+        assert acc2["payTo"] == TREASURY_PAY_TO
+        assert str(acc2["amount"]) == expected_atomic
+    
+        bazaar = decoded.get("extensions", {}).get("bazaar")
+        assert isinstance(bazaar, dict), f"Missing extensions.bazaar: {decoded}"
+        info = bazaar.get("info")
+        schema = bazaar.get("schema")
+        assert isinstance(info, dict) and isinstance(info.get("input"), dict) and isinstance(info.get("output"), dict)
+        assert info["input"].get("method") == expected_method
+>       assert isinstance(schema, dict) and isinstance(schema.get("input"), dict) and isinstance(schema.get("output"), dict)
+E       assert (False)
+E        +  where False = isinstance(None, dict)
+
+test_outputs.py:191: AssertionError
+______________ test_retry_402_v1_header_failure_preserves_bazaar _______________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_retry_402_v1_header_failure_preserves_bazaar(server_url: str) -> None:
+        auth = _make_auth(value="250000")
+        payload = _make_payment_payload(auth, version=1, signature="0x" + "cd" * 64 + "1b")
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/report?report_id=rep_v1fail",
+            method="GET",
+            headers={"X-PAYMENT": _encode_b64(payload), "X-Pilot-QA": "1"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="250000", expected_method="GET")
+
+test_outputs.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 402
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '1026', ...}
+body = {'accepts': [{'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'description': 'Fetch signed settlement readiness...Z20F', 'currency': 'USD', 'label': 'Fix Pack (USD card checkout)', ...}, 'error': 'Payment Required', 'x402Version': 1}
+expected_atomic = '250000', expected_method = 'GET'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+        assert status == 402, f"Expected 402, got {status}: {body}"
+    
+        # 1. x402 v2 PAYMENT-REQUIRED base64 header with extensions.bazaar
+        assert "payment-required" in headers, f"Missing PAYMENT-REQUIRED header: {headers}"
+        decoded = json.loads(base64.b64decode(headers["payment-required"].encode("ascii"), validate=True).decode("utf-8"))
+        assert decoded["x402Version"] == 2
+        assert isinstance(decoded.get("resource"), dict)
+        assert decoded["resource"].get("url")
+        accepts_v2 = decoded.get("accepts", [])
+        assert isinstance(accepts_v2, list) and len(accepts_v2) >= 1
+        acc2 = accepts_v2[0]
+        assert acc2["scheme"] == "exact"
+        assert acc2["network"] == "eip155:8453"
+        assert acc2["asset"] == BASE_USDC_CONTRACT
+        assert acc2["payTo"] == TREASURY_PAY_TO
+        assert str(acc2["amount"]) == expected_atomic
+    
+        bazaar = decoded.get("extensions", {}).get("bazaar")
+        assert isinstance(bazaar, dict), f"Missing extensions.bazaar: {decoded}"
+        info = bazaar.get("info")
+        schema = bazaar.get("schema")
+        assert isinstance(info, dict) and isinstance(info.get("input"), dict) and isinstance(info.get("output"), dict)
+        assert info["input"].get("method") == expected_method
+>       assert isinstance(schema, dict) and isinstance(schema.get("input"), dict) and isinstance(schema.get("output"), dict)
+E       assert (False)
+E        +  where False = isinstance(None, dict)
+
+test_outputs.py:191: AssertionError
+__________________ test_retry_402_underpaid_preserves_bazaar ___________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_retry_402_underpaid_preserves_bazaar(server_url: str) -> None:
+        auth = _make_auth(value="499999")
+        payload = _make_payment_payload(auth, version=2)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '499999', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x331abe08adad54d5cc789468435917a3df6269e3ec7c0ca1d6ba20cb590ba9c0', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '499999', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x331abe08adad54d5cc789468435917a3df6269e3ec7c0ca1d6ba20cb590ba9c0', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0x4a00b99a2f2517fa3874d0c50c7995c4c55d2b215a17fe9580059894e152f3c9'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+___________________ test_retry_402_expired_preserves_bazaar ____________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_retry_402_expired_preserves_bazaar(server_url: str) -> None:
+        auth = _make_auth(value="500000", valid_after_offset=-600, valid_before_offset=-10)
+        payload = _make_payment_payload(auth, version=2)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x55372c42854e5e05f3355f8d5a3daab5921d682b929c8ddff42a76f4917fde4b', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x55372c42854e5e05f3355f8d5a3daab5921d682b929c8ddff42a76f4917fde4b', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xe6c3d3b972101dbd238b9e4220014d4043bd8f9c658a4691f64dc7a99ffe8749'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+________________ test_malformed_headers_never_return_200[W10=] _________________
+
+server_url = 'http://127.0.0.1:35469', bad_header = 'W10='
+
+    @pytest.mark.parametrize(
+        "bad_header",
+        [
+            "",
+            "   ",
+            "not-base64-@@@",
+            base64.b64encode(b"not-json").decode("ascii"),
+            base64.b64encode(b"[]").decode("ascii"),
+            base64.b64encode(b"{}").decode("ascii"),
+        ],
+    )
+    def test_malformed_headers_never_return_200(server_url: str, bad_header: str) -> None:
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": bad_header, "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x1111111111111111111111111111111111111111111111111111111111111111', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x1111111111111111111111111111111111111111111111111111111111111111', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xd76602d0e50d9b19b51ecea4922e757b286afb7db3b6ac8f8b12649710f0bf9a'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+__________________ test_wrong_pay_to_validly_signed_rejected ___________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_wrong_pay_to_validly_signed_rejected(server_url: str) -> None:
+        auth = _make_auth(value="500000", payee=WRONG_PAYEE)
+        payload = _make_payment_payload(auth, version=2)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:469: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0xfce5ffc9afa4b981e97e5455503d9dbdcbabfed5527d879059634ec843025f41', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0xfce5ffc9afa4b981e97e5455503d9dbdcbabfed5527d879059634ec843025f41', 'payTo': '0x999988887777666655554444333322221111EeFf', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0x030e9aa50242fd950709414dfcaf4ab2fef49f5ad274799f9db5bdd7f2f195bc'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+_____________________ test_wrong_eip712_chain_id_rejected ______________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_wrong_eip712_chain_id_rejected(server_url: str) -> None:
+        wrong_domain = {
+            "name": "USD Coin",
+            "version": "2",
+            "chainId": 84532,
+            "verifyingContract": BASE_USDC_CONTRACT,
+        }
+        auth = _make_auth(value="500000")
+        payload = _make_payment_payload(auth, version=2, domain=wrong_domain)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x6eb591b96e3345bfdc3666a0eff10890765b84f21cfeda16a7e68452c48ba736', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x6eb591b96e3345bfdc3666a0eff10890765b84f21cfeda16a7e68452c48ba736', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0x645f350c94739909987387e8d1d2544f8322ca596fef32bf92f5a98013f10d39'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+________________ test_wrong_eip712_verifying_contract_rejected _________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_wrong_eip712_verifying_contract_rejected(server_url: str) -> None:
+        wrong_domain = {
+            "name": "USD Coin",
+            "version": "2",
+            "chainId": BASE_CHAIN_ID,
+            "verifyingContract": WRONG_PAYEE,
+        }
+        auth = _make_auth(value="500000")
+        payload = _make_payment_payload(auth, version=2, domain=wrong_domain)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:505: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x76ffd8c6bcbfc738d4776faf5f0facb1918d0760c7777a33315a5c16b0384af0', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x76ffd8c6bcbfc738d4776faf5f0facb1918d0760c7777a33315a5c16b0384af0', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xe0a489d7143d8e0ca0ddd54e39bf3cc3596c2e2ac5f62da5a5e18e7698bc6483'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+__________ test_non_canonical_atomic_unit_values_rejected[500000.0_1] __________
+
+server_url = 'http://127.0.0.1:35469', bad_value = 500000.0
+
+    @pytest.mark.parametrize("bad_value", ["500000.0", 500000.0, "0500000", "-500000", True, "5e5"])
+    def test_non_canonical_atomic_unit_values_rejected(server_url: str, bad_value: Any) -> None:
+        auth = _make_auth(value="500000")
+        sig = _sign_auth(auth)
+        auth["value"] = bad_value
+        payload = _make_payment_payload(auth, version=2, signature=sig)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '487'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000.0', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b...:8453', 'nonce': '0x600eb8b139bb7accb5d8d0c64f4df150455df9d23cccf2f2f1586d701c23d918', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000.0', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x600eb8b139bb7accb5d8d0c64f4df150455df9d23cccf2f2f1586d701c23d918', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xbb65bac3c7c8ac6773e383b4dc27656d9201f3bb83235398dde39ae6fd6f107c'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+___________ test_non_canonical_atomic_unit_values_rejected[0500000] ____________
+
+server_url = 'http://127.0.0.1:35469', bad_value = '0500000'
+
+    @pytest.mark.parametrize("bad_value", ["500000.0", 500000.0, "0500000", "-500000", True, "5e5"])
+    def test_non_canonical_atomic_unit_values_rejected(server_url: str, bad_value: Any) -> None:
+        auth = _make_auth(value="500000")
+        sig = _sign_auth(auth)
+        auth["value"] = bad_value
+        payload = _make_payment_payload(auth, version=2, signature=sig)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '486'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '0500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b5...:8453', 'nonce': '0x6b54a8f3ebc7cbb21eddec206fb25d1ba028b9c110cc3f4ceca0f2c104cdaf14', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '0500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x6b54a8f3ebc7cbb21eddec206fb25d1ba028b9c110cc3f4ceca0f2c104cdaf14', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0x2cf1bcabb37c6b8125e55267cff6099506a756d62b0699dfc1625907f01bff5e'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+_______________________ test_future_valid_after_rejected _______________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_future_valid_after_rejected(server_url: str) -> None:
+        auth = _make_auth(value="500000", valid_after_offset=120, valid_before_offset=600)
+        payload = _make_payment_payload(auth, version=2)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st, hdrs, body, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:532: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x4befc5567ed38d58cf2c32356c0a3a10d9672d03d1c7ba7d32cdbd6dd507a415', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x4befc5567ed38d58cf2c32356c0a3a10d9672d03d1c7ba7d32cdbd6dd507a415', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xaf49afcd83040353dfb6aebf1c6b2bd2640df1cbd7c1310ad8afb338b2c85f11'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+___________ test_valid_v2_payment_returns_200_with_payment_response ____________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_valid_v2_payment_returns_200_with_payment_response(server_url: str) -> None:
+        auth = _make_auth(value="500000", payer=PAYER_A)
+        payload = _make_payment_payload(auth, version=2)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(payload), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+        assert st == 200
+        assert body["status"] == "verified"
+>       assert "payment-response" in hdrs
+E       AssertionError: assert 'payment-response' in {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+
+test_outputs.py:549: AssertionError
+___________ test_valid_v1_payment_returns_200_with_payment_response ____________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_valid_v1_payment_returns_200_with_payment_response(server_url: str) -> None:
+        auth = _make_auth(value="250000", payer=PAYER_B)
+        payload = _make_payment_payload(auth, version=1)
+        st, hdrs, body = _http(
+            f"{server_url}/api/v2/report?report_id=rep_v1_ok",
+            method="GET",
+            headers={"X-PAYMENT": _encode_b64(payload), "X-Pilot-QA": "1"},
+        )
+        assert st == 200
+        assert body["ready"] is True
+>       assert "payment-response" in hdrs
+E       AssertionError: assert 'payment-response' in {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '434'}
+
+test_outputs.py:571: AssertionError
+____________________ test_header_network_mismatch_rejected _____________________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_header_network_mismatch_rejected(server_url: str) -> None:
+        auth1 = _make_auth(value="500000")
+        # Sending v1 network="base" in v2 PAYMENT-SIGNATURE header
+        p1 = _make_payment_payload(auth1, version=2, network="base")
+        st1, hdrs1, body1 = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(p1), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st1, hdrs1, body1, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '478'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...'base', 'nonce': '0xde23337db2b3b196ed250396a98fd2c6a69d007c261ff322a5559f3bd41e300a', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'base', 'nonce': '0xde23337db2b3b196ed250396a98fd2c6a69d007c261ff322a5559f3bd41e300a', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0xa50c7fe7fff06872ebc14a8c172d5fd3c0cea18a17f14df6e141770bd03a6946'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+_______________ test_cross_version_nonce_replay_v2_to_v1_blocked _______________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_cross_version_nonce_replay_v2_to_v1_blocked(server_url: str) -> None:
+        auth = _make_auth(value="500000", payer=PAYER_A)
+        sig = _sign_auth(auth)
+        p_v2 = _make_payment_payload(auth, version=2, signature=sig)
+        p_v1 = _make_payment_payload(auth, version=1, signature=sig)
+    
+        st1, _, _ = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(p_v2), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+        assert st1 == 200
+    
+        st2, hdrs2, body2 = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"X-PAYMENT": _encode_b64(p_v1), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st2, hdrs2, body2, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:622: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '478'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...'base', 'nonce': '0x6329a60a5f7b45da4e1a2d157575b46ad5f456cea1c517e4dd348aa27ee91368', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'base', 'nonce': '0x6329a60a5f7b45da4e1a2d157575b46ad5f456cea1c517e4dd348aa27ee91368', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x111122223333444455556666777788889999AaBb', 'success': True, 'transaction': '0x84904338ce7c72a74ef2c7ff37069b20f89b121a49a97e432e5b3ce8e9aca3a6'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+_____ test_cross_version_nonce_replay_v1_to_v2_and_cross_endpoint_blocked ______
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_cross_version_nonce_replay_v1_to_v2_and_cross_endpoint_blocked(server_url: str) -> None:
+        auth = _make_auth(value="500000", payer=PAYER_B)
+        sig = _sign_auth(auth)
+        p_v1 = _make_payment_payload(auth, version=1, signature=sig)
+        p_v2 = _make_payment_payload(auth, version=2, signature=sig)
+    
+        st1, _, _ = _http(
+            f"{server_url}/api/v2/report?report_id=rep_first",
+            method="GET",
+            headers={"X-PAYMENT": _encode_b64(p_v1), "X-Pilot-QA": "1"},
+        )
+        assert st1 == 200
+    
+        st2, hdrs2, body2 = _http(
+            f"{server_url}/api/v2/audit",
+            method="POST",
+            headers={"PAYMENT-SIGNATURE": _encode_b64(p_v2), "X-Pilot-QA": "1"},
+            body={"target_url": "https://example.com/mcp"},
+        )
+>       _assert_full_402_contract(st2, hdrs2, body2, expected_atomic="500000", expected_method="POST")
+
+test_outputs.py:644: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+status = 200
+headers = {'server': 'BaseHTTP/0.6 Python/3.12.14', 'date': 'Thu, 24 Dec 2026 09:15:36 GMT', 'content-type': 'application/json', 'content-length': '485'}
+body = {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54...:8453', 'nonce': '0x243bc1ecc63cf74a111b8c8516a6509c289b29ca5c7994dc5896fa127e9f3141', ...}, 'status': 'verified', ...}
+expected_atomic = '500000', expected_method = 'POST'
+
+    def _assert_full_402_contract(
+        status: int,
+        headers: dict[str, str],
+        body: dict[str, Any],
+        expected_atomic: str,
+        expected_method: str,
+    ) -> None:
+>       assert status == 402, f"Expected 402, got {status}: {body}"
+E       AssertionError: Expected 402, got 200: {'audit_id': 'aud_001', 'findings': 0, 'settlement': {'amount': '500000', 'asset': '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 'network': 'eip155:8453', 'nonce': '0x243bc1ecc63cf74a111b8c8516a6509c289b29ca5c7994dc5896fa127e9f3141', 'payTo': '0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee', 'payer': '0x222233334444555566667777888899990000CcDd', 'success': True, 'transaction': '0xdeaef18f565951fcf87eb5308561c740d18d48ab1b1fa8cfba82c65118e47bd4'}, 'status': 'verified', 'target_url': 'https://example.com/mcp'}
+E       assert 200 == 402
+
+test_outputs.py:168: AssertionError
+__________ test_metrics_excludes_pilot_qa_header_and_counts_external ___________
+
+server_url = 'http://127.0.0.1:35469'
+
+    def test_metrics_excludes_pilot_qa_header_and_counts_external(server_url: str) -> None:
+        _, _, before = _http(f"{server_url}/api/metrics")
+>       assert before["external_requests"] == 0, f"QA requests leaked into metrics: {before}"
+E       AssertionError: QA requests leaked into metrics: {'challenges_402': 38, 'external_requests': 55, 'routes': {'/api/v2/audit': 50, '/api/v2/report': 5}, 'settled_200': 17}
+E       assert 55 == 0
+
+test_outputs.py:693: AssertionError
+-------------- generated xml file: /tmp/tmp.pkCe057BJj/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_initial_402_report_full_metadata - assert (False)
+FAILED test_outputs.py::test_retry_402_malformed_base64_on_report_preserves_bazaar
+FAILED test_outputs.py::test_retry_402_v1_header_failure_preserves_bazaar - a...
+FAILED test_outputs.py::test_retry_402_underpaid_preserves_bazaar - Assertion...
+FAILED test_outputs.py::test_retry_402_expired_preserves_bazaar - AssertionEr...
+FAILED test_outputs.py::test_malformed_headers_never_return_200[W10=] - Asser...
+FAILED test_outputs.py::test_wrong_pay_to_validly_signed_rejected - Assertion...
+FAILED test_outputs.py::test_wrong_eip712_chain_id_rejected - AssertionError:...
+FAILED test_outputs.py::test_wrong_eip712_verifying_contract_rejected - Asser...
+FAILED test_outputs.py::test_non_canonical_atomic_unit_values_rejected[500000.0_1]
+FAILED test_outputs.py::test_non_canonical_atomic_unit_values_rejected[0500000]
+FAILED test_outputs.py::test_future_valid_after_rejected - AssertionError: Ex...
+FAILED test_outputs.py::test_valid_v2_payment_returns_200_with_payment_response
+FAILED test_outputs.py::test_valid_v1_payment_returns_200_with_payment_response
+FAILED test_outputs.py::test_header_network_mismatch_rejected - AssertionErro...
+FAILED test_outputs.py::test_cross_version_nonce_replay_v2_to_v1_blocked - As...
+FAILED test_outputs.py::test_cross_version_nonce_replay_v1_to_v2_and_cross_endpoint_blocked
+FAILED test_outputs.py::test_metrics_excludes_pilot_qa_header_and_counts_external
+======================== 18 failed, 29 passed in 1.39s =========================
+REWARD=0.0

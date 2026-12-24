@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-m-stripe-idempotency-currency-bug"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for multi-currency (JPY 0dp, USD 2dp, USDC 6dp) billing webhook idempotency, signature, and precision debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "stripe",
+    "jpy",
+    "usd",
+    "usdc",
+    "x402",
+    "webhooks",
+    "hmac",
+    "idempotency",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-m-stripe-idempotency-currency-bug = "task_m_stripe_idempotency_currency_bug:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_m_stripe_idempotency_currency_bug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

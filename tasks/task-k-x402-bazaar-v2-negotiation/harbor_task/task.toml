@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/x402-bazaar-v2-negotiation-debug"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-module Python x402 v1/v2 facilitator and merchant middleware with 4 coupled defects: v2 PAYMENT-REQUIRED base64 extensions.bazaar and v1 outputSchema/Stripe fallback dropped on retries, fail-open EIP-712 signature verification returning HTTP 200 on malformed or tampered authorizations, cross-version v1/v2 nonce replay and missing PAYMENT-RESPONSE receipts, and X-Pilot-QA metric pollution. Smoke tests pass out of the box."
+tags = ["x402", "bazaar", "eip712", "http402", "usdc", "payments", "security", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

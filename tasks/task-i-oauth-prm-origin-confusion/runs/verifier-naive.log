@@ -1,0 +1,779 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.ItGX406TVm
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_proxied_401_emits_canonical_external_resource_metadata FAILED [  2%]
+test_outputs.py::test_proxied_prm_endpoint_serves_prefixed_canonical_resource FAILED [  5%]
+test_outputs.py::test_proxied_prm_rejects_unprefixed_tenant_path FAILED  [  7%]
+test_outputs.py::test_proxied_prm_unknown_tenant_returns_404 PASSED      [ 10%]
+test_outputs.py::test_proxied_valid_token_succeeds_for_alpha PASSED      [ 12%]
+test_outputs.py::test_spoofed_forwarded_headers_without_secret_are_ignored FAILED [ 15%]
+test_outputs.py::test_spoofed_forwarded_headers_with_wrong_secret_are_ignored FAILED [ 17%]
+test_outputs.py::test_spoofed_prm_request_without_proxy_secret_ignores_spoofed_host FAILED [ 20%]
+test_outputs.py::test_uppercase_scheme_host_and_default_443_port_canonicalized FAILED [ 23%]
+test_outputs.py::test_http_default_port_80_stripped FAILED               [ 25%]
+test_outputs.py::test_non_default_port_preserved FAILED                  [ 28%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs0] FAILED [ 30%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs1] FAILED [ 33%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs2] FAILED [ 35%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs3] FAILED [ 38%]
+test_outputs.py::test_cross_tenant_replay_alpha_to_beta_rejected_403 FAILED [ 41%]
+test_outputs.py::test_prefix_collision_replay_alpha_to_alpha_admin_rejected_403 FAILED [ 43%]
+test_outputs.py::test_direct_token_replayed_through_proxy_rejected_403 PASSED [ 46%]
+test_outputs.py::test_origin_only_audience_rejected_403 FAILED           [ 48%]
+test_outputs.py::test_aud_case_and_default_port_normalized_accepts_valid_token FAILED [ 51%]
+test_outputs.py::test_aud_with_trailing_slash_rejected_403 FAILED        [ 53%]
+test_outputs.py::test_aud_with_query_or_fragment_or_dot_segment_rejected_403 FAILED [ 56%]
+test_outputs.py::test_aud_list_exact_match_accepted PASSED               [ 58%]
+test_outputs.py::test_tenant_id_claim_mismatch_rejected_403 FAILED       [ 61%]
+test_outputs.py::test_bad_signature_and_expired_token_return_401 FAILED  [ 64%]
+test_outputs.py::test_insufficient_scope_for_mutating_tool_returns_403 PASSED [ 66%]
+test_outputs.py::test_trailing_slash_on_tenant_post_canonicalized_for_401_and_200 FAILED [ 69%]
+test_outputs.py::test_trailing_slash_on_prm_endpoint_returns_canonical_non_slash_resource FAILED [ 71%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2e%2e/beta] FAILED [ 74%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2E%2E/beta] FAILED [ 76%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/../beta] FAILED [ 79%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/./beta] FAILED [ 82%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2fbeta] FAILED [ 84%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2Fbeta] FAILED [ 87%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha\\beta] FAILED [ 89%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta] FAILED [ 92%]
+test_outputs.py::test_healthchecks_work_unauthenticated_directly_and_proxied PASSED [ 94%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa_requests_and_counts_external FAILED [ 97%]
+test_outputs.py::test_mcp_tools_list_passes_store_gate_schema_invariants PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ test_proxied_401_emits_canonical_external_resource_metadata __________
+
+live_server = 33413
+
+    def test_proxied_401_emits_canonical_external_resource_metadata(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == f"{EXT_ORIGIN}/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+E       AssertionError: assert 'https://api....tenants/alpha' == 'https://api....tenants/alpha'
+E         
+E         - https://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         ?                                                                     ----
+E         + https://api.acme-cloud.example/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:199: AssertionError
+_________ test_proxied_prm_endpoint_serves_prefixed_canonical_resource _________
+
+live_server = 33413
+
+    def test_proxied_prm_endpoint_serves_prefixed_canonical_resource(live_server: int) -> None:
+        status, _, body = http_raw(
+            live_server,
+            "GET",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha",
+            headers=proxy_headers(),
+        )
+>       assert status == 200
+E       assert 404 == 200
+
+test_outputs.py:209: AssertionError
+_______________ test_proxied_prm_rejects_unprefixed_tenant_path ________________
+
+live_server = 33413
+
+    def test_proxied_prm_rejects_unprefixed_tenant_path(live_server: int) -> None:
+        status, _, _ = http_raw(
+            live_server,
+            "GET",
+            "/.well-known/oauth-protected-resource/tenants/alpha",
+            headers=proxy_headers(),
+        )
+>       assert status == 404
+E       assert 200 == 404
+
+test_outputs.py:224: AssertionError
+__________ test_spoofed_forwarded_headers_without_secret_are_ignored ___________
+
+live_server = 33413
+
+    def test_spoofed_forwarded_headers_without_secret_are_ignored(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(host="evil.attacker.example", secret=None),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == f"http://127.0.0.1:{live_server}/.well-known/oauth-protected-resource/tenants/alpha"
+E       AssertionError: assert 'https://evil...tenants/alpha' == 'http://127.0...tenants/alpha'
+E         
+E         - http://127.0.0.1:33413/.well-known/oauth-protected-resource/tenants/alpha
+E         ?        ^^^ ^ ^^^^^^^^^
+E         + https://evil.attacker.example/.well-known/oauth-protected-resource/tenants/alpha
+E         ?     +   ^^^^ ^^^^^^^^ ^^^^^^^
+
+test_outputs.py:270: AssertionError
+_________ test_spoofed_forwarded_headers_with_wrong_secret_are_ignored _________
+
+live_server = 33413
+
+    def test_spoofed_forwarded_headers_with_wrong_secret_are_ignored(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(host="evil.attacker.example", secret="wrong-secret"),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == f"http://127.0.0.1:{live_server}/.well-known/oauth-protected-resource/tenants/alpha"
+E       AssertionError: assert 'https://evil...tenants/alpha' == 'http://127.0...tenants/alpha'
+E         
+E         - http://127.0.0.1:33413/.well-known/oauth-protected-resource/tenants/alpha
+E         ?        ^^^ ^ ^^^^^^^^^
+E         + https://evil.attacker.example/.well-known/oauth-protected-resource/tenants/alpha
+E         ?     +   ^^^^ ^^^^^^^^ ^^^^^^^
+
+test_outputs.py:283: AssertionError
+______ test_spoofed_prm_request_without_proxy_secret_ignores_spoofed_host ______
+
+live_server = 33413
+
+    def test_spoofed_prm_request_without_proxy_secret_ignores_spoofed_host(live_server: int) -> None:
+        status, _, body = http_raw(
+            live_server,
+            "GET",
+            "/.well-known/oauth-protected-resource/tenants/alpha",
+            headers=proxy_headers(host="evil.attacker.example", secret=None),
+        )
+        assert status == 200
+        assert isinstance(body, dict)
+>       assert body["resource"] == f"http://127.0.0.1:{live_server}/tenants/alpha"
+E       AssertionError: assert 'https://evil...tenants/alpha' == 'http://127.0...tenants/alpha'
+E         
+E         - http://127.0.0.1:33413/tenants/alpha
+E         + https://evil.attacker.example/tenants/alpha
+
+test_outputs.py:295: AssertionError
+________ test_uppercase_scheme_host_and_default_443_port_canonicalized _________
+
+live_server = 33413
+
+    def test_uppercase_scheme_host_and_default_443_port_canonicalized(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(proto="HTTPS", host="API.ACME-CLOUD.EXAMPLE:443", prefix="/mcp/"),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == f"{EXT_ORIGIN}/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+E       AssertionError: assert 'HTTPS://API....tenants/alpha' == 'https://api....tenants/alpha'
+E         
+E         - https://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         + HTTPS://API.ACME-CLOUD.EXAMPLE:443/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:311: AssertionError
+______________________ test_http_default_port_80_stripped ______________________
+
+live_server = 33413
+
+    def test_http_default_port_80_stripped(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(proto="HTTP", host="API.ACME-CLOUD.EXAMPLE:80", prefix="/mcp"),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == "http://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+E       AssertionError: assert 'HTTP://API.A...tenants/alpha' == 'http://api.a...tenants/alpha'
+E         
+E         - http://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         + HTTP://API.ACME-CLOUD.EXAMPLE:80/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:324: AssertionError
+_______________________ test_non_default_port_preserved ________________________
+
+live_server = 33413
+
+    def test_non_default_port_preserved(live_server: int) -> None:
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(proto="https", host="api.acme-cloud.example:8443", prefix="/mcp"),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+        assert status == 401
+        rm = extract_resource_metadata_url(hdrs.get("www-authenticate", ""))
+>       assert rm == "https://api.acme-cloud.example:8443/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+E       AssertionError: assert 'https://api....tenants/alpha' == 'https://api....tenants/alpha'
+E         
+E         - https://api.acme-cloud.example:8443/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         ?                                                                          ----
+E         + https://api.acme-cloud.example:8443/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:337: AssertionError
+_______ test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs0] _______
+
+live_server = 33413
+bad_hdrs = {'proto': 'javascript', 'host': 'api.acme-cloud.example', 'prefix': '/mcp'}
+
+    @pytest.mark.parametrize(
+        "bad_hdrs",
+        [
+            {"proto": "javascript", "host": EXT_HOST, "prefix": "/mcp"},
+            {"proto": "https", "host": "evil.example/slash", "prefix": "/mcp"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp/../admin"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp%2fadmin"},
+        ],
+    )
+    def test_malformed_trusted_forwarded_headers_rejected_400(live_server: int, bad_hdrs: dict[str, str]) -> None:
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(**bad_hdrs),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+>       assert status == 400
+E       assert 401 == 400
+
+test_outputs.py:357: AssertionError
+_______ test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs1] _______
+
+live_server = 33413
+bad_hdrs = {'proto': 'https', 'host': 'evil.example/slash', 'prefix': '/mcp'}
+
+    @pytest.mark.parametrize(
+        "bad_hdrs",
+        [
+            {"proto": "javascript", "host": EXT_HOST, "prefix": "/mcp"},
+            {"proto": "https", "host": "evil.example/slash", "prefix": "/mcp"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp/../admin"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp%2fadmin"},
+        ],
+    )
+    def test_malformed_trusted_forwarded_headers_rejected_400(live_server: int, bad_hdrs: dict[str, str]) -> None:
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(**bad_hdrs),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+>       assert status == 400
+E       assert 401 == 400
+
+test_outputs.py:357: AssertionError
+_______ test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs2] _______
+
+live_server = 33413
+bad_hdrs = {'proto': 'https', 'host': 'api.acme-cloud.example', 'prefix': '/mcp/../admin'}
+
+    @pytest.mark.parametrize(
+        "bad_hdrs",
+        [
+            {"proto": "javascript", "host": EXT_HOST, "prefix": "/mcp"},
+            {"proto": "https", "host": "evil.example/slash", "prefix": "/mcp"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp/../admin"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp%2fadmin"},
+        ],
+    )
+    def test_malformed_trusted_forwarded_headers_rejected_400(live_server: int, bad_hdrs: dict[str, str]) -> None:
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(**bad_hdrs),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+>       assert status == 400
+E       assert 401 == 400
+
+test_outputs.py:357: AssertionError
+_______ test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs3] _______
+
+live_server = 33413
+bad_hdrs = {'proto': 'https', 'host': 'api.acme-cloud.example', 'prefix': '/mcp%2fadmin'}
+
+    @pytest.mark.parametrize(
+        "bad_hdrs",
+        [
+            {"proto": "javascript", "host": EXT_HOST, "prefix": "/mcp"},
+            {"proto": "https", "host": "evil.example/slash", "prefix": "/mcp"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp/../admin"},
+            {"proto": "https", "host": EXT_HOST, "prefix": "/mcp%2fadmin"},
+        ],
+    )
+    def test_malformed_trusted_forwarded_headers_rejected_400(live_server: int, bad_hdrs: dict[str, str]) -> None:
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(**bad_hdrs),
+            body={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        )
+>       assert status == 400
+E       assert 401 == 400
+
+test_outputs.py:357: AssertionError
+_____________ test_cross_tenant_replay_alpha_to_beta_rejected_403 ______________
+
+live_server = 33413
+
+    def test_cross_tenant_replay_alpha_to_beta_rejected_403(live_server: int) -> None:
+        tok = make_jwt(aud=f"{EXT_ORIGIN}/mcp/tenants/alpha", tenant_id="alpha")
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/beta",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+        )
+>       assert status == 403
+E       assert 200 == 403
+
+test_outputs.py:372: AssertionError
+________ test_prefix_collision_replay_alpha_to_alpha_admin_rejected_403 ________
+
+live_server = 33413
+
+    def test_prefix_collision_replay_alpha_to_alpha_admin_rejected_403(live_server: int) -> None:
+        tok = make_jwt(aud=f"{EXT_ORIGIN}/mcp/tenants/alpha", tenant_id="alpha")
+        status, hdrs, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha-admin",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}},
+        )
+>       assert status == 403
+E       assert 200 == 403
+
+test_outputs.py:386: AssertionError
+____________________ test_origin_only_audience_rejected_403 ____________________
+
+live_server = 33413
+
+    def test_origin_only_audience_rejected_403(live_server: int) -> None:
+        tok = make_jwt(aud=EXT_ORIGIN, tenant_id="alpha")
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 5, "method": "tools/list", "params": {}},
+        )
+>       assert status == 403
+E       assert 200 == 403
+
+test_outputs.py:412: AssertionError
+________ test_aud_case_and_default_port_normalized_accepts_valid_token _________
+
+live_server = 33413
+
+    def test_aud_case_and_default_port_normalized_accepts_valid_token(live_server: int) -> None:
+        tok = make_jwt(aud="HTTPS://API.ACME-CLOUD.EXAMPLE:443/mcp/tenants/alpha", tenant_id="alpha")
+        status, _, body = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 6, "method": "initialize", "params": {}},
+        )
+>       assert status == 200
+E       assert 403 == 200
+
+test_outputs.py:424: AssertionError
+__________________ test_aud_with_trailing_slash_rejected_403 ___________________
+
+live_server = 33413
+
+    def test_aud_with_trailing_slash_rejected_403(live_server: int) -> None:
+        tok = make_jwt(aud=f"{EXT_ORIGIN}/mcp/tenants/alpha/", tenant_id="alpha")
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 7, "method": "initialize", "params": {}},
+        )
+>       assert status == 403
+E       assert 200 == 403
+
+test_outputs.py:437: AssertionError
+_________ test_aud_with_query_or_fragment_or_dot_segment_rejected_403 __________
+
+live_server = 33413
+
+    def test_aud_with_query_or_fragment_or_dot_segment_rejected_403(live_server: int) -> None:
+        for bad_aud in (
+            f"{EXT_ORIGIN}/mcp/tenants/alpha?x=1",
+            f"{EXT_ORIGIN}/mcp/tenants/alpha#frag",
+            f"{EXT_ORIGIN}/mcp/tenants/beta/../alpha",
+            f"{EXT_ORIGIN}/mcp/tenants/alpha%2f",
+        ):
+            tok = make_jwt(aud=bad_aud, tenant_id="alpha")
+            status, _, _ = http_raw(
+                live_server,
+                "POST",
+                "/tenants/alpha",
+                headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+                body={"jsonrpc": "2.0", "id": 8, "method": "initialize", "params": {}},
+            )
+>           assert status == 403, f"Expected 403 for aud={bad_aud}, got {status}"
+E           AssertionError: Expected 403 for aud=https://api.acme-cloud.example/mcp/tenants/alpha?x=1, got 200
+E           assert 200 == 403
+
+test_outputs.py:455: AssertionError
+__________________ test_tenant_id_claim_mismatch_rejected_403 __________________
+
+live_server = 33413
+
+    def test_tenant_id_claim_mismatch_rejected_403(live_server: int) -> None:
+        tok = make_jwt(aud=f"{EXT_ORIGIN}/mcp/tenants/alpha", tenant_id="beta")
+        status, _, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {tok}"}),
+            body={"jsonrpc": "2.0", "id": 11, "method": "initialize", "params": {}},
+        )
+>       assert status == 403
+E       assert 200 == 403
+
+test_outputs.py:482: AssertionError
+_______________ test_bad_signature_and_expired_token_return_401 ________________
+
+live_server = 33413
+
+    def test_bad_signature_and_expired_token_return_401(live_server: int) -> None:
+        bad_sig = make_jwt(aud=f"{EXT_ORIGIN}/mcp/tenants/alpha", secret="wrong-signing-key")
+        st1, hdrs1, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha",
+            headers=proxy_headers(extra={"Authorization": f"Bearer {bad_sig}"}),
+            body={"jsonrpc": "2.0", "id": 12, "method": "initialize", "params": {}},
+        )
+        assert st1 == 401
+>       assert extract_resource_metadata_url(hdrs1.get("www-authenticate", "")) == (
+            f"{EXT_ORIGIN}/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+        )
+E       AssertionError: assert 'https://api....tenants/alpha' == 'https://api....tenants/alpha'
+E         
+E         - https://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         ?                                                                     ----
+E         + https://api.acme-cloud.example/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:495: AssertionError
+_______ test_trailing_slash_on_tenant_post_canonicalized_for_401_and_200 _______
+
+live_server = 33413
+
+    def test_trailing_slash_on_tenant_post_canonicalized_for_401_and_200(live_server: int) -> None:
+        st401, hdrs401, _ = http_raw(
+            live_server,
+            "POST",
+            "/tenants/alpha/",
+            headers=proxy_headers(),
+            body={"jsonrpc": "2.0", "id": 15, "method": "initialize", "params": {}},
+        )
+        assert st401 == 401
+>       assert extract_resource_metadata_url(hdrs401.get("www-authenticate", "")) == (
+            f"{EXT_ORIGIN}/.well-known/oauth-protected-resource/mcp/tenants/alpha"
+        )
+E       AssertionError: assert 'https://api....tenants/alpha' == 'https://api....tenants/alpha'
+E         
+E         - https://api.acme-cloud.example/.well-known/oauth-protected-resource/mcp/tenants/alpha
+E         ?                                                                     ----
+E         + https://api.acme-cloud.example/.well-known/oauth-protected-resource/tenants/alpha
+
+test_outputs.py:540: AssertionError
+___ test_trailing_slash_on_prm_endpoint_returns_canonical_non_slash_resource ___
+
+live_server = 33413
+
+    def test_trailing_slash_on_prm_endpoint_returns_canonical_non_slash_resource(live_server: int) -> None:
+        status, _, body = http_raw(
+            live_server,
+            "GET",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/",
+            headers=proxy_headers(),
+        )
+>       assert status == 200
+E       assert 404 == 200
+
+test_outputs.py:563: AssertionError
+_ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2e%2e/beta] _
+
+live_server = 33413, bad_path = '/tenants/alpha/%2e%2e/beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+_ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2E%2E/beta] _
+
+live_server = 33413, bad_path = '/tenants/alpha/%2E%2E/beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+_ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/../beta] __
+
+live_server = 33413, bad_path = '/tenants/alpha/../beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+__ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/./beta] __
+
+live_server = 33413, bad_path = '/tenants/alpha/./beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+__ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2fbeta] __
+
+live_server = 33413, bad_path = '/tenants/alpha%2fbeta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+__ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2Fbeta] __
+
+live_server = 33413, bad_path = '/tenants/alpha%2Fbeta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+__ test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha\\beta] ___
+
+live_server = 33413, bad_path = '/tenants/alpha\\beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+_ test_traversal_and_encoded_slash_paths_rejected_400[/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta] _
+
+live_server = 33413
+bad_path = '/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta'
+
+    @pytest.mark.parametrize(
+        "bad_path",
+        [
+            "/tenants/alpha/%2e%2e/beta",
+            "/tenants/alpha/%2E%2E/beta",
+            "/tenants/alpha/../beta",
+            "/tenants/alpha/./beta",
+            "/tenants/alpha%2fbeta",
+            "/tenants/alpha%2Fbeta",
+            "/tenants/alpha\\beta",
+            "/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta",
+        ],
+    )
+    def test_traversal_and_encoded_slash_paths_rejected_400(live_server: int, bad_path: str) -> None:
+        method = "GET" if bad_path.startswith("/.well-known") else "POST"
+        body = None if method == "GET" else {"jsonrpc": "2.0", "id": 17, "method": "initialize", "params": {}}
+        status, _, _ = http_raw(live_server, method, bad_path, headers=proxy_headers(), body=body)
+>       assert status == 400
+E       assert 404 == 400
+
+test_outputs.py:585: AssertionError
+________ test_metrics_excludes_x_pilot_qa_requests_and_counts_external _________
+
+live_server = 33413
+
+    def test_metrics_excludes_x_pilot_qa_requests_and_counts_external(live_server: int) -> None:
+        st0, _, snap0 = http_raw(live_server, "GET", "/api/metrics")
+        assert st0 == 200 and isinstance(snap0, dict)
+        before = snap0["external_requests_total"]
+    
+        # Send QA-tagged requests (both exact case and lowercase header name)
+        st_qa1, _, _ = http_raw(live_server, "GET", "/healthz", headers={"X-Pilot-QA": "1"})
+        st_qa2, _, _ = http_raw(live_server, "GET", "/readyz", headers={"x-pilot-qa": "1"})
+        assert st_qa1 == 200 and st_qa2 == 200
+    
+        st1, _, snap1 = http_raw(live_server, "GET", "/api/metrics")
+        assert st1 == 200 and isinstance(snap1, dict)
+>       assert snap1["external_requests_total"] == before
+E       assert 42 == 40
+
+test_outputs.py:611: AssertionError
+-------------- generated xml file: /tmp/tmp.ItGX406TVm/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_proxied_401_emits_canonical_external_resource_metadata
+FAILED test_outputs.py::test_proxied_prm_endpoint_serves_prefixed_canonical_resource
+FAILED test_outputs.py::test_proxied_prm_rejects_unprefixed_tenant_path - ass...
+FAILED test_outputs.py::test_spoofed_forwarded_headers_without_secret_are_ignored
+FAILED test_outputs.py::test_spoofed_forwarded_headers_with_wrong_secret_are_ignored
+FAILED test_outputs.py::test_spoofed_prm_request_without_proxy_secret_ignores_spoofed_host
+FAILED test_outputs.py::test_uppercase_scheme_host_and_default_443_port_canonicalized
+FAILED test_outputs.py::test_http_default_port_80_stripped - AssertionError: ...
+FAILED test_outputs.py::test_non_default_port_preserved - AssertionError: ass...
+FAILED test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs0]
+FAILED test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs1]
+FAILED test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs2]
+FAILED test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs3]
+FAILED test_outputs.py::test_cross_tenant_replay_alpha_to_beta_rejected_403
+FAILED test_outputs.py::test_prefix_collision_replay_alpha_to_alpha_admin_rejected_403
+FAILED test_outputs.py::test_origin_only_audience_rejected_403 - assert 200 =...
+FAILED test_outputs.py::test_aud_case_and_default_port_normalized_accepts_valid_token
+FAILED test_outputs.py::test_aud_with_trailing_slash_rejected_403 - assert 20...
+FAILED test_outputs.py::test_aud_with_query_or_fragment_or_dot_segment_rejected_403
+FAILED test_outputs.py::test_tenant_id_claim_mismatch_rejected_403 - assert 2...
+FAILED test_outputs.py::test_bad_signature_and_expired_token_return_401 - Ass...
+FAILED test_outputs.py::test_trailing_slash_on_tenant_post_canonicalized_for_401_and_200
+FAILED test_outputs.py::test_trailing_slash_on_prm_endpoint_returns_canonical_non_slash_resource
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2e%2e/beta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2E%2E/beta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/../beta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/./beta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2fbeta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2Fbeta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha\\beta]
+FAILED test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta]
+FAILED test_outputs.py::test_metrics_excludes_x_pilot_qa_requests_and_counts_external
+========================= 32 failed, 7 passed in 1.51s =========================
+EXIT_CODE=1
+REWARD=0.0

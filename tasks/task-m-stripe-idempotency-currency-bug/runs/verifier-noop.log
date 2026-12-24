@@ -1,0 +1,1025 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.9li8xjCj3v
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_healthz_endpoint PASSED                            [  2%]
+test_outputs.py::test_billing_info_separates_usdc_and_stripe_fallback PASSED [  5%]
+test_outputs.py::test_paid_report_402_has_x402_v2_bazaar_v1_and_stripe_fallback PASSED [  7%]
+test_outputs.py::test_jpy_zero_decimal_no_100x_undercredit FAILED        [ 10%]
+test_outputs.py::test_jpy_single_yen_precision FAILED                    [ 12%]
+test_outputs.py::test_usd_two_decimal_exact_accounting FAILED            [ 15%]
+test_outputs.py::test_usdc_six_decimal_exact_accounting FAILED           [ 17%]
+test_outputs.py::test_usdc_large_integer_no_float64_precision_loss FAILED [ 20%]
+test_outputs.py::test_multi_currency_balances_strictly_isolated_per_account FAILED [ 23%]
+test_outputs.py::test_unsupported_currency_rejected_422[EUR] FAILED      [ 25%]
+test_outputs.py::test_unsupported_currency_rejected_422[GBP] FAILED      [ 28%]
+test_outputs.py::test_unsupported_currency_rejected_422[] FAILED         [ 30%]
+test_outputs.py::test_unsupported_currency_rejected_422[None] FAILED     [ 33%]
+test_outputs.py::test_unsupported_currency_rejected_422[123] FAILED      [ 35%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[0] FAILED        [ 38%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[-100] FAILED     [ 41%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[12.5] FAILED     [ 43%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[1000] FAILED     [ 46%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[True] FAILED     [ 48%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[False] FAILED    [ 51%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[None] FAILED     [ 53%]
+test_outputs.py::test_unsupported_event_type_rejected_422 FAILED         [ 56%]
+test_outputs.py::test_usdc_wrong_pay_to_rejected_422 FAILED              [ 58%]
+test_outputs.py::test_usdc_wrong_token_contract_rejected_422 FAILED      [ 61%]
+test_outputs.py::test_usdc_wrong_network_rejected_422 FAILED             [ 64%]
+test_outputs.py::test_concurrent_duplicate_webhooks_single_credit_only FAILED [ 66%]
+test_outputs.py::test_same_event_id_different_amount_returns_409_conflict FAILED [ 69%]
+test_outputs.py::test_same_event_id_different_currency_returns_409_conflict FAILED [ 71%]
+test_outputs.py::test_same_idempotency_key_different_account_returns_409_conflict FAILED [ 74%]
+test_outputs.py::test_failed_validation_does_not_poison_idempotency_key FAILED [ 76%]
+test_outputs.py::test_partial_refunds_and_over_refund_rejection_422 FAILED [ 79%]
+test_outputs.py::test_concurrent_refunds_cannot_over_refund FAILED       [ 82%]
+test_outputs.py::test_refund_unknown_charge_404_and_mismatches_422 FAILED [ 84%]
+test_outputs.py::test_missing_signature_rejected_401 FAILED              [ 87%]
+test_outputs.py::test_wrong_hmac_signature_rejected_401 FAILED           [ 89%]
+test_outputs.py::test_malformed_signature_header_rejected_401 FAILED     [ 92%]
+test_outputs.py::test_expired_and_future_signature_timestamps_rejected_401 FAILED [ 94%]
+test_outputs.py::test_metrics_exclude_x_pilot_qa_requests FAILED         [ 97%]
+test_outputs.py::test_sqlite_persistence_across_worker_restart FAILED    [100%]
+
+=================================== FAILURES ===================================
+__________________ test_jpy_zero_decimal_no_100x_undercredit ___________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33db710>
+
+    def test_jpy_zero_decimal_no_100x_undercredit(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_jpy_1500",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_jpy_only",
+                "currency": "JPY",
+                "amount_minor": 1500,
+            },
+        )
+        assert status == 200
+        assert body["currency"] == "JPY"
+        assert body["amount_minor"] == 1500
+>       assert body["amount_major"] == "1500"
+E       AssertionError: assert '15.00' == '1500'
+E         
+E         - 1500
+E         + 15.00
+E         ?   +
+
+test_outputs.py:235: AssertionError
+________________________ test_jpy_single_yen_precision _________________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33dd4f0>
+
+    def test_jpy_single_yen_precision(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_jpy_1",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_jpy_1",
+                "currency": "JPY",
+                "amount_minor": 1,
+            },
+        )
+        assert status == 200
+>       assert body["amount_major"] == "1"
+E       AssertionError: assert '0.01' == '1'
+E         
+E         - 1
+E         + 0.01
+
+test_outputs.py:258: AssertionError
+____________________ test_usd_two_decimal_exact_accounting _____________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33dea20>
+
+    def test_usd_two_decimal_exact_accounting(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usd_1",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usd_exact",
+                "currency": "USD",
+                "amount_minor": 49001,
+            },
+        )
+        assert status == 200
+        assert body["amount_minor"] == 49001
+        assert body["amount_major"] == "490.01"
+        bals = _get_balances(worker.base_url, "acct_usd_exact")["balances"]
+        assert bals["USD"]["amount_minor"] == 49001
+        assert bals["USD"]["amount_major"] == "490.01"
+>       assert bals["JPY"]["amount_minor"] == 0
+E       assert 49001 == 0
+
+test_outputs.py:281: AssertionError
+____________________ test_usdc_six_decimal_exact_accounting ____________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33df620>
+
+    def test_usdc_six_decimal_exact_accounting(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usdc_1",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usdc_exact",
+                "currency": "USDC",
+                "amount_minor": 1_500_001,
+                "pay_to": USDC_PAY_TO,
+                "token_contract": USDC_CONTRACT,
+                "network": "eip155:8453",
+            },
+        )
+        assert status == 200
+        assert body["amount_minor"] == 1_500_001
+>       assert body["amount_major"] == "1.500001"
+E       AssertionError: assert '15000.01' == '1.500001'
+E         
+E         - 1.500001
+E         ?  -
+E         + 15000.01
+E         ?      +
+
+test_outputs.py:301: AssertionError
+______________ test_usdc_large_integer_no_float64_precision_loss _______________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e3ce0>
+
+    def test_usdc_large_integer_no_float64_precision_loss(worker: RunningWorker) -> None:
+        # 9007199254740993 exceeds float64 exact integer range (2**53 + 1).
+        big_minor = 9_007_199_254_740_993
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usdc_big",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usdc_big",
+                "currency": "USDC",
+                "amount_minor": big_minor,
+                "pay_to": USDC_PAY_TO.lower(),
+                "token_contract": USDC_CONTRACT.lower(),
+                "network": "base",
+            },
+        )
+        assert status == 200
+>       assert body["amount_minor"] == big_minor
+E       assert 9007199254740992 == 9007199254740993
+
+test_outputs.py:326: AssertionError
+__________ test_multi_currency_balances_strictly_isolated_per_account __________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e37d0>
+
+    def test_multi_currency_balances_strictly_isolated_per_account(worker: RunningWorker) -> None:
+        acct = "acct_multi_isolated"
+        s1, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_m_jpy",
+                "event_type": "payment.succeeded",
+                "account_id": acct,
+                "currency": "JPY",
+                "amount_minor": 12500,
+            },
+        )
+        s2, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_m_usd",
+                "event_type": "payment.succeeded",
+                "account_id": acct,
+                "currency": "USD",
+                "amount_minor": 49000,
+            },
+        )
+        s3, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_m_usdc",
+                "event_type": "payment.succeeded",
+                "account_id": acct,
+                "currency": "USDC",
+                "amount_minor": 2_750_000,
+                "pay_to": USDC_PAY_TO,
+                "token_contract": USDC_CONTRACT,
+                "network": "eip155:8453",
+            },
+        )
+        assert (s1, s2, s3) == (200, 200, 200)
+        bals = _get_balances(worker.base_url, acct)["balances"]
+>       assert bals["JPY"]["amount_minor"] == 12500
+E       assert 2811500 == 12500
+
+test_outputs.py:370: AssertionError
+_________________ test_unsupported_currency_rejected_422[EUR] __________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e0ad0>
+bad_currency = 'EUR'
+
+    @pytest.mark.parametrize("bad_currency", ["EUR", "GBP", "", None, 123])
+    def test_unsupported_currency_rejected_422(worker: RunningWorker, bad_currency: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_cur_{bad_currency}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val",
+                "currency": bad_currency,
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:393: AssertionError
+_________________ test_unsupported_currency_rejected_422[GBP] __________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e0860>
+bad_currency = 'GBP'
+
+    @pytest.mark.parametrize("bad_currency", ["EUR", "GBP", "", None, 123])
+    def test_unsupported_currency_rejected_422(worker: RunningWorker, bad_currency: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_cur_{bad_currency}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val",
+                "currency": bad_currency,
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:393: AssertionError
+___________________ test_unsupported_currency_rejected_422[] ___________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e18b0>
+bad_currency = ''
+
+    @pytest.mark.parametrize("bad_currency", ["EUR", "GBP", "", None, 123])
+    def test_unsupported_currency_rejected_422(worker: RunningWorker, bad_currency: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_cur_{bad_currency}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val",
+                "currency": bad_currency,
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:393: AssertionError
+_________________ test_unsupported_currency_rejected_422[None] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33df9b0>
+bad_currency = None
+
+    @pytest.mark.parametrize("bad_currency", ["EUR", "GBP", "", None, 123])
+    def test_unsupported_currency_rejected_422(worker: RunningWorker, bad_currency: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_cur_{bad_currency}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val",
+                "currency": bad_currency,
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:393: AssertionError
+_________________ test_unsupported_currency_rejected_422[123] __________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33df290>
+bad_currency = 123
+
+    @pytest.mark.parametrize("bad_currency", ["EUR", "GBP", "", None, 123])
+    def test_unsupported_currency_rejected_422(worker: RunningWorker, bad_currency: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_cur_{bad_currency}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val",
+                "currency": bad_currency,
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:393: AssertionError
+__________________ test_invalid_amount_minor_rejected_422[0] ___________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33df020>, bad_amount = 0
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+_________________ test_invalid_amount_minor_rejected_422[-100] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e3020>
+bad_amount = -100
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+_________________ test_invalid_amount_minor_rejected_422[12.5] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e2960>
+bad_amount = 12.5
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+_________________ test_invalid_amount_minor_rejected_422[1000] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e0800>
+bad_amount = '1000'
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+_________________ test_invalid_amount_minor_rejected_422[True] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e1100>
+bad_amount = True
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+________________ test_invalid_amount_minor_rejected_422[False] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad30d40b0>
+bad_amount = False
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:409: AssertionError
+_________________ test_invalid_amount_minor_rejected_422[None] _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad30d4aa0>
+bad_amount = None
+
+    @pytest.mark.parametrize("bad_amount", [0, -100, 12.5, "1000", True, False, None])
+    def test_invalid_amount_minor_rejected_422(worker: RunningWorker, bad_amount: Any) -> None:
+>       status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": f"evt_bad_amt_{type(bad_amount).__name__}_{bad_amount}",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_val_amt",
+                "currency": "USD",
+                "amount_minor": bad_amount,
+            },
+        )
+
+test_outputs.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:87: in _post_webhook
+    status, _hdrs, resp_bytes = _http_request(
+test_outputs.py:58: in _http_request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:215: in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:515: in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:532: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:1373: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py:1348: in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/client.py:1478: in getresponse
+    response.begin()
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/client.py:343: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.client.HTTPResponse object at 0x7fdad30d4c10>
+
+    def _read_status(self):
+        line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+        if len(line) > _MAXLINE:
+            raise LineTooLong("status line")
+        if self.debuglevel > 0:
+            print("reply:", repr(line))
+        if not line:
+            # Presumably, the server closed the connection before
+            # sending a valid response.
+>           raise RemoteDisconnected("Remote end closed connection without"
+                                     " response")
+E           http.client.RemoteDisconnected: Remote end closed connection without response
+
+/home/box/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/client.py:312: RemoteDisconnected
+___________________ test_unsupported_event_type_rejected_422 ___________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad30d60c0>
+
+    def test_unsupported_event_type_rejected_422(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_bad_type",
+                "event_type": "payout.magic",
+                "account_id": "acct_val",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:426: AssertionError
+_____________________ test_usdc_wrong_pay_to_rejected_422 ______________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad33e3650>
+
+    def test_usdc_wrong_pay_to_rejected_422(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usdc_bad_payto",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usdc_sec",
+                "currency": "USDC",
+                "amount_minor": 1_000_000,
+                "pay_to": NON_TREASURY_ADDR,
+                "token_contract": USDC_CONTRACT,
+                "network": "eip155:8453",
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:444: AssertionError
+_________________ test_usdc_wrong_token_contract_rejected_422 __________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad359f080>
+
+    def test_usdc_wrong_token_contract_rejected_422(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usdc_bad_contract",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usdc_sec",
+                "currency": "USDC",
+                "amount_minor": 1_000_000,
+                "pay_to": USDC_PAY_TO,
+                "token_contract": WRONG_CONTRACT_ADDR,
+                "network": "eip155:8453",
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:464: AssertionError
+_____________________ test_usdc_wrong_network_rejected_422 _____________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad359e1b0>
+
+    def test_usdc_wrong_network_rejected_422(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_usdc_bad_net",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_usdc_sec",
+                "currency": "USDC",
+                "amount_minor": 1_000_000,
+                "pay_to": USDC_PAY_TO,
+                "token_contract": USDC_CONTRACT,
+                "network": "eip155:1",
+            },
+        )
+>       assert status == 422
+E       assert 200 == 422
+
+test_outputs.py:482: AssertionError
+____________ test_concurrent_duplicate_webhooks_single_credit_only _____________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad359d370>
+
+    def test_concurrent_duplicate_webhooks_single_credit_only(worker: RunningWorker) -> None:
+        payload = {
+            "event_id": "evt_race_jpy_1",
+            "event_type": "payment.succeeded",
+            "account_id": "acct_race_jpy",
+            "currency": "JPY",
+            "amount_minor": 5000,
+        }
+    
+        def send_once(_: int) -> tuple[int, dict[str, Any]]:
+            return _post_webhook(worker.base_url, payload, idem_key="idem_race_jpy_1")
+    
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+            results = list(pool.map(send_once, range(12)))
+    
+        assert all(code == 200 for code, _ in results)
+        replayed_flags = [body["replayed"] for _, body in results]
+>       assert replayed_flags.count(False) == 1
+E       assert 12 == 1
+E        +  where 12 = <built-in method count of list object at 0x7fdad30e6680>(False)
+E        +    where <built-in method count of list object at 0x7fdad30e6680> = [False, False, False, False, False, False, ...].count
+
+test_outputs.py:506: AssertionError
+___________ test_same_event_id_different_amount_returns_409_conflict ___________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad3559250>
+
+    def test_same_event_id_different_amount_returns_409_conflict(worker: RunningWorker) -> None:
+        s1, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_conflict_amt",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_conflict",
+                "currency": "USD",
+                "amount_minor": 10000,
+            },
+        )
+        assert s1 == 200
+    
+        s2, body2 = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_conflict_amt",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_conflict",
+                "currency": "USD",
+                "amount_minor": 99999,
+            },
+        )
+>       assert s2 == 409
+E       assert 200 == 409
+
+test_outputs.py:537: AssertionError
+__________ test_same_event_id_different_currency_returns_409_conflict __________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad355bad0>
+
+    def test_same_event_id_different_currency_returns_409_conflict(worker: RunningWorker) -> None:
+        s1, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_conflict_cur",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_conflict_cur",
+                "currency": "JPY",
+                "amount_minor": 5000,
+            },
+        )
+        assert s1 == 200
+    
+        s2, body2 = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_conflict_cur",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_conflict_cur",
+                "currency": "USD",
+                "amount_minor": 5000,
+            },
+        )
+>       assert s2 == 409
+E       assert 200 == 409
+
+test_outputs.py:567: AssertionError
+_______ test_same_idempotency_key_different_account_returns_409_conflict _______
+
+worker = <test_outputs.RunningWorker object at 0x7fdad3558b00>
+
+    def test_same_idempotency_key_different_account_returns_409_conflict(worker: RunningWorker) -> None:
+        s1, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_idem_a",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_a",
+                "currency": "USD",
+                "amount_minor": 2000,
+            },
+            idem_key="idem_shared_key",
+        )
+        assert s1 == 200
+    
+        s2, body2 = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_idem_b",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_b",
+                "currency": "USD",
+                "amount_minor": 2000,
+            },
+            idem_key="idem_shared_key",
+        )
+>       assert s2 == 409
+E       assert 200 == 409
+
+test_outputs.py:600: AssertionError
+____________ test_failed_validation_does_not_poison_idempotency_key ____________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352ecc0>
+
+    def test_failed_validation_does_not_poison_idempotency_key(worker: RunningWorker) -> None:
+        s1, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_retry_clean",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_retry_clean",
+                "currency": "JPY",
+                "amount_minor": -500,
+            },
+            idem_key="idem_retry_clean",
+        )
+>       assert s1 == 422
+E       assert 200 == 422
+
+test_outputs.py:617: AssertionError
+______________ test_partial_refunds_and_over_refund_rejection_422 ______________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352fad0>
+
+    def test_partial_refunds_and_over_refund_rejection_422(worker: RunningWorker) -> None:
+        s_pay, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_pay_chg1",
+                "charge_id": "chg_jpy_1",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_ref",
+                "currency": "JPY",
+                "amount_minor": 1000,
+            },
+        )
+        assert s_pay == 200
+    
+        s_r1, b_r1 = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_ref_1",
+                "charge_id": "chg_jpy_1",
+                "event_type": "refund.succeeded",
+                "account_id": "acct_ref",
+                "currency": "JPY",
+                "amount_minor": 600,
+            },
+        )
+        assert s_r1 == 200
+>       assert b_r1["balance_minor"] == 400
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'balance_minor'
+
+test_outputs.py:664: KeyError
+__________________ test_concurrent_refunds_cannot_over_refund __________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352e780>
+
+    def test_concurrent_refunds_cannot_over_refund(worker: RunningWorker) -> None:
+        s_pay, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_pay_race_ref",
+                "charge_id": "chg_race_ref",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_race_ref",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+        )
+        assert s_pay == 200
+    
+        def refund_400(idx: int) -> tuple[int, dict[str, Any]]:
+            return _post_webhook(
+                worker.base_url,
+                {
+                    "event_id": f"evt_race_ref_{idx}",
+                    "charge_id": "chg_race_ref",
+                    "event_type": "refund.succeeded",
+                    "account_id": "acct_race_ref",
+                    "currency": "USD",
+                    "amount_minor": 400,
+                },
+            )
+    
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            results = list(pool.map(refund_400, range(5)))
+    
+        ok_count = sum(1 for code, _ in results if code == 200)
+        err_count = sum(1 for code, body in results if code == 422 and body.get("error") == "REFUND_EXCEEDS_SETTLED")
+>       assert ok_count == 2
+E       assert 5 == 2
+
+test_outputs.py:728: AssertionError
+______________ test_refund_unknown_charge_404_and_mismatches_422 _______________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad350ef60>
+
+    def test_refund_unknown_charge_404_and_mismatches_422(worker: RunningWorker) -> None:
+        s_unk, b_unk = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_ref_unk",
+                "charge_id": "chg_does_not_exist",
+                "event_type": "refund.succeeded",
+                "account_id": "acct_ref_err",
+                "currency": "USD",
+                "amount_minor": 100,
+            },
+        )
+>       assert s_unk == 404
+E       assert 200 == 404
+
+test_outputs.py:745: AssertionError
+_____________________ test_missing_signature_rejected_401 ______________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad350f7a0>
+
+    def test_missing_signature_rejected_401(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_nosig",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_sig",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+            omit_sig=True,
+        )
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:805: AssertionError
+____________________ test_wrong_hmac_signature_rejected_401 ____________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352e360>
+
+    def test_wrong_hmac_signature_rejected_401(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_badsig",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_sig",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+            secret="whsec_wrong_secret",
+        )
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:821: AssertionError
+_________________ test_malformed_signature_header_rejected_401 _________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352f2c0>
+
+    def test_malformed_signature_header_rejected_401(worker: RunningWorker) -> None:
+        status, body = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_malsig",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_sig",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+            sig_override="not-a-valid-header",
+        )
+>       assert status == 401
+E       assert 200 == 401
+
+test_outputs.py:837: AssertionError
+__________ test_expired_and_future_signature_timestamps_rejected_401 ___________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad352ee70>
+
+    def test_expired_and_future_signature_timestamps_rejected_401(worker: RunningWorker) -> None:
+        now = int(time.time())
+        s_old, b_old = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_oldsig",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_sig",
+                "currency": "USD",
+                "amount_minor": 1000,
+            },
+            ts=now - 600,
+        )
+>       assert s_old == 401
+E       assert 200 == 401
+
+test_outputs.py:854: AssertionError
+___________________ test_metrics_exclude_x_pilot_qa_requests ___________________
+
+worker = <test_outputs.RunningWorker object at 0x7fdad3558110>
+
+    def test_metrics_exclude_x_pilot_qa_requests(worker: RunningWorker) -> None:
+        # Send QA traffic first.
+        s_info, _, _ = _http_request(
+            f"{worker.base_url}/api/billing/info", headers={"X-Pilot-QA": "1"}
+        )
+        assert s_info == 200
+        s_wh, _ = _post_webhook(
+            worker.base_url,
+            {
+                "event_id": "evt_qa_1",
+                "event_type": "payment.succeeded",
+                "account_id": "acct_qa",
+                "currency": "JPY",
+                "amount_minor": 300,
+            },
+            extra_headers={"X-Pilot-QA": "1"},
+        )
+        assert s_wh == 200
+    
+        _, _, m1_raw = _http_request(f"{worker.base_url}/api/metrics")
+        m1 = json.loads(m1_raw.decode("utf-8"))
+>       assert m1["external_requests"] == 0
+E       assert 2 == 0
+
+test_outputs.py:896: AssertionError
+________________ test_sqlite_persistence_across_worker_restart _________________
+
+tmp_path = PosixPath('/tmp/tmp.9li8xjCj3v/basetemp/test_sqlite_persistence_across0')
+
+    def test_sqlite_persistence_across_worker_restart(tmp_path: Path) -> None:
+        app_dir = os.environ["BILLING_WEBHOOK_APP_DIR"]
+        db_path = tmp_path / "persist.db"
+    
+        w1 = RunningWorker(app_dir=app_dir, db_path=db_path)
+        w1.start()
+        try:
+            s1, _ = _post_webhook(
+                w1.base_url,
+                {
+                    "event_id": "evt_persist_1",
+                    "event_type": "payment.succeeded",
+                    "account_id": "acct_persist",
+                    "currency": "JPY",
+                    "amount_minor": 4200,
+                },
+            )
+            assert s1 == 200
+        finally:
+            w1.stop()
+    
+        w2 = RunningWorker(app_dir=app_dir, db_path=db_path)
+        w2.start()
+        try:
+            bals = _get_balances(w2.base_url, "acct_persist")["balances"]
+            assert bals["JPY"]["amount_minor"] == 4200
+>           assert bals["JPY"]["amount_major"] == "4200"
+E           AssertionError: assert '42.00' == '4200'
+E             
+E             - 4200
+E             + 42.00
+E             ?   +
+
+test_outputs.py:943: AssertionError
+-------------- generated xml file: /tmp/tmp.9li8xjCj3v/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_jpy_zero_decimal_no_100x_undercredit - Assertion...
+FAILED test_outputs.py::test_jpy_single_yen_precision - AssertionError: asser...
+FAILED test_outputs.py::test_usd_two_decimal_exact_accounting - assert 49001 ...
+FAILED test_outputs.py::test_usdc_six_decimal_exact_accounting - AssertionErr...
+FAILED test_outputs.py::test_usdc_large_integer_no_float64_precision_loss - a...
+FAILED test_outputs.py::test_multi_currency_balances_strictly_isolated_per_account
+FAILED test_outputs.py::test_unsupported_currency_rejected_422[EUR] - assert ...
+FAILED test_outputs.py::test_unsupported_currency_rejected_422[GBP] - assert ...
+FAILED test_outputs.py::test_unsupported_currency_rejected_422[] - assert 200...
+FAILED test_outputs.py::test_unsupported_currency_rejected_422[None] - assert...
+FAILED test_outputs.py::test_unsupported_currency_rejected_422[123] - assert ...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[0] - assert 20...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[-100] - assert...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[12.5] - assert...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[1000] - assert...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[True] - assert...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[False] - asser...
+FAILED test_outputs.py::test_invalid_amount_minor_rejected_422[None] - http.c...
+FAILED test_outputs.py::test_unsupported_event_type_rejected_422 - assert 200...
+FAILED test_outputs.py::test_usdc_wrong_pay_to_rejected_422 - assert 200 == 422
+FAILED test_outputs.py::test_usdc_wrong_token_contract_rejected_422 - assert ...
+FAILED test_outputs.py::test_usdc_wrong_network_rejected_422 - assert 200 == 422
+FAILED test_outputs.py::test_concurrent_duplicate_webhooks_single_credit_only
+FAILED test_outputs.py::test_same_event_id_different_amount_returns_409_conflict
+FAILED test_outputs.py::test_same_event_id_different_currency_returns_409_conflict
+FAILED test_outputs.py::test_same_idempotency_key_different_account_returns_409_conflict
+FAILED test_outputs.py::test_failed_validation_does_not_poison_idempotency_key
+FAILED test_outputs.py::test_partial_refunds_and_over_refund_rejection_422 - ...
+FAILED test_outputs.py::test_concurrent_refunds_cannot_over_refund - assert 5...
+FAILED test_outputs.py::test_refund_unknown_charge_404_and_mismatches_422 - a...
+FAILED test_outputs.py::test_missing_signature_rejected_401 - assert 200 == 401
+FAILED test_outputs.py::test_wrong_hmac_signature_rejected_401 - assert 200 =...
+FAILED test_outputs.py::test_malformed_signature_header_rejected_401 - assert...
+FAILED test_outputs.py::test_expired_and_future_signature_timestamps_rejected_401
+FAILED test_outputs.py::test_metrics_exclude_x_pilot_qa_requests - assert 2 == 0
+FAILED test_outputs.py::test_sqlite_persistence_across_worker_restart - Asser...
+========================= 36 failed, 3 passed in 5.97s =========================
+REWARD=0.0

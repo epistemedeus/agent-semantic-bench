@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace
+collecting ... collected 4 items
+
+plan40-20261224/w4-datavendor-wave5/task-m-stripe-idempotency-currency-bug/harbor_task/environment/app/tests/test_smoke.py::test_healthz_returns_ok PASSED [ 25%]
+plan40-20261224/w4-datavendor-wave5/task-m-stripe-idempotency-currency-bug/harbor_task/environment/app/tests/test_smoke.py::test_usd_payment_webhook_credits_account PASSED [ 50%]
+plan40-20261224/w4-datavendor-wave5/task-m-stripe-idempotency-currency-bug/harbor_task/environment/app/tests/test_smoke.py::test_sequential_duplicate_usd_webhook_is_idempotent PASSED [ 75%]
+plan40-20261224/w4-datavendor-wave5/task-m-stripe-idempotency-currency-bug/harbor_task/environment/app/tests/test_smoke.py::test_billing_info_exposes_rails PASSED [100%]
+
+============================== 4 passed in 2.18s ===============================

@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/oauth-prm-origin-confusion-mcp"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-file Python stdlib OAuth 2.0 RFC 9728 PRM and RFC 8707 Resource Indicators multi-tenant MCP server behind a reverse proxy that strips /mcp. Contains 4 coupled production defects: reverse-proxy /mcp prefix-stripping and spoofed X-Forwarded-* origin confusion, cross-tenant and prefix-collision token audience replay, trailing-slash and percent-encoded path-traversal canonicalization bugs, and X-Pilot-QA metrics pollution while preserving unauthenticated /healthz and /readyz healthchecks. Local smoke tests pass out of the box."
+tags = ["oauth", "rfc9728", "rfc8707", "mcp", "reverse-proxy", "multi-tenant", "security", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

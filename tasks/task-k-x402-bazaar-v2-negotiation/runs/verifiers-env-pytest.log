@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/plan40-20261224/w3-datavendor-wave4/task-k-x402-bazaar-v2-negotiation/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_env.py::test_load_environment_and_taskset_metadata PASSED     [ 25%]
+tests/test_env.py::test_noop_scores_zero PASSED                          [ 50%]
+tests/test_env.py::test_tampered_workspace_and_symlinks_score_zero PASSED [ 75%]
+tests/test_env.py::test_oracle_solution_scores_one PASSED                [100%]
+
+============================== 4 passed in 6.29s ===============================

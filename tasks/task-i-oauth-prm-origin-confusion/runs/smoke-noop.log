@@ -1,0 +1,12 @@
+=== SMOKE NO-OP ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace
+collecting ... collected 3 items
+
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/harbor_task/environment/app/tests/test_smoke.py::test_healthchecks_return_200_without_auth PASSED [ 33%]
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/harbor_task/environment/app/tests/test_smoke.py::test_direct_unauthenticated_mcp_returns_401_and_prm PASSED [ 66%]
+plan40-20261224/w3-datavendor-wave4/task-i-oauth-prm-origin-confusion/harbor_task/environment/app/tests/test_smoke.py::test_direct_authenticated_mcp_tools_list_and_call PASSED [100%]
+
+============================== 3 passed in 0.27s ===============================

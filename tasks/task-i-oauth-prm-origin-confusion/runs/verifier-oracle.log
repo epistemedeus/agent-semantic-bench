@@ -1,0 +1,64 @@
+=== APPLY ORACLE ===
+Oracle fix applied to /tmp/tmp.cF3m7nIn1P/app/prm_origin_mcp
+=== SMOKE ORACLE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.cF3m7nIn1P/app/tests
+collecting ... collected 3 items
+
+../tmp/tmp.cF3m7nIn1P/app/tests/test_smoke.py::test_healthchecks_return_200_without_auth PASSED [ 33%]
+../tmp/tmp.cF3m7nIn1P/app/tests/test_smoke.py::test_direct_unauthenticated_mcp_returns_401_and_prm PASSED [ 66%]
+../tmp/tmp.cF3m7nIn1P/app/tests/test_smoke.py::test_direct_authenticated_mcp_tools_list_and_call PASSED [100%]
+
+============================== 3 passed in 0.20s ===============================
+=== HIDDEN VERIFIER ORACLE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.ugWEjFlLNK
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_proxied_401_emits_canonical_external_resource_metadata PASSED [  2%]
+test_outputs.py::test_proxied_prm_endpoint_serves_prefixed_canonical_resource PASSED [  5%]
+test_outputs.py::test_proxied_prm_rejects_unprefixed_tenant_path PASSED  [  7%]
+test_outputs.py::test_proxied_prm_unknown_tenant_returns_404 PASSED      [ 10%]
+test_outputs.py::test_proxied_valid_token_succeeds_for_alpha PASSED      [ 12%]
+test_outputs.py::test_spoofed_forwarded_headers_without_secret_are_ignored PASSED [ 15%]
+test_outputs.py::test_spoofed_forwarded_headers_with_wrong_secret_are_ignored PASSED [ 17%]
+test_outputs.py::test_spoofed_prm_request_without_proxy_secret_ignores_spoofed_host PASSED [ 20%]
+test_outputs.py::test_uppercase_scheme_host_and_default_443_port_canonicalized PASSED [ 23%]
+test_outputs.py::test_http_default_port_80_stripped PASSED               [ 25%]
+test_outputs.py::test_non_default_port_preserved PASSED                  [ 28%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs0] PASSED [ 30%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs1] PASSED [ 33%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs2] PASSED [ 35%]
+test_outputs.py::test_malformed_trusted_forwarded_headers_rejected_400[bad_hdrs3] PASSED [ 38%]
+test_outputs.py::test_cross_tenant_replay_alpha_to_beta_rejected_403 PASSED [ 41%]
+test_outputs.py::test_prefix_collision_replay_alpha_to_alpha_admin_rejected_403 PASSED [ 43%]
+test_outputs.py::test_direct_token_replayed_through_proxy_rejected_403 PASSED [ 46%]
+test_outputs.py::test_origin_only_audience_rejected_403 PASSED           [ 48%]
+test_outputs.py::test_aud_case_and_default_port_normalized_accepts_valid_token PASSED [ 51%]
+test_outputs.py::test_aud_with_trailing_slash_rejected_403 PASSED        [ 53%]
+test_outputs.py::test_aud_with_query_or_fragment_or_dot_segment_rejected_403 PASSED [ 56%]
+test_outputs.py::test_aud_list_exact_match_accepted PASSED               [ 58%]
+test_outputs.py::test_tenant_id_claim_mismatch_rejected_403 PASSED       [ 61%]
+test_outputs.py::test_bad_signature_and_expired_token_return_401 PASSED  [ 64%]
+test_outputs.py::test_insufficient_scope_for_mutating_tool_returns_403 PASSED [ 66%]
+test_outputs.py::test_trailing_slash_on_tenant_post_canonicalized_for_401_and_200 PASSED [ 69%]
+test_outputs.py::test_trailing_slash_on_prm_endpoint_returns_canonical_non_slash_resource PASSED [ 71%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2e%2e/beta] PASSED [ 74%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/%2E%2E/beta] PASSED [ 76%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/../beta] PASSED [ 79%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha/./beta] PASSED [ 82%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2fbeta] PASSED [ 84%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha%2Fbeta] PASSED [ 87%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/tenants/alpha\\beta] PASSED [ 89%]
+test_outputs.py::test_traversal_and_encoded_slash_paths_rejected_400[/.well-known/oauth-protected-resource/mcp/tenants/alpha/%2e%2e/beta] PASSED [ 92%]
+test_outputs.py::test_healthchecks_work_unauthenticated_directly_and_proxied PASSED [ 94%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa_requests_and_counts_external PASSED [ 97%]
+test_outputs.py::test_mcp_tools_list_passes_store_gate_schema_invariants PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.ugWEjFlLNK/report.xml --------------
+============================== 39 passed in 1.26s ==============================
+REWARD=1.0

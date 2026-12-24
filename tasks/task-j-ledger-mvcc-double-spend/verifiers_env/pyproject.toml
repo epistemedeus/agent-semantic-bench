@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "task-j-ledger-mvcc-double-spend"
+version = "0.1.0"
+description = "Anti-reward-hacking verifiers environment for multi-rail MVCC double-spend, idempotency, 6dp vs 2dp asset isolation, and atomic batch settlement debugging"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Lucian Constantinescu" }
+]
+keywords = [
+    "reinforcement-learning",
+    "verifiers",
+    "harbor",
+    "mvcc",
+    "concurrency",
+    "idempotency",
+    "ledger",
+    "usdc",
+    "stripe",
+    "debugging"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+verifiers = ["verifiers>=0.5.0"]
+
+[project.entry-points."verifiers.environments"]
+task-j-ledger-mvcc-double-spend = "task_j_ledger_mvcc_double_spend:load_environment"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_j_ledger_mvcc_double_spend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

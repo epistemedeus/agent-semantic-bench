@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /workspace/plan40-20261224/w4-datavendor-wave5/task-n-jwks-key-rotation-downgrade/verifiers_env
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+plan40-20261224/w4-datavendor-wave5/task-n-jwks-key-rotation-downgrade/verifiers_env/tests/test_env.py::test_environment_loads_single_task PASSED [ 25%]
+plan40-20261224/w4-datavendor-wave5/task-n-jwks-key-rotation-downgrade/verifiers_env/tests/test_env.py::test_noop_starter_scores_zero PASSED [ 50%]
+plan40-20261224/w4-datavendor-wave5/task-n-jwks-key-rotation-downgrade/verifiers_env/tests/test_env.py::test_tampered_workspace_and_symlinks_score_zero PASSED [ 75%]
+plan40-20261224/w4-datavendor-wave5/task-n-jwks-key-rotation-downgrade/verifiers_env/tests/test_env.py::test_oracle_solution_scores_one PASSED [100%]
+
+======================== 4 passed in 116.07s (0:01:56) =========================

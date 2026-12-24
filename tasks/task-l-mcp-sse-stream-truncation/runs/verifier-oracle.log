@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.l0aTYE2w6W
+configfile: ../../dev/null
+collecting ... collected 34 items
+
+test_outputs.py::test_healthz_returns_200_ok PASSED                      [  2%]
+test_outputs.py::test_initialize_and_notifications_initialized PASSED    [  5%]
+test_outputs.py::test_tools_list_store_gate_schema_compliance PASSED     [  8%]
+test_outputs.py::test_chunked_single_request_split_across_many_tiny_chunks PASSED [ 11%]
+test_outputs.py::test_chunked_mid_utf8_multibyte_sequence_preserved PASSED [ 14%]
+test_outputs.py::test_chunked_with_chunk_extensions_and_trailers PASSED  [ 17%]
+test_outputs.py::test_chunked_jsonrpc_batch_split_across_chunks PASSED   [ 20%]
+test_outputs.py::test_chunked_truncated_before_zero_terminator_returns_400_not_200 PASSED [ 23%]
+test_outputs.py::test_chunked_truncated_mid_chunk_data_returns_400_not_200 PASSED [ 26%]
+test_outputs.py::test_chunked_invalid_hex_size_returns_400 PASSED        [ 29%]
+test_outputs.py::test_chunked_missing_crlf_after_chunk_returns_400 PASSED [ 32%]
+test_outputs.py::test_content_length_truncated_body_returns_400_not_200 PASSED [ 35%]
+test_outputs.py::test_truncated_json_body_after_cache_prime_returns_400_not_stale_200 PASSED [ 38%]
+test_outputs.py::test_invalid_utf8_body_after_cache_prime_returns_400_not_stale_200 PASSED [ 41%]
+test_outputs.py::test_empty_body_returns_400_parse_error PASSED          [ 44%]
+test_outputs.py::test_payload_too_large_chunked_returns_413 PASSED       [ 47%]
+test_outputs.py::test_cache_isolates_different_arguments_same_tool PASSED [ 50%]
+test_outputs.py::test_cache_isolates_optional_argument_differences PASSED [ 52%]
+test_outputs.py::test_cache_isolates_different_sessions PASSED           [ 55%]
+test_outputs.py::test_mutating_upsert_never_cached_and_increments_version PASSED [ 58%]
+test_outputs.py::test_mutating_upsert_invalidates_read_cache_immediately PASSED [ 61%]
+test_outputs.py::test_mutating_delete_invalidates_read_cache_immediately PASSED [ 64%]
+test_outputs.py::test_read_only_cache_hit_recorded_for_identical_canonical_args PASSED [ 67%]
+test_outputs.py::test_backend_transient_error_never_returns_stale_200 PASSED [ 70%]
+test_outputs.py::test_backend_error_on_list_records_never_returns_stale_200 PASSED [ 73%]
+test_outputs.py::test_sse_post_response_framing_and_event_id PASSED      [ 76%]
+test_outputs.py::test_sse_multiline_data_framing_via_isolated_subprocess PASSED [ 79%]
+test_outputs.py::test_sse_parser_rejects_unterminated_trailing_frame_via_isolated_subprocess PASSED [ 82%]
+test_outputs.py::test_sse_last_event_id_replay_strictly_greater_no_duplicates PASSED [ 85%]
+test_outputs.py::test_sse_replay_scoped_per_session_no_cross_session_leakage PASSED [ 88%]
+test_outputs.py::test_sse_invalid_last_event_id_returns_400 PASSED       [ 91%]
+test_outputs.py::test_sse_batch_response_emits_distinct_monotonic_events PASSED [ 94%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa_requests PASSED        [ 97%]
+test_outputs.py::test_list_records_reflects_upserts_and_deletes_without_stale_cache PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.l0aTYE2w6W/report.xml --------------
+============================== 34 passed in 4.09s ==============================
+EXIT_CODE=0 REWARD=1.0

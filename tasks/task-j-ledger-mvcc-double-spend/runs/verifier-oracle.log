@@ -1,0 +1,52 @@
+=== ORACLE SMOKE TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.6NT8LFBF7F/app
+collecting ... collected 3 items
+
+tests/test_smoke.py::test_health_endpoint PASSED                         [ 33%]
+tests/test_smoke.py::test_sequential_usd_deposit_and_settlement PASSED   [ 66%]
+tests/test_smoke.py::test_sequential_idempotency_replay PASSED           [100%]
+
+============================== 3 passed in 0.37s ===============================
+
+=== ORACLE HIDDEN VERIFIER ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.hH3FsNbGuf
+configfile: ../../dev/null
+collecting ... collected 28 items
+
+test_outputs.py::test_health_reports_all_rails_and_constants PASSED      [  3%]
+test_outputs.py::test_stripe_buy_url_strictly_separate_from_crypto_rails PASSED [  7%]
+test_outputs.py::test_fresh_account_balances_isolated_at_zero PASSED     [ 10%]
+test_outputs.py::test_usdc_six_decimal_minor_units_and_formatting PASSED [ 14%]
+test_outputs.py::test_ousd_six_decimal_minor_units_and_formatting PASSED [ 17%]
+test_outputs.py::test_usd_two_decimal_exact_arithmetic_no_float_drift PASSED [ 21%]
+test_outputs.py::test_cross_rail_debit_cannot_draw_from_other_asset PASSED [ 25%]
+test_outputs.py::test_rejects_excess_precision_across_all_rails PASSED   [ 28%]
+test_outputs.py::test_rejects_float_bool_negative_zero_and_scientific_amounts PASSED [ 32%]
+test_outputs.py::test_rejects_unknown_asset PASSED                       [ 35%]
+test_outputs.py::test_rejects_cross_asset_destination_mismatch PASSED    [ 39%]
+test_outputs.py::test_usdc_pay_to_enforces_real_base_treasury PASSED     [ 42%]
+test_outputs.py::test_concurrent_settlement_double_spend_different_keys PASSED [ 46%]
+test_outputs.py::test_concurrent_payout_double_spend_usdc PASSED         [ 50%]
+test_outputs.py::test_concurrent_same_idempotency_key_settlement_executes_once PASSED [ 53%]
+test_outputs.py::test_concurrent_same_idempotency_key_deposit_executes_once PASSED [ 57%]
+test_outputs.py::test_idempotency_conflict_on_different_payload PASSED   [ 60%]
+test_outputs.py::test_idempotency_conflict_across_endpoints PASSED       [ 64%]
+test_outputs.py::test_failed_request_does_not_poison_idempotency_key PASSED [ 67%]
+test_outputs.py::test_batch_all_items_succeed_atomically PASSED          [ 71%]
+test_outputs.py::test_batch_insufficient_funds_on_last_item_rolls_back_all PASSED [ 75%]
+test_outputs.py::test_batch_invalid_precision_rolls_back_earlier_items PASSED [ 78%]
+test_outputs.py::test_batch_asset_mismatch_rolls_back_earlier_items PASSED [ 82%]
+test_outputs.py::test_batch_invalid_payto_rolls_back_earlier_items PASSED [ 85%]
+test_outputs.py::test_batch_idempotency_replay_and_conflict PASSED       [ 89%]
+test_outputs.py::test_metrics_counts_non_qa_requests_and_mutations PASSED [ 92%]
+test_outputs.py::test_metrics_excludes_x_pilot_qa_header PASSED          [ 96%]
+test_outputs.py::test_metrics_does_not_double_count_replayed_settlement PASSED [100%]
+
+-------------- generated xml file: /tmp/tmp.hH3FsNbGuf/report.xml --------------
+============================== 28 passed in 4.28s ==============================
+exit=0
+REWARD=1.0

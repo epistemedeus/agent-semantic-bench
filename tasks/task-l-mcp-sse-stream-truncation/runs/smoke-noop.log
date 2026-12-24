@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.zb0INGMz85/app_smoke
+collecting ... collected 3 items
+
+tests/test_smoke.py::test_healthz_ok PASSED                              [ 33%]
+tests/test_smoke.py::test_initialize_and_tools_list PASSED               [ 66%]
+tests/test_smoke.py::test_basic_get_record_call PASSED                   [100%]
+
+============================== 3 passed in 1.53s ===============================

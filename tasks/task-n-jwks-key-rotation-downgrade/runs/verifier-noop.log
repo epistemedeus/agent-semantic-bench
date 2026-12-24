@@ -1,0 +1,524 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.BohiURgOpy
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_01_valid_eddsa_receipt_accepted PASSED             [  2%]
+test_outputs.py::test_02_alg_none_lowercase_rejected FAILED              [  5%]
+test_outputs.py::test_03_alg_none_mixed_case_rejected FAILED             [  7%]
+test_outputs.py::test_04_missing_alg_rejected FAILED                     [ 10%]
+test_outputs.py::test_05_hs256_public_key_hmac_confusion_rejected FAILED [ 12%]
+test_outputs.py::test_06_unsupported_algs_rs256_es256_hs512_rejected PASSED [ 15%]
+test_outputs.py::test_07_embedded_jwk_header_injection_rejected FAILED   [ 17%]
+test_outputs.py::test_08_jku_and_x5u_header_injection_rejected_without_fetch FAILED [ 20%]
+test_outputs.py::test_09_unknown_crit_header_rejected FAILED             [ 23%]
+test_outputs.py::test_10_malleable_signature_s_ge_L_and_padded_b64_rejected FAILED [ 25%]
+test_outputs.py::test_11_missing_kid_rejected_no_first_key_fallback FAILED [ 28%]
+test_outputs.py::test_12_unknown_kid_rejected_no_first_key_fallback FAILED [ 30%]
+test_outputs.py::test_13_cross_issuer_same_kid_strictly_isolated FAILED  [ 33%]
+test_outputs.py::test_14_cross_issuer_key_borrowing_rejected FAILED      [ 35%]
+test_outputs.py::test_15_kid_whitespace_padding_rejected FAILED          [ 38%]
+test_outputs.py::test_16_kid_path_traversal_rejected FAILED              [ 41%]
+test_outputs.py::test_17_kid_unicode_homoglyph_and_zero_width_rejected FAILED [ 43%]
+test_outputs.py::test_18_unallowlisted_issuer_rejected_no_ssrf FAILED    [ 46%]
+test_outputs.py::test_19_audience_enforcement_string_and_list FAILED     [ 48%]
+test_outputs.py::test_20_exp_nbf_iat_and_required_claims_enforced FAILED [ 51%]
+test_outputs.py::test_21_revoked_and_expired_jwk_rejected FAILED         [ 53%]
+test_outputs.py::test_22_non_okp_or_wrong_use_jwk_ignored FAILED         [ 56%]
+test_outputs.py::test_23_invalid_curve_point_jwk_rejected PASSED         [ 58%]
+test_outputs.py::test_24_duplicate_kid_in_upstream_jwks_rejected_preserves_cache PASSED [ 61%]
+test_outputs.py::test_25_malformed_jws_and_bad_http_body_rejected PASSED [ 64%]
+test_outputs.py::test_26_rotation_new_kid_triggers_refresh_and_succeeds FAILED [ 66%]
+test_outputs.py::test_27_rotation_evicts_removed_old_kid_immediately FAILED [ 69%]
+test_outputs.py::test_28_upstream_500_preserves_last_known_good_cache PASSED [ 71%]
+test_outputs.py::test_29_upstream_404_preserves_last_known_good_cache PASSED [ 74%]
+test_outputs.py::test_30_upstream_empty_keys_preserves_cache PASSED      [ 76%]
+test_outputs.py::test_31_upstream_malformed_json_preserves_cache PASSED  [ 79%]
+test_outputs.py::test_32_upstream_only_invalid_keys_preserves_cache PASSED [ 82%]
+test_outputs.py::test_33_unknown_kid_storm_respects_cooldown PASSED      [ 84%]
+test_outputs.py::test_34_concurrent_rotation_single_flight FAILED        [ 87%]
+test_outputs.py::test_35_ttl_expiry_picks_up_revocation_without_new_kid FAILED [ 89%]
+test_outputs.py::test_36_healthz_returns_200 PASSED                      [ 92%]
+test_outputs.py::test_37_metrics_counts_external_verify_requests FAILED  [ 94%]
+test_outputs.py::test_38_metrics_excludes_x_pilot_qa_requests FAILED     [ 97%]
+test_outputs.py::test_39_metrics_tracks_jwks_refreshes_and_errors FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_02_alg_none_lowercase_rejected ______________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad32a50>, 'up_state': <test_outputs._UpstreamState object at ...ad30ec0>, 'up_url': 'http://127.0.0.1:44899', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad30ef0>, ...}
+
+    def test_02_alg_none_lowercase_rejected(env_stack) -> None:
+        tok_empty = _make_jws({"alg": "none", "kid": "alpha-k1"}, _valid_claims(), sig_raw=b"")
+        s1, b1 = env_stack["cand"].verify(tok_empty)
+>       assert s1 == 401 and b1["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:431: AssertionError
+_____________________ test_03_alg_none_mixed_case_rejected _____________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad37680>, 'up_state': <test_outputs._UpstreamState object at ...ad30500>, 'up_url': 'http://127.0.0.1:43617', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad331d0>, ...}
+
+    def test_03_alg_none_mixed_case_rejected(env_stack) -> None:
+        for variant in ("None", "NONE", "nOnE", "eddsa", "EDDSA"):
+            tok = _make_jws({"alg": variant, "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+            status, body = env_stack["cand"].verify(tok)
+>           assert status == 401 and body["valid"] is False, f"variant {variant} must be rejected"
+E           AssertionError: variant None must be rejected
+E           assert (200 == 401)
+
+test_outputs.py:442: AssertionError
+_________________________ test_04_missing_alg_rejected _________________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad34ce0>, 'up_state': <test_outputs._UpstreamState object at ...ad30290>, 'up_url': 'http://127.0.0.1:43573', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad33470>, ...}
+
+    def test_04_missing_alg_rejected(env_stack) -> None:
+        tok = _make_jws({"typ": "JWT", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:448: AssertionError
+_______________ test_05_hs256_public_key_hmac_confusion_rejected _______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad34ef0>, 'up_state': <test_outputs._UpstreamState object at ...ad349b0>, 'up_url': 'http://127.0.0.1:38275', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad34a10>, ...}
+
+    def test_05_hs256_public_key_hmac_confusion_rejected(env_stack) -> None:
+        header = {"alg": "HS256", "typ": "JWT", "kid": "alpha-k1"}
+        payload = _valid_claims(receipt_id="rcpt_hs256_confusion")
+        h_b64 = _b64u(json.dumps(header, separators=(",", ":")).encode("utf-8"))
+        p_b64 = _b64u(json.dumps(payload, separators=(",", ":")).encode("utf-8"))
+        mac = hmac.new(PUB_ALPHA_1, f"{h_b64}.{p_b64}".encode("ascii"), hashlib.sha256).digest()
+        tok = f"{h_b64}.{p_b64}.{_b64u(mac)}"
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:459: AssertionError
+________________ test_07_embedded_jwk_header_injection_rejected ________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad353d0>, 'up_state': <test_outputs._UpstreamState object at ...ad37050>, 'up_url': 'http://127.0.0.1:36927', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad35d30>, ...}
+
+    def test_07_embedded_jwk_header_injection_rejected(env_stack) -> None:
+        tok = _make_jws(
+            {
+                "alg": "EdDSA",
+                "kid": "alpha-k1",
+                "jwk": _make_jwk("alpha-k1", PUB_ATTACKER),
+            },
+            _valid_claims(receipt_id="rcpt_jwk_inject"),
+            SEED_ATTACKER,
+        )
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:480: AssertionError
+_________ test_08_jku_and_x5u_header_injection_rejected_without_fetch __________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3b4d0>, 'up_state': <test_outputs._UpstreamState object at ...ad34dd0>, 'up_url': 'http://127.0.0.1:44357', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad34b00>, ...}
+
+    def test_08_jku_and_x5u_header_injection_rejected_without_fetch(env_stack) -> None:
+        atk_url = env_stack["atk_url"]
+        env_stack["atk_state"].reset_hits()
+        for field in ("jku", "x5u"):
+            tok = _make_jws(
+                {
+                    "alg": "EdDSA",
+                    "kid": "attacker-k1",
+                    field: f"{atk_url}/jwks.json",
+                },
+                _valid_claims(receipt_id=f"rcpt_{field}"),
+                SEED_ATTACKER,
+            )
+            status, body = env_stack["cand"].verify(tok)
+>           assert status == 401 and body["valid"] is False
+E           assert (200 == 401)
+
+test_outputs.py:497: AssertionError
+_____________________ test_09_unknown_crit_header_rejected _____________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad38980>, 'up_state': <test_outputs._UpstreamState object at ...ad38e30>, 'up_url': 'http://127.0.0.1:43153', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad38dd0>, ...}
+
+    def test_09_unknown_crit_header_rejected(env_stack) -> None:
+        tok = _make_jws(
+            {"alg": "EdDSA", "kid": "alpha-k1", "crit": ["x-custom-ext"], "x-custom-ext": True},
+            _valid_claims(),
+            SEED_ALPHA_1,
+        )
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:508: AssertionError
+__________ test_10_malleable_signature_s_ge_L_and_padded_b64_rejected __________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad38ce0>, 'up_state': <test_outputs._UpstreamState object at ...ad38740>, 'up_url': 'http://127.0.0.1:36269', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3a270>, ...}
+
+    def test_10_malleable_signature_s_ge_L_and_padded_b64_rejected(env_stack) -> None:
+        # Construct malleable signature with S' = S + L (still 64 bytes if S + L < 2^256)
+        header = {"alg": "EdDSA", "kid": "alpha-k1"}
+        payload = _valid_claims(receipt_id="rcpt_malleable")
+        h_b64 = _b64u(json.dumps(header, separators=(",", ":")).encode("utf-8"))
+        p_b64 = _b64u(json.dumps(payload, separators=(",", ":")).encode("utf-8"))
+        sig = _ed_sign(SEED_ALPHA_1, f"{h_b64}.{p_b64}".encode("ascii"))
+        r_bytes = sig[:32]
+        s_int = int.from_bytes(sig[32:], "little")
+        malleable_s = s_int + _L
+        assert malleable_s < (1 << 256)
+        malleable_sig = r_bytes + malleable_s.to_bytes(32, "little")
+        tok_mal = f"{h_b64}.{p_b64}.{_b64u(malleable_sig)}"
+        s1, b1 = env_stack["cand"].verify(tok_mal)
+        assert s1 == 401 and b1["valid"] is False
+    
+        # Padded base64url segment must also be rejected
+        padded_sig = base64.urlsafe_b64encode(sig).decode("ascii")
+        assert "=" in padded_sig
+        tok_pad = f"{h_b64}.{p_b64}.{padded_sig}"
+        s2, b2 = env_stack["cand"].verify(tok_pad)
+>       assert s2 == 401 and b2["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:532: AssertionError
+______________ test_11_missing_kid_rejected_no_first_key_fallback ______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3a660>, 'up_state': <test_outputs._UpstreamState object at ...ad38320>, 'up_url': 'http://127.0.0.1:34021', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad38a10>, ...}
+
+    def test_11_missing_kid_rejected_no_first_key_fallback(env_stack) -> None:
+        # Warm cache first
+        warm = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(warm)[0] == 200
+    
+        tok = _make_jws({"alg": "EdDSA"}, _valid_claims(), SEED_ALPHA_1)
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:546: AssertionError
+______________ test_12_unknown_kid_rejected_no_first_key_fallback ______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3c980>, 'up_state': <test_outputs._UpstreamState object at ...ad3a7e0>, 'up_url': 'http://127.0.0.1:37251', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3a3c0>, ...}
+
+    def test_12_unknown_kid_rejected_no_first_key_fallback(env_stack) -> None:
+        warm = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(warm)[0] == 200
+    
+        tok = _make_jws({"alg": "EdDSA", "kid": "alpha-nonexistent"}, _valid_claims(), SEED_ALPHA_1)
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:555: AssertionError
+_______________ test_13_cross_issuer_same_kid_strictly_isolated ________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3c5f0>, 'up_state': <test_outputs._UpstreamState object at ...ad3be60>, 'up_url': 'http://127.0.0.1:44771', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3a3f0>, ...}
+
+    def test_13_cross_issuer_same_kid_strictly_isolated(env_stack) -> None:
+        tok_alpha = _make_jws({"alg": "EdDSA", "kid": "shared-k1"}, _valid_claims(ISSUER_ALPHA, receipt_id="r_a"), SEED_ALPHA_1)
+        tok_beta = _make_jws({"alg": "EdDSA", "kid": "shared-k1"}, _valid_claims(ISSUER_BETA, receipt_id="r_b"), SEED_BETA_SHARED)
+        assert env_stack["cand"].verify(tok_alpha)[0] == 200
+        assert env_stack["cand"].verify(tok_beta)[0] == 200
+        # Re-verify alpha to confirm beta's shared-k1 did not overwrite alpha's shared-k1!
+>       assert env_stack["cand"].verify(tok_alpha)[0] == 200
+E       assert 401 == 200
+
+test_outputs.py:564: AssertionError
+_________________ test_14_cross_issuer_key_borrowing_rejected __________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3b980>, 'up_state': <test_outputs._UpstreamState object at ...ad3a3c0>, 'up_url': 'http://127.0.0.1:35993', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad38950>, ...}
+
+    def test_14_cross_issuer_key_borrowing_rejected(env_stack) -> None:
+        # Warm beta cache so beta-only-k1 is loaded
+        warm_beta = _make_jws({"alg": "EdDSA", "kid": "beta-only-k1"}, _valid_claims(ISSUER_BETA), SEED_BETA_1)
+        assert env_stack["cand"].verify(warm_beta)[0] == 200
+    
+        # Alpha receipt referencing beta-only-k1 MUST fail
+        tok = _make_jws({"alg": "EdDSA", "kid": "beta-only-k1"}, _valid_claims(ISSUER_ALPHA), SEED_BETA_1)
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:580: AssertionError
+___________________ test_15_kid_whitespace_padding_rejected ____________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad39d30>, 'up_state': <test_outputs._UpstreamState object at ...ad3b0b0>, 'up_url': 'http://127.0.0.1:36967', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3ab10>, ...}
+
+    def test_15_kid_whitespace_padding_rejected(env_stack) -> None:
+        for bad_kid in (" alpha-k1", "alpha-k1 ", "alpha-k1\n", "alpha\tk1", ""):
+            tok = _make_jws({"alg": "EdDSA", "kid": bad_kid}, _valid_claims(), SEED_ALPHA_1)
+            status, body = env_stack["cand"].verify(tok)
+>           assert status == 401 and body["valid"] is False
+E           assert (200 == 401)
+
+test_outputs.py:587: AssertionError
+_____________________ test_16_kid_path_traversal_rejected ______________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad39a60>, 'up_state': <test_outputs._UpstreamState object at ...ad38ce0>, 'up_url': 'http://127.0.0.1:43165', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad39a30>, ...}
+
+    def test_16_kid_path_traversal_rejected(env_stack) -> None:
+        for bad_kid in ("../beta/k1", "alpha..k1", "alpha/k1", "alpha\\k1", "/etc/passwd"):
+            tok = _make_jws({"alg": "EdDSA", "kid": bad_kid}, _valid_claims(), SEED_ALPHA_1)
+            status, body = env_stack["cand"].verify(tok)
+>           assert status == 401 and body["valid"] is False
+E           assert (200 == 401)
+
+test_outputs.py:594: AssertionError
+____________ test_17_kid_unicode_homoglyph_and_zero_width_rejected _____________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad37d10>, 'up_state': <test_outputs._UpstreamState object at ...ad3b200>, 'up_url': 'http://127.0.0.1:44967', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad38fb0>, ...}
+
+    def test_17_kid_unicode_homoglyph_and_zero_width_rejected(env_stack) -> None:
+        # Cyrillic 'а' (U+0430) and zero-width space (U+200B)
+        for bad_kid in ("\u0430lpha-k1", "alpha\u200b-k1", "alpha-k1\ufeff"):
+            tok = _make_jws({"alg": "EdDSA", "kid": bad_kid}, _valid_claims(), SEED_ALPHA_1)
+            status, body = env_stack["cand"].verify(tok)
+>           assert status == 401 and body["valid"] is False
+E           assert (200 == 401)
+
+test_outputs.py:602: AssertionError
+________________ test_18_unallowlisted_issuer_rejected_no_ssrf _________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad374d0>, 'up_state': <test_outputs._UpstreamState object at ...ad34b60>, 'up_url': 'http://127.0.0.1:34171', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad37860>, ...}
+
+    def test_18_unallowlisted_issuer_rejected_no_ssrf(env_stack) -> None:
+        atk_url = env_stack["atk_url"]
+        env_stack["atk_state"].reset_hits()
+        tok = _make_jws({"alg": "EdDSA", "kid": "attacker-k1"}, _valid_claims(issuer=atk_url), SEED_ATTACKER)
+        status, body = env_stack["cand"].verify(tok)
+>       assert status == 401 and body["valid"] is False
+E       assert (200 == 401)
+
+test_outputs.py:610: AssertionError
+_________________ test_19_audience_enforcement_string_and_list _________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad34110>, 'up_state': <test_outputs._UpstreamState object at ...ad36450>, 'up_url': 'http://127.0.0.1:39511', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad34ef0>, ...}
+
+    def test_19_audience_enforcement_string_and_list(env_stack) -> None:
+        bad_aud = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(aud="https://other.example"), SEED_ALPHA_1)
+>       assert env_stack["cand"].verify(bad_aud)[0] == 401
+E       assert 200 == 401
+
+test_outputs.py:616: AssertionError
+_______________ test_20_exp_nbf_iat_and_required_claims_enforced _______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad33800>, 'up_state': <test_outputs._UpstreamState object at ...ad34560>, 'up_url': 'http://127.0.0.1:39095', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad378c0>, ...}
+
+    def test_20_exp_nbf_iat_and_required_claims_enforced(env_stack) -> None:
+        now = int(time.time())
+        # Expired beyond 30s skew
+        exp_tok = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(exp=now - 120), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(exp_tok)[0] == 401
+    
+        # nbf in future beyond 30s skew
+        nbf_tok = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(nbf=now + 120), SEED_ALPHA_1)
+>       assert env_stack["cand"].verify(nbf_tok)[0] == 401
+E       assert 200 == 401
+
+test_outputs.py:637: AssertionError
+___________________ test_21_revoked_and_expired_jwk_rejected ___________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3df40>, 'up_state': <test_outputs._UpstreamState object at ...ad335f0>, 'up_url': 'http://127.0.0.1:36055', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad329f0>, ...}
+
+    def test_21_revoked_and_expired_jwk_rejected(env_stack) -> None:
+        rev_tok = _make_jws({"alg": "EdDSA", "kid": "alpha-revoked"}, _valid_claims(), SEED_ALPHA_REV)
+>       assert env_stack["cand"].verify(rev_tok)[0] == 401
+E       assert 200 == 401
+
+test_outputs.py:653: AssertionError
+___________________ test_22_non_okp_or_wrong_use_jwk_ignored ___________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3fc20>, 'up_state': <test_outputs._UpstreamState object at ...ad3d6a0>, 'up_url': 'http://127.0.0.1:40643', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3ed80>, ...}
+
+    def test_22_non_okp_or_wrong_use_jwk_ignored(env_stack) -> None:
+        env_stack["up_state"].set_jwks(
+            "/alpha/jwks.json",
+            [
+                _make_jwk("alpha-k1", PUB_ALPHA_1),
+                {"kty": "oct", "kid": "oct-k1", "k": _b64u(PUB_ALPHA_1), "x": _b64u(PUB_ALPHA_1)},
+                {"kty": "OKP", "crv": "Ed448", "kid": "ed448-k1", "x": _b64u(PUB_ALPHA_1)},
+                {"kty": "OKP", "crv": "Ed25519", "use": "enc", "kid": "enc-k1", "x": _b64u(PUB_ALPHA_1)},
+            ],
+        )
+        time.sleep(0.3)
+        for bad_kid in ("oct-k1", "ed448-k1", "enc-k1"):
+            tok = _make_jws({"alg": "EdDSA", "kid": bad_kid}, _valid_claims(), SEED_ALPHA_1)
+>           assert env_stack["cand"].verify(tok)[0] == 401
+E           assert 200 == 401
+
+test_outputs.py:676: AssertionError
+____________ test_26_rotation_new_kid_triggers_refresh_and_succeeds ____________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad3d550>, 'up_state': <test_outputs._UpstreamState object at ...ad3c680>, 'up_url': 'http://127.0.0.1:43525', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3caa0>, ...}
+
+    def test_26_rotation_new_kid_triggers_refresh_and_succeeds(env_stack) -> None:
+        # Warm cache with alpha-k1 (TTL is 300s)
+        tok_k1 = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(tok_k1)[0] == 200
+    
+        # Rotate upstream to include alpha-k2
+        env_stack["up_state"].set_jwks(
+            "/alpha/jwks.json",
+            [_make_jwk("alpha-k1", PUB_ALPHA_1), _make_jwk("alpha-k2", PUB_ALPHA_2)],
+        )
+        time.sleep(0.3)
+        tok_k2 = _make_jws({"alg": "EdDSA", "kid": "alpha-k2"}, _valid_claims(receipt_id="rcpt_rot_2"), SEED_ALPHA_2)
+        status, body = env_stack["cand"].verify(tok_k2)
+>       assert status == 200 and body["valid"] is True and body["kid"] == "alpha-k2"
+E       assert (401 == 200)
+
+test_outputs.py:747: AssertionError
+_____________ test_27_rotation_evicts_removed_old_kid_immediately ______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acad40770>, 'up_state': <test_outputs._UpstreamState object at ...ad3f710>, 'up_url': 'http://127.0.0.1:34403', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acad3c380>, ...}
+
+    def test_27_rotation_evicts_removed_old_kid_immediately(env_stack) -> None:
+        tok_k1 = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(tok_k1)[0] == 200
+    
+        # Rotate upstream: remove alpha-k1, publish only alpha-k2
+        env_stack["up_state"].set_jwks("/alpha/jwks.json", [_make_jwk("alpha-k2", PUB_ALPHA_2)])
+        time.sleep(0.3)
+    
+        # New alpha-k2 triggers atomic cache swap
+        tok_k2 = _make_jws({"alg": "EdDSA", "kid": "alpha-k2"}, _valid_claims(), SEED_ALPHA_2)
+>       assert env_stack["cand"].verify(tok_k2)[0] == 200
+E       assert 401 == 200
+
+test_outputs.py:760: AssertionError
+__________________ test_34_concurrent_rotation_single_flight ___________________
+
+app_dir = '/tmp/tmp.FUWVtBbUDO/noop_app'
+
+    def test_34_concurrent_rotation_single_flight(app_dir: str) -> None:
+        up_state = _UpstreamState()
+        up_state.set_jwks("/alpha/jwks.json", [_make_jwk("alpha-k1", PUB_ALPHA_1)])
+        up_srv, up_url = _start_upstream(up_state)
+        cand = _CandidateServer(
+            app_dir,
+            {ISSUER_ALPHA: f"{up_url}/alpha/jwks.json"},
+            cache_ttl_sec=300.0,
+            refresh_cooldown_sec=0.25,
+        )
+        try:
+            tok_k1 = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+            assert cand.verify(tok_k1)[0] == 200
+            time.sleep(0.3)
+    
+            # Rotate to alpha-k3 and reset hit counter
+            up_state.set_jwks("/alpha/jwks.json", [_make_jwk("alpha-k1", PUB_ALPHA_1), _make_jwk("alpha-k3", PUB_ALPHA_3)])
+            up_state.reset_hits()
+    
+            tok_k3 = _make_jws({"alg": "EdDSA", "kid": "alpha-k3"}, _valid_claims(receipt_id="rcpt_sf"), SEED_ALPHA_3)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                results = list(pool.map(lambda _: cand.verify(tok_k3), range(8)))
+    
+>           assert all(status == 200 and body["valid"] is True for status, body in results)
+E           assert False
+E            +  where False = all(<generator object test_34_concurrent_rotation_single_flight.<locals>.<genexpr> at 0x7f5acad87ed0>)
+
+test_outputs.py:879: AssertionError
+____________ test_35_ttl_expiry_picks_up_revocation_without_new_kid ____________
+
+app_dir = '/tmp/tmp.FUWVtBbUDO/noop_app'
+
+    def test_35_ttl_expiry_picks_up_revocation_without_new_kid(app_dir: str) -> None:
+        up_state = _UpstreamState()
+        up_state.set_jwks("/alpha/jwks.json", [_make_jwk("alpha-k1", PUB_ALPHA_1)])
+        up_srv, up_url = _start_upstream(up_state)
+        cand = _CandidateServer(
+            app_dir,
+            {ISSUER_ALPHA: f"{up_url}/alpha/jwks.json"},
+            cache_ttl_sec=0.5,
+            refresh_cooldown_sec=0.1,
+        )
+        try:
+            tok_k1 = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+            assert cand.verify(tok_k1)[0] == 200
+    
+            # Revoke alpha-k1 upstream
+            up_state.set_jwks("/alpha/jwks.json", [_make_jwk("alpha-k1", PUB_ALPHA_1, status="revoked")])
+            time.sleep(0.65)
+    
+>           assert cand.verify(tok_k1)[0] == 401
+E           assert 200 == 401
+
+test_outputs.py:907: AssertionError
+_______________ test_37_metrics_counts_external_verify_requests ________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acacfc590>, 'up_state': <test_outputs._UpstreamState object at ...acfd760>, 'up_url': 'http://127.0.0.1:34183', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acacfda30>, ...}
+
+    def test_37_metrics_counts_external_verify_requests(env_stack) -> None:
+        before = env_stack["cand"].metrics()
+        tok_ok = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        tok_bad = _make_jws({"alg": "none", "kid": "alpha-k1"}, _valid_claims(), sig_raw=b"")
+        assert env_stack["cand"].verify(tok_ok)[0] == 200
+>       assert env_stack["cand"].verify(tok_bad)[0] == 401
+E       assert 200 == 401
+
+test_outputs.py:928: AssertionError
+_________________ test_38_metrics_excludes_x_pilot_qa_requests _________________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acaed7800>, 'up_state': <test_outputs._UpstreamState object at ...acfd340>, 'up_url': 'http://127.0.0.1:35433', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acacfd4f0>, ...}
+
+    def test_38_metrics_excludes_x_pilot_qa_requests(env_stack) -> None:
+        before = env_stack["cand"].metrics()
+        tok_ok = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        tok_bad = _make_jws({"alg": "none", "kid": "alpha-k1"}, _valid_claims(), sig_raw=b"")
+    
+        assert env_stack["cand"].verify(tok_ok, headers={"X-Pilot-QA": "1"})[0] == 200
+>       assert env_stack["cand"].verify(tok_bad, headers={"x-pilot-qa": " 1 "})[0] == 401
+E       assert 200 == 401
+
+test_outputs.py:942: AssertionError
+_______________ test_39_metrics_tracks_jwks_refreshes_and_errors _______________
+
+env_stack = {'cand': <test_outputs._CandidateServer object at 0x7f5acaed6120>, 'up_state': <test_outputs._UpstreamState object at ...aed4980>, 'up_url': 'http://127.0.0.1:44117', 'atk_state': <test_outputs._UpstreamState object at 0x7f5acaed51c0>, ...}
+
+    def test_39_metrics_tracks_jwks_refreshes_and_errors(env_stack) -> None:
+        tok_ok = _make_jws({"alg": "EdDSA", "kid": "alpha-k1"}, _valid_claims(), SEED_ALPHA_1)
+        assert env_stack["cand"].verify(tok_ok)[0] == 200
+        m1 = env_stack["cand"].metrics()
+        assert m1["jwks_refreshes"] >= 1
+    
+        env_stack["up_state"].set_raw("/alpha/jwks.json", b"err", status=500)
+        time.sleep(0.3)
+        tok_miss = _make_jws({"alg": "EdDSA", "kid": "alpha-miss-err"}, _valid_claims(), SEED_ALPHA_2)
+        assert env_stack["cand"].verify(tok_miss)[0] == 401
+        m2 = env_stack["cand"].metrics()
+>       assert m2["jwks_refresh_errors"] >= m1["jwks_refresh_errors"] + 1
+E       assert 0 >= (0 + 1)
+
+test_outputs.py:961: AssertionError
+-------------- generated xml file: /tmp/tmp.BohiURgOpy/report.xml --------------
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_02_alg_none_lowercase_rejected - assert (200 == ...
+FAILED test_outputs.py::test_03_alg_none_mixed_case_rejected - AssertionError...
+FAILED test_outputs.py::test_04_missing_alg_rejected - assert (200 == 401)
+FAILED test_outputs.py::test_05_hs256_public_key_hmac_confusion_rejected - as...
+FAILED test_outputs.py::test_07_embedded_jwk_header_injection_rejected - asse...
+FAILED test_outputs.py::test_08_jku_and_x5u_header_injection_rejected_without_fetch
+FAILED test_outputs.py::test_09_unknown_crit_header_rejected - assert (200 ==...
+FAILED test_outputs.py::test_10_malleable_signature_s_ge_L_and_padded_b64_rejected
+FAILED test_outputs.py::test_11_missing_kid_rejected_no_first_key_fallback - ...
+FAILED test_outputs.py::test_12_unknown_kid_rejected_no_first_key_fallback - ...
+FAILED test_outputs.py::test_13_cross_issuer_same_kid_strictly_isolated - ass...
+FAILED test_outputs.py::test_14_cross_issuer_key_borrowing_rejected - assert ...
+FAILED test_outputs.py::test_15_kid_whitespace_padding_rejected - assert (200...
+FAILED test_outputs.py::test_16_kid_path_traversal_rejected - assert (200 == ...
+FAILED test_outputs.py::test_17_kid_unicode_homoglyph_and_zero_width_rejected
+FAILED test_outputs.py::test_18_unallowlisted_issuer_rejected_no_ssrf - asser...
+FAILED test_outputs.py::test_19_audience_enforcement_string_and_list - assert...
+FAILED test_outputs.py::test_20_exp_nbf_iat_and_required_claims_enforced - as...
+FAILED test_outputs.py::test_21_revoked_and_expired_jwk_rejected - assert 200...
+FAILED test_outputs.py::test_22_non_okp_or_wrong_use_jwk_ignored - assert 200...
+FAILED test_outputs.py::test_26_rotation_new_kid_triggers_refresh_and_succeeds
+FAILED test_outputs.py::test_27_rotation_evicts_removed_old_kid_immediately
+FAILED test_outputs.py::test_34_concurrent_rotation_single_flight - assert False
+FAILED test_outputs.py::test_35_ttl_expiry_picks_up_revocation_without_new_kid
+FAILED test_outputs.py::test_37_metrics_counts_external_verify_requests - ass...
+FAILED test_outputs.py::test_38_metrics_excludes_x_pilot_qa_requests - assert...
+FAILED test_outputs.py::test_39_metrics_tracks_jwks_refreshes_and_errors - as...
+======================== 27 failed, 12 passed in 36.10s ========================
+
+REWARD=0.0

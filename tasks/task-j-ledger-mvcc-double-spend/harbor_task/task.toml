@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/ledger-mvcc-double-spend-debug"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-file Python stdlib multi-rail payment settlement service (Stripe USD 2dp, Base USDC 6dp, Tempo OUSD 6dp) with 4 coupled production defects: concurrent idempotency-key race and MVCC double-spend, silent 6dp vs 2dp currency-unit conflation and cross-rail balance blending, HTTP 200 partial-commit failures on batch settlements, and X-Pilot-QA metrics counter leakage. Sequential smoke tests pass out of the box."
+tags = ["mvcc", "concurrency", "idempotency", "ledger", "multi-rail", "usdc", "stripe", "security", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

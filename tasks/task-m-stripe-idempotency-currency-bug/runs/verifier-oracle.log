@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+rootdir: /tmp/tmp.qQNMVeFQZE
+configfile: ../../dev/null
+collecting ... collected 39 items
+
+test_outputs.py::test_healthz_endpoint PASSED                            [  2%]
+test_outputs.py::test_billing_info_separates_usdc_and_stripe_fallback PASSED [  5%]
+test_outputs.py::test_paid_report_402_has_x402_v2_bazaar_v1_and_stripe_fallback PASSED [  7%]
+test_outputs.py::test_jpy_zero_decimal_no_100x_undercredit PASSED        [ 10%]
+test_outputs.py::test_jpy_single_yen_precision PASSED                    [ 12%]
+test_outputs.py::test_usd_two_decimal_exact_accounting PASSED            [ 15%]
+test_outputs.py::test_usdc_six_decimal_exact_accounting PASSED           [ 17%]
+test_outputs.py::test_usdc_large_integer_no_float64_precision_loss PASSED [ 20%]
+test_outputs.py::test_multi_currency_balances_strictly_isolated_per_account PASSED [ 23%]
+test_outputs.py::test_unsupported_currency_rejected_422[EUR] PASSED      [ 25%]
+test_outputs.py::test_unsupported_currency_rejected_422[GBP] PASSED      [ 28%]
+test_outputs.py::test_unsupported_currency_rejected_422[] PASSED         [ 30%]
+test_outputs.py::test_unsupported_currency_rejected_422[None] PASSED     [ 33%]
+test_outputs.py::test_unsupported_currency_rejected_422[123] PASSED      [ 35%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[0] PASSED        [ 38%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[-100] PASSED     [ 41%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[12.5] PASSED     [ 43%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[1000] PASSED     [ 46%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[True] PASSED     [ 48%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[False] PASSED    [ 51%]
+test_outputs.py::test_invalid_amount_minor_rejected_422[None] PASSED     [ 53%]
+test_outputs.py::test_unsupported_event_type_rejected_422 PASSED         [ 56%]
+test_outputs.py::test_usdc_wrong_pay_to_rejected_422 PASSED              [ 58%]
+test_outputs.py::test_usdc_wrong_token_contract_rejected_422 PASSED      [ 61%]
+test_outputs.py::test_usdc_wrong_network_rejected_422 PASSED             [ 64%]
+test_outputs.py::test_concurrent_duplicate_webhooks_single_credit_only PASSED [ 66%]
+test_outputs.py::test_same_event_id_different_amount_returns_409_conflict PASSED [ 69%]
+test_outputs.py::test_same_event_id_different_currency_returns_409_conflict PASSED [ 71%]
+test_outputs.py::test_same_idempotency_key_different_account_returns_409_conflict PASSED [ 74%]
+test_outputs.py::test_failed_validation_does_not_poison_idempotency_key PASSED [ 76%]
+test_outputs.py::test_partial_refunds_and_over_refund_rejection_422 PASSED [ 79%]
+test_outputs.py::test_concurrent_refunds_cannot_over_refund PASSED       [ 82%]
+test_outputs.py::test_refund_unknown_charge_404_and_mismatches_422 PASSED [ 84%]
+test_outputs.py::test_missing_signature_rejected_401 PASSED              [ 87%]
+test_outputs.py::test_wrong_hmac_signature_rejected_401 PASSED           [ 89%]
+test_outputs.py::test_malformed_signature_header_rejected_401 PASSED     [ 92%]
+test_outputs.py::test_expired_and_future_signature_timestamps_rejected_401 PASSED [ 94%]
+test_outputs.py::test_metrics_exclude_x_pilot_qa_requests PASSED         [ 97%]
+test_outputs.py::test_sqlite_persistence_across_worker_restart PASSED    [100%]
+
+-------------- generated xml file: /tmp/tmp.qQNMVeFQZE/report.xml --------------
+============================== 39 passed in 5.53s ==============================
+REWARD=1.0

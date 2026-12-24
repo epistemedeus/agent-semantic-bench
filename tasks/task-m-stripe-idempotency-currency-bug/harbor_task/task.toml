@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/stripe-idempotency-currency-bug-debug"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "security-debugging"
+difficulty = "hard"
+difficulty_explanation = "Multi-file Python stdlib + SQLite multi-currency billing webhook worker (Stripe JPY 0dp, Stripe USD 2dp, Base USDC 6dp) with coupled production defects: universal /100.0 float division causing 100x JPY under-credit and USDC precision corruption, single blended balance table mixing currencies, non-atomic webhook idempotency race and payload conflict HTTP 200 fallback, unchecked over-refunds and USDC pay_to/contract spoofing, disabled HMAC-SHA256 webhook signature and replay-window verification, and X-Pilot-QA metrics leakage. Sequential USD smoke tests pass out of the box."
+tags = ["stripe", "jpy", "usd", "usdc", "x402", "webhooks", "hmac", "idempotency", "sqlite", "currency", "security", "debugging", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

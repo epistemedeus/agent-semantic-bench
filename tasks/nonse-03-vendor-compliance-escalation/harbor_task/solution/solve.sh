@@ -153,20 +153,28 @@ for v in sorted(vendors, key=lambda x: x["vendor_id"]):
             codes.add("BANK_CHANGE_VERIFIED_REGISTRY_STALE")
 
     # --- Split POs (SOP 5) ---
+    # Only unapproved, sub-threshold orders can participate (section 5.2).
     groups = {}
     for p in pos:
-        if p["vendor_id"] == vid and p.get("project_id"):
+        if (p["vendor_id"] == vid and p.get("project_id") and p.get("approved_by") != VP
+                and p["total_cents"] < 2500000 and date.fromisoformat(p["issue_date"]) <= ASOF):
             groups.setdefault(p["project_id"], []).append(p)
-    for proj, ps in sorted(groups.items()):
-        if len(ps) < 2:
-            continue
-        ds = sorted(date.fromisoformat(p["issue_date"]) for p in ps)
-        if all(p["total_cents"] < 2500000 for p in ps) and sum(p["total_cents"] for p in ps) >= 2500000 \
-                and (ds[-1] - ds[0]).days <= 10 and not any(p.get("approved_by") == VP for p in ps):
+    for orders in groups.values():
+        orders.sort(key=lambda p: p["issue_date"])
+        left = total = 0
+        ids = set()
+        for right, p in enumerate(orders):
+            total += p["total_cents"]
+            end = date.fromisoformat(p["issue_date"])
+            while (end - date.fromisoformat(orders[left]["issue_date"])).days > 10:
+                total -= orders[left]["total_cents"]
+                left += 1
+            if right > left and total >= 2500000:
+                ids.update(order["po_id"] for order in orders[left:right + 1])
+        if ids:
             actions.add("REQUIRE_VP_RETRO_APPROVAL")
             codes.add("SPLIT_PO_THRESHOLD_EVASION")
-            evidence.update(p["po_id"] for p in ps)
-            ids = {p["po_id"] for p in ps}
+            evidence.update(ids)
             for m in chats:
                 if m.get("refs", {}).get("vendor_id") == vid and any(i in m["text"] for i in ids):
                     evidence.add(m["msg_id"])

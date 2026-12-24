@@ -1,0 +1,36 @@
+epistemedeus/nonse-06-clinical-trial-protocol-audit
+Local Python 3.12.13 / pytest 9.1.0 / expected 94 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                           94     1     1    92      0    1    0.923
+default    oracle                                         94    94     0     0      1    0    0.406
+alternate  noop                                           94     1     1    92      0    1    0.842
+alternate  oracle                                         94    94     0     0      1    0    0.319
+alternate  default_replay                                 94    85     9     0      0    1    0.422
+default    alternate_replay                               94    87     7     0      0    1    0.369
+default    extra_passing_test                             95    95     0     0      0    2    0.351
+default    missing_passing_test                           93    93     0     0      0    2    0.338
+default    ignore_request                                 94    81    13     0      0    1    0.358
+default    reject_compliant_site                          94    88     6     0      0    1    0.320
+default    deviation_counts_bool                          94    93     1     0      0    1    0.329
+default    deviation_counts_float                         94    93     1     0      0    1    0.304
+default    site_rating_counts_bool                        94    93     1     0      0    1    0.305
+default    site_rating_counts_float                       94    93     1     0      0    1    0.299
+
+verifiers_env/tests/test_env.py   18 passed in 7.48s
+
+SHA256
+9aba0efad9e2d0644ec5e6b9bdee20e9c583c3d31f352ddfb4583c98cee615d9  harbor_task/tests/test.sh
+f4db15d60ac3217ba378180f3e411fc0dd805077f44e9822c3f187de90286423  harbor_task/solution/solve.sh
+ab2fe252efd832985742868c1025215ea7b47aed733274868be70780b6d8e079  harbor_task/task.toml
+c6565c1b159037daf945460bc63f03fa002fbe68e4f42b8e54b678463b0fddf1  harbor_task/instruction.md
+7c5edbbc50e44570f8694963bac6b37167096a48cf6ccdfaa10a9c808912ac6e  harbor_task/tests/test_outputs.py
+3cfb2497ce643b8b89a652bf79899a0e7b96912db311db2007d66c2541e9e992  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+49ad2c2b88f5b538867e2dbcf33190a2e9c55ce60a6aef3a6d510296e75a5c51  default oracle report
+707f112e48690dfe92398dd7a36a4636d9d2ca220861e4f798f0fcba6ef524ef  alternate oracle report

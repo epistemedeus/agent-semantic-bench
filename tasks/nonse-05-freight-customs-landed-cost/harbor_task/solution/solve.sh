@@ -14,7 +14,7 @@ python3 -I - <<'PY'
 import json
 import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_EVEN
 
 APP = os.environ["APP_DIR"]
@@ -134,13 +134,19 @@ for s in shipments:
     demurrage = 0
     if s["transport_mode"] == "OCEAN":
         held = (dt(s["gate_out_date"]) - dt(s["port_discharge_date"])).days
-        notice = any(refs(e, sid) and e.get("type") == "CONGESTION_NOTICE" for e in emails)
-        rescinded = any(refs(e, sid) and e.get("type") == "CONGESTION_RESCINDED" for e in emails)
-        ext = 3 if notice and not rescinded else 0
+        notices = [datetime.fromisoformat(e["timestamp"]) for e in emails
+                   if refs(e, sid) and e["type"] == "CONGESTION_NOTICE"
+                   and "extended by 3 days" in e["body"].lower()]
+        rescissions = [datetime.fromisoformat(e["timestamp"]) for e in emails
+                       if refs(e, sid) and e["type"] == "CONGESTION_RESCINDED"]
+        ext = 3 if notices and (not rescissions or max(notices) >= max(rescissions)) else 0
         demurrage = max(0, held - s["free_time_days"] - ext) * s["container_count"] * DEM_RATE
 
     # Section 10 exam fee
-    exam = EXAM_FEE if any(refs(e, sid) and e.get("type") == "CBP_EXAM" for e in emails) else 0
+    completed = any(refs(e, sid) and e["type"] == "CBP_EXAM"
+                    and "exam completed for " + sid.lower() in e["body"].lower()
+                    for e in emails)
+    exam = EXAM_FEE if completed else 0
 
     # billed
     lines = []

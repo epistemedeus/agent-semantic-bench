@@ -9,19 +9,19 @@ authors = [{ name = "Lucian Constantinescu" }]
 category = "non-se-agentic-work"
 difficulty = "hard"
 target = "HUD DataVendor Rank #2 ($150,000 USD ceiling)"
-difficulty_explanation = "Q4 vendor compliance audit as of 2026-11-05 over 27 synthetic vendors of Meridian Industrial Supply Co. Correct dispositions require cross-referencing vendor_registry.jsonl with emails.jsonl (renewed COI attachments, lookalike-domain bank-change requests), chat_messages.jsonl (out-of-band callback verification in #vendor-compliance and #ap-ops, split-PO admission in #exec-finance), purchase_orders.jsonl (same-project split POs within 10 calendar days), and vendor_compliance_sop.md (spend-tiered COI minimums, 15-day COI grace, W-8BEN-E three-year expiry and 30 percent withholding, action precedence and routing matrix). A registry-only review misclassifies five of the eight planted vendors."
+difficulty_explanation = "Q4 vendor compliance audit as of 2026-11-05 over 27 synthetic vendors of Meridian Industrial Supply Co. Correct dispositions require cross-referencing vendor_registry.jsonl with emails.jsonl (renewed COI attachments, lookalike-domain bank-change requests), chat_messages.jsonl (out-of-band callback verification in #vendor-compliance and #ap-ops, split-PO admission in #exec-finance), purchase_orders.jsonl (same-project split POs within 10 calendar days), and vendor_compliance_sop.md (spend-tiered COI minimums, 15-day COI grace, W-8BEN-E three-year expiry and 30 percent withholding, action precedence and routing matrix). The review includes overlapping procurement windows and controls for approval, dates and amount."
 tags = ["non-se", "agentic-work", "vendor-compliance", "procurement-risk", "bec", "coi", "w-8ben-e", "split-po", "harbor", "rl-verifier"]
 
 [verifier]
-timeout_sec = 300.0
 environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 300.0
 
 [agent]
 timeout_sec = 1800.0
 
 [environment]
-network_mode = "allowlist"
-allowed_hosts = []
+network_mode = "no-network"
 cpus = 2
 memory_mb = 2048
 storage_mb = 4096

@@ -1,0 +1,34 @@
+epistemedeus/nonse-04-asc606-deferred-revenue
+Local Python 3.12.13 / pytest 9.1.0 / expected 36 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                           36     1     1    34      0    1    0.385
+default    oracle                                         36    36     0     0      1    0    0.276
+alternate  noop                                           36     1     1    34      0    1    0.421
+alternate  oracle                                         36    36     0     0      1    0    0.279
+alternate  default_replay                                 36    31     5     0      0    1    0.299
+default    alternate_replay                               36    31     5     0      0    1    0.334
+default    extra_passing_test                             37    37     0     0      0    2    0.347
+default    missing_passing_test                           35    35     0     0      0    2    0.367
+default    id_instead_of_type                             36    31     5     0      0    1    0.305
+default    lose_residual                                  36    31     5     0      0    1    0.305
+default    ignore_signer                                  36    30     6     0      0    1    0.315
+default    repeat_consideration                           36    31     5     0      0    1    0.338
+
+verifiers_env/tests/test_env.py   16 passed in 4.67s
+
+SHA256
+7da93f5b981032c3e8a7dfda0a095f0254103c479d1a1557b14dc60ebab1c554  harbor_task/tests/test.sh
+714147ac9590cfde679da8b91d216b9bea9349039e72c5c7d6014be0e99a285b  harbor_task/solution/solve.sh
+544e0fd9808b6bd0b8cd9a1c6c9d287bece030878101e0d21ba62f47ff01daf9  harbor_task/task.toml
+2612d78b3dde3fffb5ac89415acced959d8bcde019f1ce7cd96da413df6aaf19  harbor_task/instruction.md
+89fbd3e206b8992d5783cb0de37312e52e5ab6e64d7e3d4d7dd6ea401db94268  harbor_task/tests/test_outputs.py
+d0802c1fd7d5225dde2ac153c69dedad3efd745e5ece83ede101581787914436  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+b516870ea348d2beb996f7b586cb2e22a5560dc3de79cb54e00531ac05f25f9a  default oracle report
+d28c4959e55a2ead03b93bbc6b2ac96bd7575264a04d733edbad85978bae44c3  alternate oracle report

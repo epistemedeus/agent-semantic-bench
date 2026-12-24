@@ -203,3 +203,16 @@ def test_wrong_credit_total_scores_zero(tmp_path: Path) -> None:
     res = env.score(work)
     assert res.reward == 0.0
     assert not res.passed
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env, task = _task()
+    work = _starter(tmp_path, task)
+    _solve(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _solve(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

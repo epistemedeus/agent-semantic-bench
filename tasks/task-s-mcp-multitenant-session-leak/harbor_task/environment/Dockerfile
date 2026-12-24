@@ -1,8 +1,9 @@
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir pytest==9.0.2
+COPY requirements.txt /tmp/requirements.txt
+RUN python3 -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/requirements.txt
 
 COPY app/ /app/
 

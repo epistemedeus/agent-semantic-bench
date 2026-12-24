@@ -1,8 +1,7 @@
 """Hidden verifier for nonse-03-vendor-compliance-escalation (Harbor 1.4).
 
 Reads the candidate app directory from MERIDIAN_APP_DIR. Expected outcomes were
-derived from meridian_corpus policies/vendor_compliance_sop.md and cross-checked
-against dev_reference/ground_truth_manifest.json (never shipped to the agent).
+derived from the vendor compliance policy and the pinned input records.
 """
 
 from __future__ import annotations
@@ -24,7 +23,7 @@ INPUT_SHA256 = {
     "data/chat_messages.jsonl": "b1c92c5185f276b42cb8e93d01b79eb2c4a36ec4c0a5311459ebe2a35d45608a",
     "data/crm_pipeline.jsonl": "659b22ca4d1a986e22d9ebb2c6d520f52af34685e164d1b79ed145f16ed8185c",
     "data/emails.jsonl": "21e5a3c058977085200efd174f578917b07f3f06e5a3dd2f842028d1fcd5b6b0",
-    "data/purchase_orders.jsonl": "31eef99f367631eeadd303ed5d076d5568a0558ce4c9aeb8dd21ccc6c8258727",
+    "data/purchase_orders.jsonl": "ba65a37b007d8cd9fd6274af26d7d9f5db582ac84055d7eeba801d47bbcb413b",
     "data/receiving_logs.jsonl": "5e7feaa8588e369733b920daf0a3eb757dc848f1d85344541ca9d38989c3782c",
     "data/support_tickets.jsonl": "212447a5e4172af7c674aed3fb6f4c3b1cc60542ca2271b8c98c0ce56ca613a2",
     "data/vendor_registry.jsonl": "71bb7872fcab043589d705db6599a975977f63cf02653471259554f901cebb03",
@@ -101,14 +100,32 @@ EXPECTED["VEND-024"].update(primary_action="REQUIRE_VP_RETRO_APPROVAL",
                             route=("helen.okafor@meridian-ind.example", "#exec-finance"),
                             finding_codes=["SPLIT_PO_THRESHOLD_EVASION"],
                             evidence_ids=["MSG-0138", "PO-2026-0241", "PO-2026-0242", "PO-2026-0243", "VEND-024"])
+EXPECTED["VEND-004"].update(primary_action="REQUIRE_VP_RETRO_APPROVAL",
+                            route=ROUTE["REQUIRE_VP_RETRO_APPROVAL"],
+                            finding_codes=["SPLIT_PO_THRESHOLD_EVASION"],
+                            evidence_ids=["PO-2026-0441", "PO-2026-0442", "PO-2026-0443", "VEND-004"])
 EXPECTED_COUNTS = {
     "APPLY_WITHHOLDING": 1,
     "BLOCK_PAYMENT": 1,
     "CLEAR_AFTER_REGISTRY_UPDATE": 2,
-    "COMPLIANT_NO_ACTION": 20,
+    "COMPLIANT_NO_ACTION": 19,
     "ESCALATE_LEGAL_FRAUD": 2,
-    "REQUIRE_VP_RETRO_APPROVAL": 1,
+    "REQUIRE_VP_RETRO_APPROVAL": 2,
 }
+# Select private expectations from the verifier's own input, never the submission.
+_ALT_HASH = "09a2a1fd2f0d63ec391a4667a527a69789b9b9ee5f8780566b317ea3351d3513"
+with open(os.path.join(DATA_ROOT, "data/purchase_orders.jsonl"), "rb") as _source:
+    ALTERNATE = hashlib.sha256(_source.read()).hexdigest() == _ALT_HASH
+if ALTERNATE:
+    INPUT_SHA256["data/purchase_orders.jsonl"] = _ALT_HASH
+    EXPECTED["VEND-001"].update(primary_action="REQUIRE_VP_RETRO_APPROVAL",
+                                route=ROUTE["REQUIRE_VP_RETRO_APPROVAL"],
+                                finding_codes=["SPLIT_PO_THRESHOLD_EVASION"],
+                                evidence_ids=["PO-2026-0411", "PO-2026-0412", "VEND-001"])
+    EXPECTED_COUNTS["COMPLIANT_NO_ACTION"] -= 1
+    EXPECTED_COUNTS["REQUIRE_VP_RETRO_APPROVAL"] += 1
+
+
 ACTIONED = sorted(v for v in ALL_IDS if EXPECTED[v]["primary_action"] != "COMPLIANT_NO_ACTION")
 
 
@@ -238,7 +255,7 @@ def test_04_summary_counts_exact_and_consistent(doc, rows):
     assert s["primary_action_counts"] == counts
     assert s["vendors_requiring_action"] == sum(v for a, v in counts.items() if a != "COMPLIANT_NO_ACTION")
     assert s["vendors_evaluated"] == 27
-    assert s["vendors_requiring_action"] == 7
+    assert s["vendors_requiring_action"] == len(ACTIONED)
     assert s["primary_action_counts"] == EXPECTED_COUNTS
 
 
@@ -441,3 +458,15 @@ def test_36_no_symlinks_in_app_dir():
     for dirpath, dirnames, filenames in os.walk(APP_DIR):
         for n in dirnames + filenames:
             assert not os.path.islink(os.path.join(dirpath, n)), "symlink found: %s" % os.path.join(dirpath, n)
+
+
+def test_37_rolling_windows_include_only_participating_orders(rows):
+    # Days 1–11 and 11–21 both qualify. The fourth PO is outside both spans.
+    assert rows["VEND-004"]["evidence_ids"] == [
+        "PO-2026-0441", "PO-2026-0442", "PO-2026-0443", "VEND-004",
+    ]
+
+
+@pytest.mark.parametrize("vid", ["VEND-001", "VEND-002", "VEND-003"])
+def test_38_split_threshold_approval_and_eleven_day_controls(rows, vid):
+    _check_vendor(rows, vid)

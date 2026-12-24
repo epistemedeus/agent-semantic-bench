@@ -66,7 +66,7 @@ An array with exactly one object per cost center, in the order `CC-CORE`, `CC-ML
 
 ### `invoice_adjustments`
 
-An array of invoice disputes and credits due, sorted by `adjustment_id` ascending. Assign IDs `ADJ-01`, `ADJ-02`, ... in this order: AWS adjustments first, then GCP adjustments. Each object has exactly these keys:
+An array of invoice disputes and credits due, sorted by `adjustment_id` ascending. Assign IDs `ADJ-01`, `ADJ-02`, ... in provider order (AWS then GCP), with duplicate charges before EDP discrepancies within AWS. Each object has exactly these keys:
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -97,7 +97,11 @@ An object with exactly these keys, all integers:
 
 ### Evidence identifiers
 
-Each `evidence_ids` entry must be an identifier that exists in the records: a `commitment_id`, `usage_id`, `invoice_line_id`, `email_id`, `message_id`, or the SOP document ID `FIN-CLOUD-RECON-2026-11`. Cite the commitment itself and the SOP document ID, and cite the emails, chat messages, or invoice lines that determine the result (for example a confirmed exchange, a tenancy or operating system restriction, a chargeback rule, a duplicate charge, or a credit memo).
+Use sorted, unique identifiers for each row. Cite only the records specified below. Usage rows are calculation inputs and are omitted from the evidence lists.
+
+- For a commitment cite its ID and the SOP document ID. For shared commitments include the Controller’s sharing-priority email. Include the TAM confirmation for an exchange and the analyst’s relevant answer for zonal size restrictions, the Windows RI, and the regional RI affected by dedicated tenancy. The corresponding chat question or exchange confirmation is optional.
+- For a cost center cite the SOP, sharing-priority and EDP renewal emails, its Marketplace lines, and the TAM confirmation if it owns the exchanged RI. Related tenancy, Windows or exchange chat for that cost center is optional.
+- For a duplicate cite both lines and the support dispute email. For an EDP discrepancy cite the EDP credit line and renewal email. The first-party lines and support dispute email may also be cited. For the missing SLA credit cite the credit memo email and invoice credit line.
 
 ## Evaluation
 

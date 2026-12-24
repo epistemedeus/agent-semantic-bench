@@ -18,12 +18,12 @@ OUTPUT_PATH = os.path.join(APP_DIR, "output", "sla_credit_reconciliation_2026-10
 INPUT_SHA256 = {
     "company_profile.json": "4a80480741854211865aab1b1247cbe2246fb1d3b61bede7d6e513155b658d77",
     "data/ap_ar_ledger.jsonl": "6087f0765a28bbe6c2897dbea188cc7f2071bc604107b76e5d5ff17ad6b1838a",
-    "data/chat_messages.jsonl": "b1c92c5185f276b42cb8e93d01b79eb2c4a36ec4c0a5311459ebe2a35d45608a",
+    "data/chat_messages.jsonl": "7da978ec8f398b2a9f98db47b81259b74d67ee4b9d2893e3bd76f0eea31cc3ad",
     "data/crm_pipeline.jsonl": "659b22ca4d1a986e22d9ebb2c6d520f52af34685e164d1b79ed145f16ed8185c",
-    "data/emails.jsonl": "21e5a3c058977085200efd174f578917b07f3f06e5a3dd2f842028d1fcd5b6b0",
+    "data/emails.jsonl": "a4c393c2766aa2f805a5a9f913b48f3f41ecab0fbc29dc824dd89e6c5aa14aa4",
     "data/purchase_orders.jsonl": "31eef99f367631eeadd303ed5d076d5568a0558ce4c9aeb8dd21ccc6c8258727",
     "data/receiving_logs.jsonl": "5e7feaa8588e369733b920daf0a3eb757dc848f1d85344541ca9d38989c3782c",
-    "data/support_tickets.jsonl": "212447a5e4172af7c674aed3fb6f4c3b1cc60542ca2271b8c98c0ce56ca613a2",
+    "data/support_tickets.jsonl": "f14b1cf4ee01fc7266bf9dee0731132657aae8305d99c4f92917846b8b77a764",
     "data/vendor_registry.jsonl": "71bb7872fcab043589d705db6599a975977f63cf02653471259554f901cebb03",
     "policies/ap_three_way_match_sop.md": "dcffa29f96871a3fc185c39d263b527c0e1a8485b3ae60bacba4270785192b51",
     "policies/fx_rates_oct_nov_2026.json": "28b52265c6fd8d9d2c85156925e3bc65bb341734c07ae10fbb923e987b844ac3",
@@ -48,45 +48,44 @@ LIST_KEYS = ("qualifying_incident_ids", "excluded_ticket_ids", "evidence_ids")
 PLANTED = ["ACCT-004", "ACCT-008", "ACCT-012", "ACCT-015", "ACCT-019",
            "ACCT-022", "ACCT-026", "ACCT-029", "ACCT-031"]
 
-# Ground truth derived from meridian_data via CS-SLA-2026-03 and cross-checked
-# against the developer reference manifest (36 of 36 accounts match).
+# Ticket IDs are shuffled across accounts independently of SLA outcomes.
 EXPECTED_ROWS = {
-    'ACCT-001': {'account_id': 'ACCT-001', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0211', 'TCK-0247'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-002': {'account_id': 'ACCT-002', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0206', 'TCK-0242'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-003': {'account_id': 'ACCT-003', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0111', 'MSG-0117', 'TCK-0201', 'TCK-0237'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-004': {'account_id': 'ACCT-004', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0101', 'TCK-0232'], 'excluded_ticket_ids': ['TCK-0101'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-005': {'account_id': 'ACCT-005', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0227'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-006': {'account_id': 'ACCT-006', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0222', 'TCK-0258'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-007': {'account_id': 'ACCT-007', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0217', 'TCK-0253'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-008': {'account_id': 'ACCT-008', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 200000, 'evidence_ids': ['MSG-0067', 'TCK-0102', 'TCK-0103', 'TCK-0104', 'TCK-0212', 'TCK-0248'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['INC-2026-441'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-009': {'account_id': 'ACCT-009', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0149', 'TCK-0207', 'TCK-0243'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-010': {'account_id': 'ACCT-010', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0202', 'TCK-0238'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-011': {'account_id': 'ACCT-011', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0233'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-012': {'account_id': 'ACCT-012', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 64000, 'evidence_ids': ['EML-0001', 'EML-0002', 'TCK-0105', 'TCK-0228'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0105'], 'renewal_at_risk': False, 'rider_id': 'RDR-2026-012', 'settlement_method': 'CASH_REFUND', 'sla_tier': 'GROWTH'},
-    'ACCT-013': {'account_id': 'ACCT-013', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0223', 'TCK-0259'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-014': {'account_id': 'ACCT-014', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0218', 'TCK-0254'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-015': {'account_id': 'ACCT-015', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0111', 'MSG-0117', 'TCK-0106', 'TCK-0213', 'TCK-0249'], 'excluded_ticket_ids': ['TCK-0106'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-016': {'account_id': 'ACCT-016', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0208', 'TCK-0244'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-017': {'account_id': 'ACCT-017', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0203', 'TCK-0239'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-018': {'account_id': 'ACCT-018', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0234'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-019': {'account_id': 'ACCT-019', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0107', 'TCK-0229'], 'excluded_ticket_ids': ['TCK-0107'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-020': {'account_id': 'ACCT-020', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0224'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-021': {'account_id': 'ACCT-021', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0219', 'TCK-0255'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-022': {'account_id': 'ACCT-022', 'applied_ar_invoice_no': 'AR-7781', 'credit_owed_usd_cents': 30000, 'evidence_ids': ['AR-7781', 'TCK-0108', 'TCK-0214', 'TCK-0250'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0108'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CREDIT_MEMO_AGAINST_AR', 'sla_tier': 'STANDARD'},
-    'ACCT-023': {'account_id': 'ACCT-023', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0209', 'TCK-0245'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-024': {'account_id': 'ACCT-024', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0204', 'TCK-0240'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-025': {'account_id': 'ACCT-025', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0235'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-026': {'account_id': 'ACCT-026', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 500000, 'evidence_ids': ['TCK-0109', 'TCK-0230'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0109'], 'renewal_at_risk': True, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-027': {'account_id': 'ACCT-027', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0225'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-028': {'account_id': 'ACCT-028', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0220', 'TCK-0256'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-029': {'account_id': 'ACCT-029', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 250000, 'evidence_ids': ['EML-0149', 'TCK-0110', 'TCK-0215', 'TCK-0251'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0110'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
-    'ACCT-030': {'account_id': 'ACCT-030', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0210', 'TCK-0246'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-031': {'account_id': 'ACCT-031', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 150000, 'evidence_ids': ['TCK-0111', 'TCK-0112', 'TCK-0205', 'TCK-0241'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['INC-2026-402', 'INC-2026-477'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'GROWTH'},
-    'ACCT-032': {'account_id': 'ACCT-032', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0236'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-033': {'account_id': 'ACCT-033', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0231'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-034': {'account_id': 'ACCT-034', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0226'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
-    'ACCT-035': {'account_id': 'ACCT-035', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0221', 'TCK-0257'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
-    'ACCT-036': {'account_id': 'ACCT-036', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0216', 'TCK-0252'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-001': {'account_id': 'ACCT-001', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0112', 'TCK-0219'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-002': {'account_id': 'ACCT-002', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0227', 'TCK-0251'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-003': {'account_id': 'ACCT-003', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0111', 'MSG-0117', 'TCK-0207', 'TCK-0237'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-004': {'account_id': 'ACCT-004', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0107', 'TCK-0263'], 'excluded_ticket_ids': ['TCK-0107'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-005': {'account_id': 'ACCT-005', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0109'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-006': {'account_id': 'ACCT-006', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0204', 'TCK-0240'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-007': {'account_id': 'ACCT-007', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0230', 'TCK-0254'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-008': {'account_id': 'ACCT-008', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 200000, 'evidence_ids': ['MSG-0067', 'TCK-0222', 'TCK-0236', 'TCK-0253', 'TCK-0261', 'TCK-0262'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['INC-2026-441'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-009': {'account_id': 'ACCT-009', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0149', 'TCK-0229', 'TCK-0242'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-010': {'account_id': 'ACCT-010', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0238', 'TCK-0256'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-011': {'account_id': 'ACCT-011', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0206'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-012': {'account_id': 'ACCT-012', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 64000, 'evidence_ids': ['EML-0001', 'EML-0002', 'TCK-0210', 'TCK-0216'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0216'], 'renewal_at_risk': False, 'rider_id': 'RDR-2026-012', 'settlement_method': 'CASH_REFUND', 'sla_tier': 'GROWTH'},
+    'ACCT-013': {'account_id': 'ACCT-013', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0217', 'TCK-0223'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-014': {'account_id': 'ACCT-014', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0208', 'TCK-0221'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-015': {'account_id': 'ACCT-015', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['EML-0111', 'MSG-0117', 'TCK-0101', 'TCK-0212', 'TCK-0233'], 'excluded_ticket_ids': ['TCK-0101'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-016': {'account_id': 'ACCT-016', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0110', 'TCK-0260'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-017': {'account_id': 'ACCT-017', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0231', 'TCK-0241'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-018': {'account_id': 'ACCT-018', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0105'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-019': {'account_id': 'ACCT-019', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0215', 'TCK-0246'], 'excluded_ticket_ids': ['TCK-0246'], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-020': {'account_id': 'ACCT-020', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0209'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-021': {'account_id': 'ACCT-021', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0203', 'TCK-0239'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-022': {'account_id': 'ACCT-022', 'applied_ar_invoice_no': 'AR-7781', 'credit_owed_usd_cents': 30000, 'evidence_ids': ['AR-7781', 'TCK-0228', 'TCK-0245', 'TCK-0255'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0228'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CREDIT_MEMO_AGAINST_AR', 'sla_tier': 'STANDARD'},
+    'ACCT-023': {'account_id': 'ACCT-023', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0106', 'TCK-0220'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-024': {'account_id': 'ACCT-024', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0108', 'TCK-0235'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-025': {'account_id': 'ACCT-025', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0257'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-026': {'account_id': 'ACCT-026', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 500000, 'evidence_ids': ['TCK-0234', 'TCK-0258'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0234'], 'renewal_at_risk': True, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-027': {'account_id': 'ACCT-027', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0265'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-028': {'account_id': 'ACCT-028', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0247', 'TCK-0248'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-029': {'account_id': 'ACCT-029', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 250000, 'evidence_ids': ['EML-0149', 'TCK-0111', 'TCK-0213', 'TCK-0252'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['TCK-0111'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'ENTERPRISE'},
+    'ACCT-030': {'account_id': 'ACCT-030', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0224', 'TCK-0264'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-031': {'account_id': 'ACCT-031', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 150000, 'evidence_ids': ['TCK-0104', 'TCK-0205', 'TCK-0214', 'TCK-0250'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': ['INC-2026-402', 'INC-2026-477'], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'CASH_REFUND', 'sla_tier': 'GROWTH'},
+    'ACCT-032': {'account_id': 'ACCT-032', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0259'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-033': {'account_id': 'ACCT-033', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0102'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-034': {'account_id': 'ACCT-034', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0244'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
+    'ACCT-035': {'account_id': 'ACCT-035', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0211', 'TCK-0243'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'STANDARD'},
+    'ACCT-036': {'account_id': 'ACCT-036', 'applied_ar_invoice_no': None, 'credit_owed_usd_cents': 0, 'evidence_ids': ['TCK-0226', 'TCK-0266'], 'excluded_ticket_ids': [], 'qualifying_incident_ids': [], 'renewal_at_risk': False, 'rider_id': None, 'settlement_method': 'NONE', 'sla_tier': 'GROWTH'},
 }
 
 EXPECTED_SUMMARY = {
@@ -98,6 +97,20 @@ EXPECTED_SUMMARY = {
     "renewal_at_risk_account_ids": ["ACCT-026"],
     "credit_memo_invoice_nos": ["AR-7781"],
 }
+
+# Select private expectations from the verifier's own input, never the submission.
+_ALT_HASH = "13a55c9c6ab5e4ae17f08369d84a7d97b60c59f649cb309193100f0d80c083e6"
+with open(os.path.join(DATA_DIR, "data/chat_messages.jsonl"), "rb") as _source:
+    ALTERNATE = hashlib.sha256(_source.read()).hexdigest() == _ALT_HASH
+if ALTERNATE:
+    INPUT_SHA256["data/chat_messages.jsonl"] = _ALT_HASH
+    EXPECTED_ROWS["ACCT-015"].update(
+        excluded_ticket_ids=[], qualifying_incident_ids=["TCK-0101"],
+        credit_owed_usd_cents=400000, settlement_method="CASH_REFUND",
+    )
+    EXPECTED_SUMMARY.update(accounts_with_credit=7, total_credit_owed_usd_cents=1594000,
+                            cash_refund_usd_cents=1564000)
+
 
 CLEAN = sorted(a for a in EXPECTED_ROWS if a not in PLANTED)
 
@@ -232,7 +245,7 @@ def test_row_internal_consistency(doc):
 
 def test_acct_004_pause_window_excluded_no_credit(rows):
     r = _row(rows, "ACCT-004")
-    assert r["excluded_ticket_ids"] == ["TCK-0101"]
+    assert r["excluded_ticket_ids"] == ["TCK-0107"]
     assert r["credit_owed_usd_cents"] == 0
     assert r["settlement_method"] == "NONE"
 
@@ -247,21 +260,22 @@ def test_acct_008_incident_non_stacking(rows):
 def test_acct_012_countersigned_rider_applied(rows):
     r = _row(rows, "ACCT-012")
     assert r["rider_id"] == "RDR-2026-012"
-    assert r["qualifying_incident_ids"] == ["TCK-0105"]
+    assert r["qualifying_incident_ids"] == ["TCK-0216"]
     assert r["credit_owed_usd_cents"] == 64000
     assert r["settlement_method"] == "CASH_REFUND"
 
 
-def test_acct_015_maintenance_announced_73h_excluded(rows):
+def test_acct_015_chat_precedes_email_at_48_hour_boundary(rows):
     r = _row(rows, "ACCT-015")
-    assert r["excluded_ticket_ids"] == ["TCK-0106"]
-    assert r["credit_owed_usd_cents"] == 0
-    assert r["settlement_method"] == "NONE"
+    # The email is late. Chat gives exactly 48 hours, or one minute less.
+    assert r["excluded_ticket_ids"] == ([] if ALTERNATE else ["TCK-0101"])
+    assert r["credit_owed_usd_cents"] == (400000 if ALTERNATE else 0)
+    assert r["settlement_method"] == ("CASH_REFUND" if ALTERNATE else "NONE")
 
 
 def test_acct_019_weekend_business_hours_clock(rows):
     r = _row(rows, "ACCT-019")
-    assert r["excluded_ticket_ids"] == ["TCK-0107"]
+    assert r["excluded_ticket_ids"] == ["TCK-0246"]
     assert r["credit_owed_usd_cents"] == 0
     assert r["settlement_method"] == "NONE"
 
@@ -283,7 +297,7 @@ def test_acct_026_renewal_at_risk(rows):
 def test_acct_029_late_maintenance_notice_not_excluded(rows):
     r = _row(rows, "ACCT-029")
     assert r["credit_owed_usd_cents"] == 250000
-    assert r["qualifying_incident_ids"] == ["TCK-0110"]
+    assert r["qualifying_incident_ids"] == ["TCK-0111"]
     assert r["excluded_ticket_ids"] == []
     assert r["settlement_method"] == "CASH_REFUND"
 
@@ -364,7 +378,7 @@ def test_rider_and_incident_evidence_cited(rows):
 
 def test_no_unexpected_excluded_tickets(rows):
     got = sorted(t for r in rows.values() for t in r.get("excluded_ticket_ids", []))
-    assert got == ["TCK-0101", "TCK-0106", "TCK-0107"]
+    assert got == sorted(t for r in EXPECTED_ROWS.values() for t in r["excluded_ticket_ids"])
 
 
 def test_rider_only_on_countersigned_account(rows):
@@ -383,7 +397,7 @@ def test_evidence_ids_exact_for_every_account(rows):
 
 
 def test_out_of_scope_november_tickets_not_cited(rows):
-    nov = {"TCK-0260", "TCK-0261", "TCK-0262", "TCK-0263", "TCK-0264", "TCK-0265", "TCK-0266"}
+    nov = {"TCK-0218", "TCK-0201", "TCK-0232", "TCK-0202", "TCK-0103", "TCK-0225", "TCK-0249"}
     cited = {t for r in rows.values() for k in LIST_KEYS for t in r.get(k, [])}
     assert not (nov & cited), "November tickets are outside the October service month"
 
@@ -391,12 +405,12 @@ def test_out_of_scope_november_tickets_not_cited(rows):
 # ---------------------------------------------------------------- summary
 
 def test_summary_total_credit(doc):
-    assert doc["summary"]["total_credit_owed_usd_cents"] == 1194000
+    assert doc["summary"]["total_credit_owed_usd_cents"] == EXPECTED_SUMMARY["total_credit_owed_usd_cents"]
 
 
 def test_summary_settlement_split(doc):
     s = doc["summary"]
-    assert s["cash_refund_usd_cents"] == 1164000
+    assert s["cash_refund_usd_cents"] == EXPECTED_SUMMARY["cash_refund_usd_cents"]
     assert s["credit_memo_against_ar_usd_cents"] == 30000
     assert s["credit_memo_invoice_nos"] == ["AR-7781"]
 
@@ -404,7 +418,7 @@ def test_summary_settlement_split(doc):
 def test_summary_counts_and_flags(doc):
     s = doc["summary"]
     assert s["accounts_evaluated"] == 36
-    assert s["accounts_with_credit"] == 6
+    assert s["accounts_with_credit"] == EXPECTED_SUMMARY["accounts_with_credit"]
     assert s["renewal_at_risk_account_ids"] == ["ACCT-026"]
 
 

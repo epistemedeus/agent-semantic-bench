@@ -187,13 +187,18 @@ for s in rand_subjects:
         if wid:
             ev.append(wid)
             reqs_all = emails_where("WAIVER_REQUEST", waiver_id=wid)
-            reqs = [e for e in reqs_all if d(e["timestamp"]) < rand]
+            reqs = [e for e in reqs_all if d(e["timestamp"]) < rand
+                    and e["refs"].get("site_id") == sid and e["refs"].get("subject_id") == sub
+                    and e["refs"].get("criterion") == crit
+                    and e["from"].endswith("@" + sid.lower() + "-research.example")]
             decs = sorted(emails_where("WAIVER_DECISION", waiver_id=wid), key=lambda e: ts(e["timestamp"]))
             ev += [e["email_id"] for e in reqs_all] + [e["email_id"] for e in decs]
             appr = [e for e in decs if e["refs"].get("decision") == "APPROVED" and e["from"] == MM
                     and d(e["timestamp"]) < rand and e["refs"].get("subject_id") == sub and e["refs"].get("criterion") == crit]
-            rescinded = any(e["refs"].get("decision") == "RESCINDED" for e in decs)
-            valid = bool(reqs) and bool(appr) and not rescinded
+            valid = bool(reqs) and any(
+                not any(e["refs"].get("decision") == "RESCINDED" and ts(e["timestamp"]) > ts(a["timestamp"])
+                        for e in decs) for a in appr
+            )
         if valid:
             waived.append({"waiver_id": wid, "subject_id": sub, "site_id": sid, "criterion": crit,
                            "excused_code": code, "evidence_ids": sorted(set(ev))})

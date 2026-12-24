@@ -151,3 +151,30 @@ def test_closed_invoice_included_scores_zero(tmp_path: Path) -> None:
     (work / OUT).write_text(json.dumps(doc), encoding="utf-8")
     res = grade_workspace(work, verifier_python=sys.executable)
     assert res.reward == 0.0
+
+
+def test_each_required_cross_channel_record_is_mandatory(tmp_path: Path) -> None:
+    import json
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    original = (work / OUT).read_text()
+    for missing in ("MSG-0063", "MSG-0065", "EML-0044"):
+        doc = json.loads(original)
+        row = next(r for r in doc["invoices"] if missing in r["evidence_ids"])
+        row["evidence_ids"].remove(missing)
+        (work / OUT).write_text(json.dumps(doc))
+        res = grade_workspace(work, verifier_python=sys.executable)
+        assert res.reward == 0 and res.returncode == 1
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env = load_environment(verifier_python=sys.executable)
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _oracle(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

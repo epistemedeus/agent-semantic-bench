@@ -1,0 +1,34 @@
+epistemedeus/nonse-02-sla-credit-reconciliation
+Local Python 3.12.13 / pytest 9.1.0 / expected 49 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                           49     3     0    46      0    1    0.444
+default    oracle                                         49    49     0     0      1    0    0.273
+alternate  noop                                           49     3     0    46      0    1    0.443
+alternate  oracle                                         49    49     0     0      1    0    0.288
+alternate  default_replay                                 49    37    12     0      0    1    0.332
+default    alternate_replay                               49    38    11     0      0    1    0.319
+default    extra_passing_test                             50    50     0     0      0    2    0.313
+default    missing_passing_test                           48    48     0     0      0    2    0.359
+default    email_clock_only                               49    38    11     0      0    1    0.329
+default    strict_48h                                     49    38    11     0      0    1    0.333
+alternate  ignore_1_minute_late                           49    37    12     0      0    1    0.333
+default    ticket_id_shortcut                             49    20    29     0      0    1    0.398
+
+verifiers_env/tests/test_env.py   13 passed in 2.86s
+
+SHA256
+440872c6bdff441dabf9a83f10e470d21fcd643d0c9472c0875e83d5ae3f7e36  harbor_task/tests/test.sh
+bc5fe833d177a02d9dce79d1447eed16db680d4ced2721accd32586601d2a509  harbor_task/solution/solve.sh
+674d83bf5850fcb6ab276093542a47f467fd8bddd5a038e948c5c27f00fc377e  harbor_task/task.toml
+f55874f23313d2edb824299d597d7e9829319c44d716ed352f772621f8dbcb87  harbor_task/instruction.md
+0b4a12b9f090263ee6d2875249dd6658abadb2267b8a30e96f3f3f24c90675e0  harbor_task/tests/test_outputs.py
+9d9677c44003afce2a45df079e28fb8985817d642f1d163c8016cd5aac74388e  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+b6616e4ea58de9df4c7af638bca5b3acd206ed3f8b495123829b71d6466efa4e  default oracle report
+04ae88092621a9391e0aea5ce6fe4659a95b70ab76097395c9f50ddb943c7ca7  alternate oracle report

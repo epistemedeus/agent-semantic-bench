@@ -34,6 +34,8 @@ def escape_token(token: str) -> str:
 
 def unescape_token(token: str) -> str:
     """Unescape a JSON Pointer token per RFC 6901 (~1 before ~0)."""
+    if re.search(r"~(?![01])", token):
+        raise UnresolvableRefError(f"Invalid JSON Pointer escape: {token!r}")
     return token.replace("~1", "/").replace("~0", "~")
 
 
@@ -43,16 +45,19 @@ def parse_pointer(ref: str) -> list[str]:
         raise UnresolvableRefError(f"Non-string $ref: {ref!r}")
     if ref == "" or ref == "#":
         return []
-    is_fragment = ref.startswith("#")
-    pointer = ref[1:] if is_fragment else ref
+    pointer = ref
+    if ref.startswith("#"):
+        # Section 6 decodes the entire fragment before tokenization. A %2F
+        # therefore starts a new token, while ~1 denotes a literal slash.
+        if re.search(r"%(?![0-9a-fA-F]{2})", ref):
+            raise UnresolvableRefError(f"Invalid percent escape: {ref!r}")
+        try:
+            pointer = unquote(ref[1:], errors="strict")
+        except UnicodeDecodeError as exc:
+            raise UnresolvableRefError(f"Invalid UTF-8 fragment: {ref!r}") from exc
     if not pointer.startswith("/"):
         raise UnresolvableRefError(f"Unsupported non-local or invalid $ref: {ref!r}")
-    parts = pointer.split("/")[1:]
-    tokens: list[str] = []
-    for part in parts:
-        decoded = unquote(part) if is_fragment else part
-        tokens.append(unescape_token(decoded))
-    return tokens
+    return [unescape_token(part) for part in pointer[1:].split("/")]
 
 
 def format_pointer(tokens: list[str]) -> str:
@@ -72,7 +77,7 @@ def resolve_pointer(doc: dict[str, Any], ref: str) -> Any:
                 raise UnresolvableRefError(f"Missing key {token!r} while resolving {ref!r}")
             cur = cur[token]
         elif isinstance(cur, list):
-            if not _ARRAY_INDEX_RE.match(token):
+            if not _ARRAY_INDEX_RE.fullmatch(token) or len(token) > len(str(len(cur))):
                 raise UnresolvableRefError(f"Invalid RFC 6901 array index {token!r} in {ref!r}")
             idx = int(token)
             if idx < 0 or idx >= len(cur):
@@ -247,27 +252,19 @@ from dataclasses import dataclass, field
 class CycleTracker:
     """Tracks active (old_ref, new_ref, variance) pairs on the recursion stack."""
 
-    max_depth: int = 64
-    depth: int = 0
     active_pairs: frozenset[tuple[str, str, str]] = field(default_factory=frozenset)
 
     def should_stop(self, old_ref: str | None, new_ref: str | None, variance: str) -> bool:
         """Return True if comparing this pair is coinductively cyclic."""
-        if old_ref is not None and new_ref is not None:
-            if (old_ref, new_ref, variance) in self.active_pairs:
-                return True
-        return self.depth > self.max_depth
+        return (old_ref is not None and new_ref is not None
+                and (old_ref, new_ref, variance) in self.active_pairs)
 
     def enter(self, old_ref: str | None, new_ref: str | None, variance: str) -> "CycleTracker":
         """Return a child tracker with the current ref pair pushed onto the active stack."""
         next_pairs = self.active_pairs
         if old_ref is not None and new_ref is not None:
             next_pairs = self.active_pairs | {(old_ref, new_ref, variance)}
-        return CycleTracker(
-            max_depth=self.max_depth,
-            depth=self.depth + 1,
-            active_pairs=next_pairs,
-        )
+        return CycleTracker(active_pairs=next_pairs)
 PY
 
 cat > "${PKG}/variance.py" <<'PY'
@@ -910,8 +907,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from .cycles import CycleTracker
-from .loader import iter_operations
-from .pointer import escape_token, format_pointer, parse_pointer
+from .pointer import escape_token, format_pointer, parse_pointer, resolve_pointer
 from .report import ChangeItem
 from .resolver import resolve_schema
 from .variance import Variance, normalize_types
@@ -951,11 +947,11 @@ def compare_additional_properties(
     breaking: list[ChangeItem] = []
     non_breaking: list[ChangeItem] = []
 
-    if old_ap == new_ap:
-        return breaking, non_breaking
-
+    # The same literal $ref may point to different schemas in the two documents.
     if isinstance(old_ap, dict) and isinstance(new_ap, dict):
         return compare_fn(old_ap, new_ap, old_doc, new_doc, ap_path, variance, tracker)
+    if old_ap == new_ap:
+        return breaking, non_breaking
 
     # Determine whether the transition restricted (narrowed) or widened allowed extra properties.
     # Ordering: False < dict (schema) < True
@@ -1014,105 +1010,67 @@ def compare_additional_properties(
 
 
 def check_strict_schemas(doc: dict[str, Any]) -> list[str]:
-    """Recursively audit every object schema in doc for explicit additionalProperties: false."""
+    """Audit effective schemas at their source pointers, even in unused components."""
     violations: set[str] = set()
-    visited_refs: set[str] = set()
+    visited: set[str] = set()
 
-    def _walk(raw_schema: Any, pointer: str) -> None:
-        if not isinstance(raw_schema, dict):
+    def walk_schema(raw: Any, pointer: str) -> None:
+        if not isinstance(raw, dict) or pointer in visited:
             return
+        visited.add(pointer)
+        resolved, _ = resolve_schema(raw, doc)
+        if "$ref" in raw:
+            ref = raw["$ref"]
+            target = format_pointer(parse_pointer(ref))
+            walk_schema(resolve_pointer(doc, ref), target)
+            if len(raw) == 1:
+                return  # A bare reference is audited at its definition.
 
-        has_ref = isinstance(raw_schema.get("$ref"), str)
-        siblings = {k: v for k, v in raw_schema.items() if k != "$ref"}
+        if "object" in normalize_types(resolved) and effective_additional_properties(resolved) is not False:
+            violations.add(pointer)
 
-        resolved, canonical_ref = resolve_schema(raw_schema, doc)
-
-        if has_ref and not siblings and canonical_ref is not None:
-            # Pure $ref without local sibling overrides: audit at canonical target pointer once.
-            if canonical_ref in visited_refs:
-                return
-            visited_refs.add(canonical_ref)
-            target_pointer = format_pointer(parse_pointer(canonical_ref))
-            _audit_resolved(resolved, target_pointer)
-            return
-
-        if has_ref and canonical_ref is not None:
-            # Also ensure target component is audited, and audit the local sibling-merged schema.
-            if canonical_ref not in visited_refs:
-                visited_refs.add(canonical_ref)
-                target_only, _ = resolve_schema({"$ref": canonical_ref}, doc)
-                _audit_resolved(target_only, format_pointer(parse_pointer(canonical_ref)))
-            _audit_resolved(resolved, pointer)
-            return
-
-        _audit_resolved(resolved, pointer)
-
-    def _audit_resolved(resolved: dict[str, Any], pointer: str) -> None:
-        types = normalize_types(resolved)
-        if "object" in types:
-            if effective_additional_properties(resolved) is not False:
-                violations.add(pointer)
-
-        props = resolved.get("properties")
-        if isinstance(props, dict):
-            for pname in sorted(props.keys()):
-                _walk(props[pname], f"{pointer}/properties/{escape_token(pname)}")
-
-        if isinstance(resolved.get("items"), dict):
-            _walk(resolved["items"], f"{pointer}/items")
-
-        ap = resolved.get("additionalProperties")
-        if isinstance(ap, dict):
-            _walk(ap, f"{pointer}/additionalProperties")
-
-        for kw in ("oneOf", "anyOf", "allOf"):
-            branches = resolved.get(kw)
+        # Descend through source children, not the expanded target. Inherited
+        # children already have pointers at the target, even for recursive refs
+        # with local sibling keywords. allOf branches retain their own paths.
+        for key in ("properties", "patternProperties", "$defs"):
+            children = raw.get(key)
+            if isinstance(children, dict):
+                for name, child in children.items():
+                    walk_schema(child, f"{pointer}/{key}/{escape_token(name)}")
+        for key in ("items", "additionalProperties", "contains", "not", "if", "then", "else"):
+            walk_schema(raw.get(key), f"{pointer}/{key}")
+        for key in ("oneOf", "anyOf", "allOf", "prefixItems"):
+            branches = raw.get(key)
             if isinstance(branches, list):
-                for idx, branch in enumerate(branches):
-                    _walk(branch, f"{pointer}/{kw}/{idx}")
+                for index, child in enumerate(branches):
+                    walk_schema(child, f"{pointer}/{key}/{index}")
 
-    # 1. Walk all components.schemas
-    components = doc.get("components")
-    if isinstance(components, dict):
-        schemas = components.get("schemas")
-        if isinstance(schemas, dict):
-            for name in sorted(schemas.keys()):
-                ref_key = f"#/components/schemas/{escape_token(name)}"
-                ptr = format_pointer(["components", "schemas", name])
-                if ref_key not in visited_refs:
-                    visited_refs.add(ref_key)
-                    resolved, _ = resolve_schema(schemas[name], doc)
-                    _audit_resolved(resolved, ptr)
+    def walk_container(node: Any, pointer: str) -> None:
+        # Parameters, headers, request/response media, callbacks and path items
+        # may all contain Schema Objects. Do not audit example payloads as specs.
+        if isinstance(node, list):
+            for i, item in enumerate(node):
+                walk_container(item, f"{pointer}/{i}")
+        elif isinstance(node, dict):
+            for key, value in node.items():
+                path = f"{pointer}/{escape_token(key)}"
+                if key == "schema":
+                    walk_schema(value, path)
+                elif key not in ("example", "examples", "default", "enum", "const"):
+                    walk_container(value, path)
 
-    # 2. Walk all path operations
-    for (path_key, method), op in iter_operations(doc).items():
-        op_base = f"/paths/{escape_token(path_key)}/{method}"
-        params = op.get("parameters")
-        if isinstance(params, list):
-            for idx, param in enumerate(params):
-                if isinstance(param, dict) and isinstance(param.get("schema"), dict):
-                    _walk(param["schema"], f"{op_base}/parameters/{idx}/schema")
-
-        rb = op.get("requestBody")
-        if isinstance(rb, dict) and isinstance(rb.get("content"), dict):
-            for ct in sorted(rb["content"].keys()):
-                media = rb["content"][ct]
-                if isinstance(media, dict) and isinstance(media.get("schema"), dict):
-                    _walk(media["schema"], f"{op_base}/requestBody/content/{escape_token(ct)}/schema")
-
-        resps = op.get("responses")
-        if isinstance(resps, dict):
-            for status in sorted(resps.keys()):
-                resp = resps[status]
-                if isinstance(resp, dict) and isinstance(resp.get("content"), dict):
-                    for ct in sorted(resp["content"].keys()):
-                        media = resp["content"][ct]
-                        if isinstance(media, dict) and isinstance(media.get("schema"), dict):
-                            _walk(
-                                media["schema"],
-                                f"{op_base}/responses/{escape_token(str(status))}/content/{escape_token(ct)}/schema",
-                            )
-
+    components = doc.get("components", {})
+    for section, entries in components.items():
+        if not isinstance(entries, dict) or section == "examples":
+            continue
+        for name, entry in entries.items():
+            path = format_pointer(["components", section, name])
+            if section == "schemas":
+                walk_schema(entry, path)
+            else:
+                walk_container(entry, path)
+    for section in ("paths", "webhooks"):
+        walk_container(doc.get(section), f"/{section}")
     return sorted(violations)
 PY
 
@@ -1121,6 +1079,7 @@ cat > "${PKG}/diff_engine.py" <<'PY'
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from .additional_props import (
@@ -1158,6 +1117,13 @@ def compare_schemas(
     old_schema, old_ref = resolve_schema(old_raw, old_doc)
     new_schema, new_ref = resolve_schema(new_raw, new_doc)
 
+    # Include the local edge in the active pair. A bare reference and a
+    # recursive occurrence with constraints on that reference are distinct.
+    # Inline allOf wrappers can also carry the recursive edge.
+    if old_ref or new_ref or any(isinstance(raw, dict) and "allOf" in raw for raw in (old_raw, new_raw)):
+        old_ref = json.dumps(old_raw, sort_keys=True)
+        new_ref = json.dumps(new_raw, sort_keys=True)
+
     if trk.should_stop(old_ref, new_ref, variance.value):
         return [], []
 
@@ -1187,8 +1153,8 @@ def compare_schemas(
     breaking.extend(b_u)
     non_breaking.extend(nb_u)
 
-    old_props = old_schema.get("properties")
-    new_props = new_schema.get("properties")
+    old_props = old_schema.get("properties", {})
+    new_props = new_schema.get("properties", {})
     if isinstance(old_props, dict) and isinstance(new_props, dict):
         new_ap = effective_additional_properties(new_schema)
         for prop_name in sorted(set(old_props.keys()) & set(new_props.keys())):

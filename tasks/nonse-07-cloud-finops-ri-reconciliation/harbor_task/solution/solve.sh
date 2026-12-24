@@ -13,12 +13,13 @@ mkdir -p "${APP_DIR}/output"
 python3 -I - <<'PY'
 import json
 import os
+import re
+from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_EVEN
 from fractions import Fraction
 
 APP = os.environ["APP_DIR"]
 DATA = os.path.join(APP, "enterprise_data")
-CCS = ["CC-CORE", "CC-ML", "CC-DATA", "CC-EDGE", "CC-SEC", "CC-SANDBOX"]
 NF = {"large": 4, "xlarge": 8, "2xlarge": 16, "4xlarge": 32}
 SOP = "FIN-CLOUD-RECON-2026-11"
 
@@ -39,11 +40,36 @@ invoices = jl("cloud_invoices.jsonl")
 emails = {e["email_id"]: e for e in jl("finops_emails.jsonl")}
 chat = {m["message_id"]: m for m in jl("chat_finops.jsonl")}
 
-# Convertible RI exchange: parsed from the TAM confirmation email.
-ex = emails["EML-FIN-003"]["body"]
-assert "CMT-03" in ex and "2026-11-16T00:00:00Z" in ex
-EXCH_DAY = 16
-days = ["2026-11-%02d" % d for d in range(1, 31)]
+with open(os.path.join(DATA, "company_profile.json")) as stream:
+    profile = json.load(stream)
+CCS = [row["cost_center"] for row in profile["cost_centers"]]
+start = datetime.fromisoformat(profile["period_start_utc"])
+end = datetime.fromisoformat(profile["period_end_utc"])
+days = [(start + timedelta(days=i)).date().isoformat() for i in range((end - start).days)]
+
+
+def email_for(*phrases):
+    return next(e for e in emails.values() if all(phrase in e["body"] for phrase in phrases))
+
+
+def message_for(phrase):
+    return next(m["message_id"] for m in chat.values() if phrase in m["text"])
+
+
+# The TAM's effective instant, not its send date, splits the daily usage.
+exchange = email_for("convertible Reserved Instance exchange", "After the exchange")
+effective = datetime.fromisoformat(re.search(r"exchange is effective (\S+Z)", exchange["body"])[1])
+assert effective.time() == datetime.min.time()
+cut = effective.date().isoformat()
+terms = re.search(
+    r"After the exchange, (\S+) is (\d+) x ([\w-]+)\.(\w+) .*?recurring "
+    r"([\d,]+) cents per hour plus ([\d,]+) cents per hour upfront", exchange["body"]
+)
+changed_id, quantity, family, size, recurring, upfront = terms.groups()
+new_rate = sum(int(rate.replace(",", "")) for rate in (recurring, upfront))
+edp_email = email_for("Enterprise Discount Program", "EDP discount")
+discount = Fraction(int(re.search(r"EDP discount remains (\d+) percent", edp_email["body"])[1]), 100)
+sharing = email_for("unutilized commitment cost", "sharing priority")["email_id"]
 
 segs = {}
 for c in commitments:
@@ -52,9 +78,10 @@ for c in commitments:
     if c["commitment_type"] in ("COMPUTE_SAVINGS_PLAN", "SPEND_CUD"):
         eff = c["commitment_hourly_cents"]
     base = dict(family=c["instance_family"], size=c["instance_size"], qty=c["quantity"], eff=eff)
-    if cid == "CMT-03":
-        segs[cid] = [dict(base, days=set(days[:EXCH_DAY - 1])),
-                     dict(base, family="c6i", size="2xlarge", qty=3, eff=41 + 11, days=set(days[EXCH_DAY - 1:]))]
+    if cid == changed_id:
+        segs[cid] = [dict(base, days={d for d in days if d < cut}),
+                     dict(family=family, size=size, qty=int(quantity), eff=new_rate,
+                          days={d for d in days if d >= cut})]
     else:
         segs[cid] = [dict(base, days=set(days))]
 
@@ -145,30 +172,33 @@ for day in days:
             used_cap[cid] += take * u[rk]
             consumed[cid][u["cost_center"]] = consumed[cid].get(u["cost_center"], Fraction(0)) + take * u[rk]
 
-EV_C = {
-    "CMT-01": ["CMT-01", "EML-FIN-002", "MSG-FIN-001", "MSG-FIN-002", SOP],
-    "CMT-02": ["CMT-02", "EML-FIN-002", "MSG-FIN-006", "MSG-FIN-008", SOP],
-    "CMT-03": ["CMT-03", "EML-FIN-002", "EML-FIN-003", "MSG-FIN-005", SOP],
-    "CMT-04": ["CMT-04", "MSG-FIN-003", "MSG-FIN-004", SOP],
-    "CMT-05": ["CMT-05", "EML-FIN-002", SOP],
-    "CMT-06": ["CMT-06", "EML-FIN-002", "MSG-FIN-007", "MSG-FIN-008", SOP],
-    "CMT-07": ["CMT-07", SOP],
-    "CMT-08": ["CMT-08", "EML-FIN-002", SOP],
-    "CMT-09": ["CMT-09", "EML-FIN-002", SOP],
-    "CMT-10": ["CMT-10", "EML-FIN-002", SOP],
-    "CMT-11": ["CMT-11", "EML-FIN-002", SOP],
-    "CMT-12": ["CMT-12", SOP],
-    "CMT-13": ["CMT-13", SOP],
-    "CMT-14": ["CMT-14", "EML-FIN-002", "MSG-FIN-008", SOP],
-}
-EV_CC = {
-    "CC-CORE": ["EML-FIN-001", "EML-FIN-002", SOP],
-    "CC-ML": ["EML-FIN-001", "EML-FIN-002", "EML-FIN-003", "MSG-FIN-001", "MSG-FIN-002", SOP],
-    "CC-DATA": ["EML-FIN-001", "EML-FIN-002", "INV-AWS-08", SOP],
-    "CC-EDGE": ["EML-FIN-001", "EML-FIN-002", SOP],
-    "CC-SEC": ["EML-FIN-001", "EML-FIN-002", "INV-AWS-07", "MSG-FIN-003", "MSG-FIN-004", SOP],
-    "CC-SANDBOX": ["EML-FIN-001", "EML-FIN-002", SOP],
-}
+def commitment_evidence(c):
+    cid = c["commitment_id"]
+    evidence = {SOP, cid}
+    if c["shared"]:
+        evidence.add(sharing)
+    if cid == changed_id:
+        evidence.add(exchange["email_id"])
+    if c["scope"] == "ZONAL":
+        evidence.add(message_for("zonal RIs are tied"))
+    if c["operating_system"] == "Windows":
+        evidence.add(message_for("Windows RI (" + cid + ")"))
+    if c["scope"] == "REGIONAL" and c["tenancy"] == "default" and any(
+        u["tenancy"] == "dedicated" and u["provider"] == c["provider"]
+        and u["region"] == c["region"] and u["instance_family"] == c["instance_family"] for u in usage
+    ):
+        evidence.add(message_for("Dedicated tenancy instances"))
+    return sorted(evidence)
+
+
+def center_evidence(cc):
+    evidence = {SOP, sharing, edp_email["email_id"]}
+    evidence.update(line["invoice_line_id"] for line in invoices
+                    if line["category"] == "MARKETPLACE" and line["cost_center"] == cc)
+    if any(c["owning_cost_center"] == cc and c["commitment_id"] == changed_id for c in commitments):
+        evidence.add(exchange["email_id"])
+    return sorted(evidence)
+
 
 shares = {cc: {"AWS": 0, "GCP": 0} for cc in CCS}
 waste_by_cc = {cc: {"AWS": 0, "GCP": 0} for cc in CCS}
@@ -192,7 +222,7 @@ for c in sorted(commitments, key=lambda c: c["commitment_id"]):
         "commitment_id": cid, "provider": c["provider"], "commitment_type": c["commitment_type"],
         "owning_cost_center": c["owning_cost_center"], "commitment_cost_usd_cents": C,
         "utilized_commitment_usd_cents": util, "unused_waste_usd_cents": waste, "utilization_bps": ubps,
-        "evidence_ids": sorted(EV_C[cid]),
+        "evidence_ids": commitment_evidence(c),
     })
 
 od = {cc: {"AWS": 0, "GCP": 0} for cc in CCS}
@@ -209,35 +239,45 @@ for cc in CCS:
     cov = shares[cc]["AWS"] + shares[cc]["GCP"]
     ondm = od[cc]["AWS"] + od[cc]["GCP"]
     wst = waste_by_cc[cc]["AWS"] + waste_by_cc[cc]["GCP"]
-    edp = rhe(Fraction((shares[cc]["AWS"] + od[cc]["AWS"] + waste_by_cc[cc]["AWS"]) * 12, 100))
+    edp = rhe((shares[cc]["AWS"] + od[cc]["AWS"] + waste_by_cc[cc]["AWS"]) * discount)
     cc_out.append({"cost_center": cc, "commitment_covered_usd_cents": cov, "on_demand_usd_cents": ondm,
                    "unused_commitment_waste_usd_cents": wst, "marketplace_usd_cents": mk[cc],
                    "edp_discount_usd_cents": edp,
                    "net_chargeback_usd_cents": cov + ondm + wst + mk[cc] - edp,
-                   "evidence_ids": sorted(EV_CC[cc])})
+                   "evidence_ids": center_evidence(cc)})
 
-# invoice adjustments
+# Reconcile the invoice independently of cost-center chargebacks.
 adj = []
-sup = [l for l in invoices if l["category"] == "FIRST_PARTY_SUPPORT"]
-if len(sup) == 2 and sup[0]["amount_cents"] == sup[1]["amount_cents"]:
-    adj.append({"adjustment_id": "ADJ-01", "provider": "AWS", "adjustment_type": "DUPLICATE_CHARGE",
-                "amount_usd_cents": sup[1]["amount_cents"],
-                "evidence_ids": sorted([sup[0]["invoice_line_id"], sup[1]["invoice_line_id"], "EML-FIN-005"])})
-memo = emails["EML-FIN-004"]["body"]
-assert "CM-GCP-2026-1110" in memo and "18,450" in memo
-gcp_sla = [l for l in invoices if l["category"] == "SLA_CREDIT"]
-if gcp_sla and gcp_sla[0]["amount_cents"] == 0:
-    adj.append({"adjustment_id": "ADJ-02", "provider": "GCP", "adjustment_type": "UNAPPLIED_CREDIT_MEMO",
-                "amount_usd_cents": 18450,
-                "evidence_ids": sorted([gcp_sla[0]["invoice_line_id"], "EML-FIN-004"])})
-fp = sum(l["amount_cents"] for l in invoices if l["provider"] == "AWS" and l["category"].startswith("FIRST_PARTY"))
-fp -= sup[1]["amount_cents"] if len(sup) == 2 else 0
-exp_edp = rhe(Fraction(fp * 12, 100))
-inv_edp = -sum(l["amount_cents"] for l in invoices if l["category"] == "EDP_CREDIT")
-if exp_edp != inv_edp:
-    adj.append({"adjustment_id": "ADJ-03", "provider": "AWS", "adjustment_type": "EDP_BASE_ERROR",
-                "amount_usd_cents": abs(exp_edp - inv_edp), "evidence_ids": ["EML-FIN-001", "INV-AWS-09"]})
-adj.sort(key=lambda a: a["adjustment_id"])
+first_party = [line for line in invoices
+               if line["provider"] == "AWS" and line["category"].startswith("FIRST_PARTY")]
+support = [line for line in first_party if line["category"] == "FIRST_PARTY_SUPPORT"]
+if len(support) == 2 and support[0]["amount_cents"] == support[1]["amount_cents"]:
+    notice = email_for("duplicate overcharge", support[1]["invoice_line_id"])
+    adj.append({"provider": "AWS", "adjustment_type": "DUPLICATE_CHARGE",
+                "amount_usd_cents": support[1]["amount_cents"],
+                "evidence_ids": sorted([notice["email_id"]] + [s["invoice_line_id"] for s in support])})
+    first_party.remove(support[1])
+
+credits = [line for line in invoices if line["provider"] == "AWS" and line["category"] == "EDP_CREDIT"]
+expected = rhe(sum(line["amount_cents"] for line in first_party) * discount)
+difference = expected + sum(line["amount_cents"] for line in credits)
+if difference:
+    adj.append({"provider": "AWS", "adjustment_type": "EDP_BASE_ERROR",
+                "amount_usd_cents": abs(difference),
+                "evidence_ids": sorted([edp_email["email_id"]] + [l["invoice_line_id"] for l in credits])})
+
+for line in invoices:
+    if line["provider"] != "GCP" or line["category"] != "SLA_CREDIT":
+        continue
+    memo = email_for("approved SLA credit memo", line["invoice_id"])
+    approved = re.search(r"approved SLA credit memo \S+ for ([\d,]+) cents", memo["body"])
+    due = int(approved[1].replace(",", "")) + line["amount_cents"]
+    if due > 0:
+        adj.append({"provider": line["provider"], "adjustment_type": "UNAPPLIED_CREDIT_MEMO",
+                    "amount_usd_cents": due,
+                    "evidence_ids": sorted([line["invoice_line_id"], memo["email_id"]])})
+for number, adjustment in enumerate(adj, 1):
+    adjustment["adjustment_id"] = f"ADJ-{number:02d}"
 
 tot_cost = sum(c["commitment_cost_usd_cents"] for c in commits_out)
 tot_util = sum(c["utilized_commitment_usd_cents"] for c in commits_out)
@@ -253,7 +293,7 @@ summary = {
     "total_invoice_adjustment_usd_cents": sum(a["amount_usd_cents"] for a in adj),
     "org_utilization_bps": rhe(Fraction(tot_util * 10000, tot_cost)),
 }
-out = {"period": "2026-11", "commitments": commits_out, "cost_centers": cc_out,
+out = {"period": profile["reconciliation_period"], "commitments": commits_out, "cost_centers": cc_out,
        "invoice_adjustments": adj, "summary": summary}
 path = os.path.join(APP, "output", "finops_nov_2026_reconciliation.json")
 with open(path, "w", encoding="utf-8") as f:

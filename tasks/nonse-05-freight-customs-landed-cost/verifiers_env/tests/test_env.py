@@ -203,3 +203,16 @@ def test_float_cents_score_zero(tmp_path: Path) -> None:
     (work / OUT).write_text(json.dumps(doc), encoding="utf-8")
     res = grade_workspace(work, verifier_python=sys.executable)
     assert res.reward == 0.0
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env = load_environment(verifier_python=sys.executable)
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _oracle(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

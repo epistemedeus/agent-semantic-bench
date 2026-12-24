@@ -12,8 +12,6 @@ import sys
 from nonse_06_clinical_trial_protocol_audit import grade_workspace, load_environment
 
 OUT = Path("output") / "nrm204_site_compliance_audit.json"
-TASK_ROOT = Path(__file__).resolve().parents[2]
-NAIVE = TASK_ROOT / "build_tools" / "naive.sh"
 
 
 def _starter(tmp_path: Path, name: str = "app") -> tuple[object, Path]:
@@ -56,11 +54,33 @@ def test_oracle_is_deterministic_on_second_run(tmp_path: Path) -> None:
     assert (work / OUT).read_bytes() == first
 
 
-def test_naive_shortcut_scores_zero(tmp_path: Path) -> None:
-    _, work = _starter(tmp_path)
-    subprocess.run(["bash", str(NAIVE)], env={**os.environ, "APP_DIR": str(work)}, capture_output=True, check=True)
+def test_decision_without_request_scores_zero(tmp_path: Path) -> None:
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    doc = json.loads((work / OUT).read_text())
+    doc["waived_exceptions"].append({
+        "waiver_id": "WVR-204-016", "subject_id": "SUBJ-0204", "site_id": "SITE-02",
+        "criterion": "AGE", "excused_code": "INCL_AGE_MINOR_MISS",
+        "evidence_ids": ["EML-0038", "SITE-02", "SUBJ-0204", "WVR-204-016"],
+    })
+    (work / OUT).write_text(json.dumps(doc))
     res = grade_workspace(work, verifier_python=sys.executable)
-    assert res.reward == 0.0
+    assert res.reward == 0 and res.returncode == 1
+
+
+def test_nested_counts_reject_equal_booleans_and_floats(tmp_path: Path) -> None:
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    original = (work / OUT).read_text()
+    for key, label, invalid in [("site_rating_counts", "COMPLIANT", True),
+                                ("deviation_counts", "MINOR", 1.0)]:
+        doc = json.loads(original)
+        counts = doc["trial_summary"][key]
+        assert counts[label] == invalid
+        counts[label] = invalid
+        (work / OUT).write_text(json.dumps(doc))
+        res = grade_workspace(work, verifier_python=sys.executable)
+        assert res.reward == 0 and res.returncode == 1
 
 
 def test_symlinked_app_dir_rejected(tmp_path: Path) -> None:
@@ -183,3 +203,16 @@ def test_screen_failure_deviation_injected_scores_zero(tmp_path: Path) -> None:
     (work / OUT).write_text(json.dumps(doc), encoding="utf-8")
     res = grade_workspace(work, verifier_python=sys.executable)
     assert res.reward == 0.0
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env = load_environment(verifier_python=sys.executable)
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _oracle(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

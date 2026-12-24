@@ -53,7 +53,7 @@ GT_SITES = {'SITE-01': {'site_id': 'SITE-01',
                              'evidence_ids': ['EML-0010', 'SITE-01', 'SUBJ-0103']}]},
  'SITE-02': {'site_id': 'SITE-02',
              'subjects_audited': 8,
-             'deviation_counts': {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1},
+             'deviation_counts': {'CRITICAL': 0, 'MAJOR': 3, 'MINOR': 1},
              'late_or_unreported_sae_count': 0,
              'compliance_rating': 'CAPA_REQUIRED',
              'deviations': [{'deviation_key': 'SUBJ-0202|INCL_WASHOUT_MINOR_MISS',
@@ -68,6 +68,12 @@ GT_SITES = {'SITE-01': {'site_id': 'SITE-01',
                              'code': 'INCL_AGE_MINOR_MISS',
                              'visit_name': None,
                              'evidence_ids': ['EML-0023', 'EML-0024', 'SITE-02', 'SUBJ-0203', 'WVR-204-008']},
+                            {'deviation_key': 'SUBJ-0204|INCL_AGE_MINOR_MISS',
+                             'subject_id': 'SUBJ-0204',
+                             'severity': 'MAJOR',
+                             'code': 'INCL_AGE_MINOR_MISS',
+                             'visit_name': None,
+                             'evidence_ids': ['EML-0038', 'SITE-02', 'SUBJ-0204', 'WVR-204-016']},
                             {'deviation_key': 'SUBJ-0205|VISIT_OUT_OF_WINDOW|Day 14',
                              'subject_id': 'SUBJ-0205',
                              'severity': 'MINOR',
@@ -99,7 +105,7 @@ GT_SITES = {'SITE-01': {'site_id': 'SITE-01',
                              'evidence_ids': ['SAE-0003', 'SUBJ-0305']}]},
  'SITE-04': {'site_id': 'SITE-04',
              'subjects_audited': 8,
-             'deviation_counts': {'CRITICAL': 1, 'MAJOR': 2, 'MINOR': 0},
+             'deviation_counts': {'CRITICAL': 1, 'MAJOR': 4, 'MINOR': 0},
              'late_or_unreported_sae_count': 0,
              'compliance_rating': 'CAPA_REQUIRED',
              'deviations': [{'deviation_key': 'SUBJ-0401|ICF_SIGNED_AFTER_SCREENING',
@@ -119,30 +125,25 @@ GT_SITES = {'SITE-01': {'site_id': 'SITE-01',
                              'severity': 'MAJOR',
                              'code': 'ICF_SUPERSEDED_VERSION',
                              'visit_name': None,
-                             'evidence_ids': ['EML-0018', 'SITE-04', 'SUBJ-0405']}]},
+                             'evidence_ids': ['EML-0018', 'SITE-04', 'SUBJ-0405']},
+                            {'deviation_key': 'SUBJ-0406|PROHIBITED_CONMED|clarithromycin',
+                             'subject_id': 'SUBJ-0406',
+                             'severity': 'MAJOR',
+                             'code': 'PROHIBITED_CONMED',
+                             'visit_name': None,
+                             'evidence_ids': ['SUBJ-0406', 'VIS-0118']},
+                            {'deviation_key': 'SUBJ-0407|PROHIBITED_CONMED|ketoconazole',
+                             'subject_id': 'SUBJ-0407',
+                             'severity': 'MAJOR',
+                             'code': 'PROHIBITED_CONMED',
+                             'visit_name': None,
+                             'evidence_ids': ['SUBJ-0407', 'VIS-0121']}]},
  'SITE-05': {'site_id': 'SITE-05',
              'subjects_audited': 8,
-             'deviation_counts': {'CRITICAL': 0, 'MAJOR': 2, 'MINOR': 1},
+             'deviation_counts': {'CRITICAL': 0, 'MAJOR': 0, 'MINOR': 0},
              'late_or_unreported_sae_count': 0,
-             'compliance_rating': 'CAPA_REQUIRED',
-             'deviations': [{'deviation_key': 'SUBJ-0501|PROHIBITED_CONMED|clarithromycin',
-                             'subject_id': 'SUBJ-0501',
-                             'severity': 'MAJOR',
-                             'code': 'PROHIBITED_CONMED',
-                             'visit_name': None,
-                             'evidence_ids': ['SUBJ-0501', 'VIS-0130']},
-                            {'deviation_key': 'SUBJ-0503|PROHIBITED_CONMED|ketoconazole',
-                             'subject_id': 'SUBJ-0503',
-                             'severity': 'MAJOR',
-                             'code': 'PROHIBITED_CONMED',
-                             'visit_name': None,
-                             'evidence_ids': ['SUBJ-0503', 'VIS-0137']},
-                            {'deviation_key': 'SUBJ-0504|VISIT_OUT_OF_WINDOW|Day 56',
-                             'subject_id': 'SUBJ-0504',
-                             'severity': 'MINOR',
-                             'code': 'VISIT_OUT_OF_WINDOW',
-                             'visit_name': 'Day 56',
-                             'evidence_ids': ['SUBJ-0504', 'VIS-0144']}]},
+             'compliance_rating': 'COMPLIANT',
+             'deviations': []},
  'SITE-06': {'site_id': 'SITE-06',
              'subjects_audited': 8,
              'deviation_counts': {'CRITICAL': 2, 'MAJOR': 0, 'MINOR': 0},
@@ -226,17 +227,34 @@ GT_WAIVED = [{'waiver_id': 'WVR-204-002',
 GT_SUMMARY = {'sites_audited': 8,
  'subjects_audited': 64,
  'total_deviations': 23,
- 'deviation_counts': {'CRITICAL': 8, 'MAJOR': 13, 'MINOR': 2},
+ 'deviation_counts': {'CRITICAL': 8, 'MAJOR': 14, 'MINOR': 1},
  'late_or_unreported_sae_count': 4,
- 'site_rating_counts': {'AUDIT_HOLD': 3, 'CAPA_REQUIRED': 5, 'COMPLIANT': 0},
+ 'site_rating_counts': {'AUDIT_HOLD': 3, 'CAPA_REQUIRED': 4, 'COMPLIANT': 1},
  'waived_exception_count': 1}
 INPUT_SHA256 = {'data/chat_clinical_ops.jsonl': 'b032e64a489b285ec78ff8c388eb6c20c8c3f5d67765f2f7fab5a5fc341db18b',
- 'data/irb_cra_emails.jsonl': '178cedcad0e7d04a028f8234151c30eafeaa7b0e1d9159a26440121ee154b0e2',
+ 'data/irb_cra_emails.jsonl': 'ba80743a837f9a95b25662fb6c4cb935330752e4bb7f167b72f64865f6f07252',
  'data/sae_reports.jsonl': '9b20e00771cee93a78da3a84f652e2e88183ad498ed7882b53aa71309cb7c174',
  'data/sites.jsonl': 'b70f7765028b176c7e0922c0756e7f007643204d8fbff13abd03240000ac5237',
- 'data/subjects_enrollment.jsonl': '9012482701f83b417880e1ffe78ac145cd40749df94604042b0eb32a58aeb004',
- 'data/visit_logs.jsonl': '07b35c6ee75c01b9d3311665a4eed61c22323f7620dccc64ca61cb76e5ea91b4',
- 'policies/protocol_nrm204_audit_sop.md': 'e718031394f5b39a359bc376ede53c5df44a8686f7c5cb80437378b6eee678f8'}
+ 'data/subjects_enrollment.jsonl': '759b449ddf81bb207a2a27996819096e9b1fead576e7d379792129bf729594ac',
+ 'data/visit_logs.jsonl': '6a583f3391aff66c9e896e7150cba9271b607c8747a4d5384a70242ba53ea667',
+ 'policies/protocol_nrm204_audit_sop.md': 'c86959ec9e34db9ad5aee11555952f695dc1ea821e6974624f9a3574df463df8'}
+# Select private expectations from the verifier's own input, never the submission.
+_ALT_HASH = "596fc1b5ce45832d8f7c7a9953f46e84f0ae24280461cb65c1aa74438b370f8f"
+with open(os.path.join(os.path.join(APP, "enterprise_data"), "data/subjects_enrollment.jsonl"), "rb") as _source:
+    ALTERNATE = hashlib.sha256(_source.read()).hexdigest() == _ALT_HASH
+if ALTERNATE:
+    INPUT_SHA256["data/subjects_enrollment.jsonl"] = _ALT_HASH
+    site = GT_SITES["SITE-02"]
+    site["deviation_counts"]["CRITICAL"] += 1
+    site["deviations"].append({
+        "deviation_key": "SUBJ-0206|INCL_WASHOUT_INSUFFICIENT",
+        "subject_id": "SUBJ-0206", "severity": "CRITICAL", "code": "INCL_WASHOUT_INSUFFICIENT",
+        "visit_name": None, "evidence_ids": ["SITE-02", "SUBJ-0206"],
+    })
+    GT_SUMMARY["total_deviations"] += 1
+    GT_SUMMARY["deviation_counts"]["CRITICAL"] += 1
+
+
 SITE_IDS = sorted(GT_SITES)
 TRAP_SUBJECTS = ["SUBJ-0101", "SUBJ-0103", "SUBJ-0201", "SUBJ-0202", "SUBJ-0203", "SUBJ-0301", "SUBJ-0302",
                  "SUBJ-0304", "SUBJ-0305", "SUBJ-0401", "SUBJ-0402", "SUBJ-0403", "SUBJ-0405", "SUBJ-0501",
@@ -464,7 +482,7 @@ def test_13_waived_exceptions_exact(doc):
 
 def test_14_invalid_waiver_claims_not_listed(doc):
     ids = {x.get("waiver_id") for x in doc.get("waived_exceptions", []) if isinstance(x, dict)}
-    for bad in ("WVR-204-005", "WVR-204-008", "WVR-204-011", "WVR-204-014"):
+    for bad in ("WVR-204-005", "WVR-204-008", "WVR-204-011", "WVR-204-014", "WVR-204-016"):
         assert bad not in ids, "invalid waiver listed as waived exception: %s" % bad
 
 
@@ -472,8 +490,10 @@ def test_14_invalid_waiver_claims_not_listed(doc):
 def test_15_summary_schema_and_internal_consistency(doc, sites):
     s = doc.get("trial_summary")
     assert isinstance(s, dict) and set(s) == SUMMARY_KEYS, sorted(set(s) ^ SUMMARY_KEYS) if isinstance(s, dict) else s
-    assert set(s["deviation_counts"]) == set(SEVS)
-    assert set(s["site_rating_counts"]) == set(RATINGS)
+    for name, keys in (("deviation_counts", SEVS), ("site_rating_counts", RATINGS)):
+        counts = s[name]
+        assert isinstance(counts, dict) and set(counts) == set(keys)
+        assert all(type(count) is int and count >= 0 for count in counts.values()), name
     for k in ("sites_audited", "subjects_audited", "total_deviations", "late_or_unreported_sae_count", "waived_exception_count"):
         assert _is_int(s[k]), k
     assert s["sites_audited"] == len(sites) == 8
@@ -590,3 +610,32 @@ def test_27_waived_exception_ids_exact(doc):
     got = sorted((x.get("subject_id"), x.get("waiver_id")) for x in doc.get("waived_exceptions", []))
     want = sorted((x["subject_id"], x["waiver_id"]) for x in GT_WAIVED)
     assert got == want, {"got": got, "expected": want}
+
+
+def test_28_prior_written_waiver_request(doc, sites):
+    data = os.path.join(APP, "enterprise_data", "data")
+    with open(os.path.join(data, "subjects_enrollment.jsonl")) as stream:
+        subjects = {s["subject_id"]: s for s in map(json.loads, stream)}
+    with open(os.path.join(data, "irb_cra_emails.jsonl")) as stream:
+        requests = [e for e in map(json.loads, stream) if e["doc_type"] == "WAIVER_REQUEST"]
+    for waived in doc["waived_exceptions"]:
+        subject = subjects[waived["subject_id"]]
+        assert subject["protocol_waiver_id"] == waived["waiver_id"]
+        assert subject["site_id"] == waived["site_id"]
+        assert any(
+            all(req["refs"].get(k) == waived[k] for k in ("waiver_id", "site_id", "subject_id", "criterion"))
+            and req["timestamp"][:10] < subject["randomization_date"]
+            and req["from"].endswith("@" + subject["site_id"].lower() + "-research.example")
+            and req["email_id"] in waived["evidence_ids"]
+            for req in requests
+        ), waived
+    # Timely Medical Monitor decision, but no written site request.
+    miss = _devs(sites["SITE-02"])["SUBJ-0204|INCL_AGE_MINOR_MISS"]
+    assert miss["severity"] == "MAJOR"
+    assert miss["evidence_ids"] == ["EML-0038", "SITE-02", "SUBJ-0204", "WVR-204-016"]
+
+
+def test_29_compliant_site_without_deviations(sites):
+    site = sites["SITE-05"]
+    assert site["compliance_rating"] == "COMPLIANT"
+    assert site["deviations"] == []

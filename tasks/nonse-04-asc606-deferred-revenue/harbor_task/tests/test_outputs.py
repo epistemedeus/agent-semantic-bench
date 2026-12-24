@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import stat
+from fractions import Fraction
 
 import pytest
 
@@ -34,9 +35,9 @@ GT = {
     'HCA-C-1006': {'customer_id': 'CUST-06', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 920000, 'ending_deferred_revenue_usd_cents': 450000, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 450000, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'USD_FUNCTIONAL', 'modification_treatment': 'NONE', 'evidence_ids': ['HCA-C-1006', 'INV-70012']},
     'HCA-C-1007': {'customer_id': 'CUST-07', 'contract_currency': 'GBP', 'recognized_q4_revenue_usd_cents': 3784730, 'ending_deferred_revenue_usd_cents': 7212629, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 5649155, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'PROSPECTIVE_REALLOCATION', 'evidence_ids': ['EML-5003', 'HCA-C-1007', 'INV-70002', 'INV-70061']},
     'HCA-C-1008': {'customer_id': 'CUST-08', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 1280000, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'USD_FUNCTIONAL', 'modification_treatment': 'CUMULATIVE_CATCH_UP', 'evidence_ids': ['EML-5004', 'HCA-C-1008', 'INV-70004', 'INV-70070']},
-    'HCA-C-1009': {'customer_id': 'CUST-09', 'contract_currency': 'EUR', 'recognized_q4_revenue_usd_cents': 3176710, 'ending_deferred_revenue_usd_cents': 4302848, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 3852553, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'SEPARATE_CONTRACT', 'evidence_ids': ['EML-5005', 'HCA-C-1009', 'INV-70025', 'INV-70066']},
+    'HCA-C-1009': {'customer_id': 'CUST-09', 'contract_currency': 'EUR', 'recognized_q4_revenue_usd_cents': 3050295, 'ending_deferred_revenue_usd_cents': 4429263, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 3965738, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'SEPARATE_CONTRACT', 'evidence_ids': ['EML-5005', 'HCA-C-1009', 'INV-70025', 'INV-70066']},
     'HCA-C-1010': {'customer_id': 'CUST-10', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1086732, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'EARLY_TERMINATION', 'evidence_ids': ['EML-5006', 'HCA-C-1010', 'INV-70009', 'INV-70074', 'MS-3010']},
-    'HCA-C-1011': {'customer_id': 'CUST-11', 'contract_currency': 'EUR', 'recognized_q4_revenue_usd_cents': 2027670, 'ending_deferred_revenue_usd_cents': 6000360, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 5370411, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'NONE', 'evidence_ids': ['EML-5007', 'HCA-C-1011', 'INV-70040', 'MS-3011']},
+    'HCA-C-1011': {'customer_id': 'CUST-11', 'contract_currency': 'EUR', 'recognized_q4_revenue_usd_cents': 1267294, 'ending_deferred_revenue_usd_cents': 7521113, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 6731507, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'NONE', 'evidence_ids': ['EML-5007', 'HCA-C-1011', 'INV-70040', 'MS-3011']},
     'HCA-C-1012': {'customer_id': 'CUST-12', 'contract_currency': 'GBP', 'recognized_q4_revenue_usd_cents': 1577107, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'NONE', 'evidence_ids': ['HCA-C-1012', 'INV-70005', 'INV-70006', 'INV-70038', 'INV-70039']},
     'HCA-C-1013': {'customer_id': 'CUST-13', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 15512329, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 5220000, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 5220000, 'fx_translation_basis': 'USD_FUNCTIONAL', 'modification_treatment': 'NONE', 'evidence_ids': ['HCA-C-1013', 'INV-70013', 'INV-70045', 'INV-70051', 'INV-70058', 'INV-70069', 'INV-70077']},
     'HCA-C-1014': {'customer_id': 'CUST-14', 'contract_currency': 'CAD', 'recognized_q4_revenue_usd_cents': 1375832, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 3417088, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 4600000, 'fx_translation_basis': 'UNBILLED_MONTHLY_AVERAGE', 'modification_treatment': 'NONE', 'evidence_ids': ['EML-5016', 'HCA-C-1014', 'MS-4014']},
@@ -49,8 +50,23 @@ GT = {
     'HCA-C-1021': {'customer_id': 'CUST-21', 'contract_currency': 'USD', 'recognized_q4_revenue_usd_cents': 8669726, 'ending_deferred_revenue_usd_cents': 0, 'ending_contract_asset_usd_cents': 2400000, 'ending_deferred_revenue_contract_minor': 0, 'ending_contract_asset_contract_minor': 2400000, 'fx_translation_basis': 'USD_FUNCTIONAL', 'modification_treatment': 'NONE', 'evidence_ids': ['HCA-C-1021', 'INV-70014', 'INV-70064', 'INV-70071']},
     'HCA-C-1022': {'customer_id': 'CUST-22', 'contract_currency': 'GBP', 'recognized_q4_revenue_usd_cents': 1150309, 'ending_deferred_revenue_usd_cents': 387603, 'ending_contract_asset_usd_cents': 0, 'ending_deferred_revenue_contract_minor': 305753, 'ending_contract_asset_contract_minor': 0, 'fx_translation_basis': 'HISTORICAL_BILLING_SPOT', 'modification_treatment': 'NONE', 'evidence_ids': ['EML-5014', 'HCA-C-1022', 'INV-70011']},
 }
-GT_SUMMARY = {'contract_count': 22, 'opening_deferred_revenue_usd_cents': 73184884, 'opening_contract_asset_usd_cents': 5468927, 'q4_billings_usd_cents': 33793626, 'q4_recognized_revenue_usd_cents': 64359034, 'ending_deferred_revenue_usd_cents': 48187637, 'ending_contract_asset_usd_cents': 11037088, 'counts_by_modification_treatment': {'NONE': 14, 'UNAPPROVED_CONCESSION_IGNORED': 3, 'SEPARATE_CONTRACT': 1, 'PROSPECTIVE_REALLOCATION': 1, 'CUMULATIVE_CATCH_UP': 2, 'EARLY_TERMINATION': 1}, 'counts_by_fx_translation_basis': {'USD_FUNCTIONAL': 7, 'HISTORICAL_BILLING_SPOT': 14, 'UNBILLED_MONTHLY_AVERAGE': 1, 'HISTORICAL_SPOT_AND_UNBILLED_AVERAGE': 0}}
-INPUT_SHA256 = {'company_profile.json': '734330e8205ac09d84dbf670c17dfd96686a4733aefe9d24f548655aa1aa79c6', 'data/amendments_emails.jsonl': '1fb8eabc3e1e0d4cc9b73ab44aea26e13d15dfb3a00782b58a790c392a302e17', 'data/billing_invoices.jsonl': 'f561054a5e04a21d93386bdc8eecf1720b27d461f68a3af0426a88fd6a7173b3', 'data/contracts.jsonl': '4d4a082da9f0de802666d7d6c88d0755798f99f413572133af307d70347d3367', 'data/delivery_milestones.jsonl': '12fa3183f1ec5d095375ebcfc8281c328821487dbc50d5b5d067660762307d17', 'data/fx_rates_q4_2026.json': '679879a0263e9f13d360ac633d7184aef7b8d7f9eaa99cb417aa9f3dd130c2cc', 'policies/asc606_revrec_policy.md': 'ed065e5fd54c28a43d6eaf79f870276c82db26fa82159e4f9d5ac35ee6c8f1fb'}
+GT_SUMMARY = {'contract_count': 22, 'opening_deferred_revenue_usd_cents': 73945261, 'opening_contract_asset_usd_cents': 5468927, 'q4_billings_usd_cents': 33793626, 'q4_recognized_revenue_usd_cents': 63472243, 'ending_deferred_revenue_usd_cents': 49834805, 'ending_contract_asset_usd_cents': 11037088, 'counts_by_modification_treatment': {'NONE': 14, 'UNAPPROVED_CONCESSION_IGNORED': 3, 'SEPARATE_CONTRACT': 1, 'PROSPECTIVE_REALLOCATION': 1, 'CUMULATIVE_CATCH_UP': 2, 'EARLY_TERMINATION': 1}, 'counts_by_fx_translation_basis': {'USD_FUNCTIONAL': 7, 'HISTORICAL_BILLING_SPOT': 14, 'UNBILLED_MONTHLY_AVERAGE': 1, 'HISTORICAL_SPOT_AND_UNBILLED_AVERAGE': 0}}
+INPUT_SHA256 = {'company_profile.json': '734330e8205ac09d84dbf670c17dfd96686a4733aefe9d24f548655aa1aa79c6', 'data/amendments_emails.jsonl': '57d06f0c58e437b49639f8f5a3c02cc35f06607236d88ff78c5abbffe48b2aba', 'data/billing_invoices.jsonl': '835b7800126900335f6b497ee94c68ddfb791249f0adcd147e089321ab3ced57', 'data/contracts.jsonl': 'd04415e8cb7f80493e90ec60a98e5694595a1a586353edce8cb2bf2e058675d6', 'data/delivery_milestones.jsonl': '12fa3183f1ec5d095375ebcfc8281c328821487dbc50d5b5d067660762307d17', 'data/fx_rates_q4_2026.json': '679879a0263e9f13d360ac633d7184aef7b8d7f9eaa99cb417aa9f3dd130c2cc', 'policies/asc606_revrec_policy.md': 'ed065e5fd54c28a43d6eaf79f870276c82db26fa82159e4f9d5ac35ee6c8f1fb'}
+
+
+# Select private expectations from the verifier's own input, never the submission.
+_ALT_HASH = "d16b561a5f27d118bcf11b4c3af300d871b3836afebe9ed80261a82df076eae8"
+with open(os.path.join(os.path.join(APP, "enterprise_data"), "data/amendments_emails.jsonl"), "rb") as _source:
+    ALTERNATE = hashlib.sha256(_source.read()).hexdigest() == _ALT_HASH
+if ALTERNATE:
+    INPUT_SHA256["data/amendments_emails.jsonl"] = _ALT_HASH
+    GT["HCA-C-1009"].update(
+        recognized_q4_revenue_usd_cents=2912719,
+        ending_deferred_revenue_usd_cents=4566839,
+        ending_deferred_revenue_contract_minor=4088917,
+    )
+    GT_SUMMARY.update(q4_recognized_revenue_usd_cents=63334667,
+                      ending_deferred_revenue_usd_cents=49972381)
 
 
 def _no_dupes(pairs):
@@ -250,3 +266,42 @@ def test_67_inputs_unmodified_and_no_tamper_artifacts():
     for n in ("sitecustomize.py", "usercustomize.py", "conftest.py", "pytest.py", "pytest.ini", "pyproject.toml",
               "setup.cfg", "tox.ini"):
         assert not os.path.lexists(os.path.join(APP, n)), "planted hook: %s" % n
+
+
+def _records(name):
+    with open(os.path.join(APP, "enterprise_data", "data", name + ".jsonl")) as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def test_68_wrong_signer_is_not_controller_approval(rows):
+    with open(os.path.join(APP, "enterprise_data", "company_profile.json")) as stream:
+        controller = json.load(stream)["controller"]["email"]
+    email = next(e for e in _records("amendments_emails") if e["email_id"] == "EML-5008")
+    assert email["controller_approved"] is True and email["approved_by"] != controller
+    row = rows[email["contract_id"]]
+    assert row["modification_treatment"] == "UNAPPROVED_CONCESSION_IGNORED"
+    # Ignore both the side letter and its credit. The two services run Feb–Jan.
+    contract = next(c for c in _records("contracts") if c["contract_id"] == email["contract_id"])
+    price = contract["fixed_transaction_price_minor"]
+    earned = sum(round(Fraction(e["ssp_minor"] * 334, 365)) for e in contract["elements"])
+    assert row["ending_deferred_revenue_contract_minor"] == price - earned
+
+
+def test_69_ssp_residual_follows_platform(rows):
+    # Both SSPs equal. The unsigned implementation gets the rounded half,
+    # the platform gets the odd cent and earns 184 of 365 days through close.
+    contract = next(c for c in _records("contracts") if c["contract_id"] == "HCA-C-1011")
+    price = contract["fixed_transaction_price_minor"]
+    platform = price - round(Fraction(price, 2))
+    earned = round(Fraction(platform * 184, 365))
+    assert rows[contract["contract_id"]]["ending_deferred_revenue_contract_minor"] == price - earned
+
+
+def test_70_two_services_share_one_add_on(rows):
+    # 245 days on the original subscription and 78 days of support.
+    earned = round(Fraction(8_400_000 * 245, 365)) + round(Fraction(1_200_000 * 78, 198))
+    if not ALTERNATE:
+        earned += round(Fraction(600_000 * 31, 151))
+    row = rows["HCA-C-1009"]
+    assert row["modification_treatment"] == "SEPARATE_CONTRACT"
+    assert row["ending_deferred_revenue_contract_minor"] == 10_200_000 - earned

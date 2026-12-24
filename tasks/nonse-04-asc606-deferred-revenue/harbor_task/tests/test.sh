@@ -1,17 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Hardened Harbor 1.4 verifier harness for nonse-04-asc606-deferred-revenue.
-# Anti-reward-hacking invariants:
-#   1. Unsets PYTHONPATH, PYTHONSTARTUP, PYTHONUSERBASE, PYTHONHOME, PYTEST_ADDOPTS,
-#      PYTEST_PLUGINS. NEVER exports candidate APP_DIR into verifier PYTHONPATH.
-#   2. Rejects a symlinked APP_DIR and ANY symlink inside APP_DIR (scanned with python3 -I -S).
-#   3. Selects a trusted absolute pytest-capable Python located outside APP_DIR.
-#   4. Copies test_outputs.py into a private mktemp -d and runs pytest with
-#      -I -c /dev/null --noconftest -p no:cacheprovider, passing ENTERPRISE_APP_DIR.
-#   5. Cross-checks the private JUnit XML under python3 -I -S
-#      (tests >= 25, 0 failures, 0 errors, 0 skipped) before writing reward 1.0.
-
+# Only the complete isolated suite can award credit. Exit 2 denotes a harness error.
+EXPECTED_TESTS=36
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 unset PYTHONPATH PYTHONSTARTUP PYTHONUSERBASE PYTHONHOME PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONINSPECT
 export PYTHONNOUSERSITE=1
@@ -23,20 +15,16 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 mkdir -p "${LOGS_DIR}"
 
-write_reward() {
-  rm -f "${LOGS_DIR}/reward.txt" "${LOGS_DIR}/reward.json"
-  printf '%s\n' "$1" > "${LOGS_DIR}/reward.txt"
-  if [ "$1" = "1.0" ]; then
-    printf '{"reward": 1.0, "passed": true}\n' > "${LOGS_DIR}/reward.json"
-  else
-    printf '{"reward": 0.0, "passed": false}\n' > "${LOGS_DIR}/reward.json"
-  fi
-  printf 'REWARD=%s\n' "$1"
+rm -f "$LOGS_DIR/reward.json" "$LOGS_DIR/reward.txt"
+printf '0\n' > "$LOGS_DIR/reward.txt"
+
+infrastructure_error() {
+  echo "VERIFIER ERROR: $1" >&2
+  exit 2
 }
 
 reject() {
   echo "REJECTED: $1" >&2
-  write_reward 0.0
   exit 1
 }
 
@@ -52,7 +40,7 @@ SCAN_PY=""
 for cand in /usr/local/bin/python3 /usr/bin/python3; do
   if [ -x "${cand}" ]; then SCAN_PY="${cand}"; break; fi
 done
-[ -n "${SCAN_PY}" ] || reject "no system python3 for symlink scan"
+[ -n "${SCAN_PY}" ] || infrastructure_error "no system python3 for symlink scan"
 
 if ! "${SCAN_PY}" -I -S - "${APP_REAL}" <<'PY'
 import os, sys
@@ -90,7 +78,7 @@ _candidate_ok() {
     "${APP_REAL}"|"${APP_REAL}"/*) return 1 ;;
   esac
   env -u PYTHONPATH -u PYTHONSTARTUP -u PYTHONHOME -u PYTHONUSERBASE -u PYTEST_ADDOPTS -u PYTEST_PLUGINS \
-    "${cand}" -I -m pytest --version >/dev/null 2>&1
+    "${cand}" -I -c 'import pytest' >/dev/null 2>&1
 }
 
 select_verifier_python() {
@@ -98,7 +86,7 @@ select_verifier_python() {
   if [ -n "${VERIFIER_PYTHON:-}" ] && _candidate_ok "${VERIFIER_PYTHON}"; then
     printf '%s' "${VERIFIER_PYTHON}"; return 0
   fi
-  for cand in /usr/local/bin/python3 /usr/bin/python3 /workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3; do
+  for cand in /usr/local/bin/python3 /usr/bin/python3; do
     if _candidate_ok "${cand}"; then printf '%s' "${cand}"; return 0; fi
   done
   return 1
@@ -106,7 +94,7 @@ select_verifier_python() {
 
 PY_BIN="$(select_verifier_python || true)"
 if [ -z "${PY_BIN}" ]; then
-  reject "no trusted pytest-capable Python interpreter found outside APP_DIR"
+  infrastructure_error "no trusted pytest-capable Python interpreter found outside APP_DIR"
 fi
 
 VERIFIER_TMP="$(mktemp -d)"
@@ -123,27 +111,27 @@ ENTERPRISE_APP_DIR="${APP_REAL}" "${PY_BIN}" -I -m pytest -v -p no:cacheprovider
 PYTEST_RC=$?
 set -e
 
-REPORT_OK=0
-if [ -f "${VERIFIER_TMP}/report.xml" ]; then
-  if "${PY_BIN}" -I -S - "${VERIFIER_TMP}/report.xml" <<'PY'
-import sys
-import xml.etree.ElementTree as ET
-root = ET.parse(sys.argv[1]).getroot()
-suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
-tests = sum(int(s.get("tests", "0")) for s in suites)
-bad = sum(int(s.get(k, "0")) for s in suites for k in ("failures", "errors", "skipped"))
-print("JUNIT tests=%d bad=%d" % (tests, bad))
-sys.exit(0 if tests >= 25 and bad == 0 else 1)
-PY
-  then
-    REPORT_OK=1
-  fi
+if [ "$PYTEST_RC" -gt 1 ] || [ ! -s "$VERIFIER_TMP/report.xml" ]; then
+  infrastructure_error "pytest failed to run (exit $PYTEST_RC)"
 fi
 
-if [ "${PYTEST_RC}" -eq 0 ] && [ "${REPORT_OK}" -eq 1 ]; then
-  write_reward 1.0
-  exit 0
-else
-  write_reward 0.0
-  exit 1
+if ! "$PY_BIN" -I -S - "$VERIFIER_TMP/report.xml" "$EXPECTED_TESTS" "$PYTEST_RC" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+root = ET.parse(sys.argv[1]).getroot()
+expected, rc = map(int, sys.argv[2:])
+suites = list(root.iter("testsuite"))
+tests = sum(int(s.attrib["tests"]) for s in suites)
+cases = list(root.iter("testcase"))
+bad = sum(int(s.attrib[k]) for s in suites for k in ("failures", "errors", "skipped"))
+print(f"JUNIT tests={tests} expected={expected} bad={bad}")
+if tests != expected or len(cases) != expected or (rc == 0 and bad):
+    sys.exit(1)
+PY
+then
+  infrastructure_error "invalid or incomplete JUnit report"
 fi
+
+[ "$PYTEST_RC" -eq 0 ] || reject "submission failed verification"
+printf '1\n' > "$LOGS_DIR/reward.txt"

@@ -19,7 +19,8 @@ DATA = os.path.join(os.environ["APP_DIR"], "enterprise_data")
 OPEN = date(2026, 9, 30)
 CLOSE = date(2026, 12, 31)
 Q4START = date(2026, 10, 1)
-CTRL = "dana.whitfield@helios-analytics.example"
+with open(os.path.join(DATA, "company_profile.json"), encoding="utf-8") as profile:
+    CTRL = json.load(profile)["controller"]["email"]
 
 def D(s): return date.fromisoformat(s[:10])
 def rhe(x): return int(Decimal(x).quantize(Decimal(1), rounding=ROUND_HALF_EVEN))
@@ -58,13 +59,11 @@ def usage_fee(tiers, units):
     return fee
 
 def allocate(tp, items):
-    """items: list of (key, ssp). returns dict key->alloc."""
-    tot = sum(s for _, s in items)
-    alloc = {k: rhe(Decimal(tp) * Decimal(s) / Decimal(tot)) for k, s in items}
-    diff = tp - sum(alloc.values())
-    if diff:
-        k = sorted(items, key=lambda x: (-x[1], 0 if x[0] == "PLATFORM" else 1))[0][0]
-        alloc[k] += diff
+    """Allocate once, using obligation type (not element ID) for SOP 2.4 ties."""
+    tot = sum(ssp for _, _, ssp in items)
+    alloc = {key: rhe(Decimal(tp) * ssp / tot) for key, _, ssp in items}
+    winner = max(items, key=lambda item: (item[2], item[1] == "PLATFORM"))
+    alloc[winner[0]] += tp - sum(alloc.values())
     return alloc
 
 class Obl:
@@ -115,7 +114,7 @@ def build(c, opts):
     if opts.get("trust_unapproved"):
         approved = [e for e in mods if D(e["effective_date"]) <= CLOSE]
     treatment = None
-    alloc = allocate(tp, [(k, o.ssp) for k, o in obls.items()])
+    alloc = allocate(tp, [(k, o.kind, o.ssp) for k, o in obls.items()])
     for k, o in obls.items():
         if o.kind == "IMPL":
             continue
@@ -128,11 +127,13 @@ def build(c, opts):
         added = mod.get("added_services") or []
         if kind == "EARLY_TERMINATION":
             treatment = "EARLY_TERMINATION"; term = (M, mod.get("refund_minor") or 0)
-        elif kind == "ADD_SERVICES" and mod["additional_consideration_minor"] == sum(a["ssp_minor"] for a in added):
+        elif (kind == "ADD_SERVICES" and all(a["distinct"] for a in added)
+              and mod["additional_consideration_minor"] == sum(a["ssp_minor"] for a in added)):
             treatment = "SEPARATE_CONTRACT"
+            # At standalone prices each service receives exactly its own SSP.
             for i, a in enumerate(added):
                 o = Obl("ADD%d" % i, a["type"], a["ssp_minor"], D(a["service_start"]), D(a["service_end"]))
-                o.segs.append([o.start, o.end, mod["additional_consideration_minor"], o.start, o.end])
+                o.segs.append([o.start, o.end, a["ssp_minor"], o.start, o.end])
                 obls[o.key] = o
         elif kind in ("ADD_SERVICES", "TERM_EXTENSION"):
             if opts.get("prospective_as_catchup"):
@@ -160,13 +161,13 @@ def build(c, opts):
                 for k, o in obls.items():
                     if o.kind == "IMPL":
                         if o.point and o.point < M: continue
-                        items.append((k, o.ssp)); continue
+                        items.append((k, o.kind, o.ssp)); continue
                     end = newend if (newend and k == pk) else o.end
                     rd = days(M, end); td = days(o.start, o.end)
                     s = rhe(Decimal(o.ssp) * Decimal(rd) / Decimal(td))
-                    items.append((k, s)); rem[k] = end
+                    items.append((k, o.kind, s)); rem[k] = end
                 for i, a in enumerate(added):
-                    items.append(("ADD%d" % i, a["ssp_minor"]))
+                    items.append(("ADD%d" % i, a["type"], a["ssp_minor"]))
                 al = allocate(R, items)
                 for k, o in obls.items():
                     if o.kind == "IMPL":
@@ -182,7 +183,7 @@ def build(c, opts):
         elif kind == "PRICE_CHANGE":
             treatment = "CUMULATIVE_CATCH_UP"
             newtp = mod["new_fixed_transaction_price_minor"]
-            al = allocate(newtp, [(k, o.ssp) for k, o in obls.items() if not k.startswith("ADD")])
+            al = allocate(newtp, [(k, o.kind, o.ssp) for k, o in obls.items() if not k.startswith("ADD")])
             for k, o in obls.items():
                 if o.kind == "IMPL":
                     if o.point and o.point < M:
@@ -245,10 +246,15 @@ def usage_events(c):
 
 def billings(c, opts, term):
     cid = c["contract_id"]; out = []
-    approved_credit_ignored = set()
+    ignored_credits = {
+        ref for e in emails if e["contract_id"] == cid and e["modification_kind"]
+        and not (e["controller_approved"] and e["approved_by"] == CTRL)
+        for ref in e["refs"]
+    }
     for v in invoices:
         if v["contract_id"] != cid: continue
-        if v["doc_type"] == "CREDIT_MEMO" and not v["controller_approved"] and not opts.get("trust_unapproved"):
+        if (v["doc_type"] == "CREDIT_MEMO" and not opts.get("trust_unapproved")
+                and (not v["controller_approved"] or v["invoice_id"] in ignored_credits)):
             continue
         hd = D(v["issue_date"])
         if v.get("cash_receipt_date") and D(v["cash_receipt_date"]) < hd and not opts.get("ignore_cash_date"):

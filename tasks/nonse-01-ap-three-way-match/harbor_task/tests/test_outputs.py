@@ -26,30 +26,30 @@ AMOUNT_KEYS = ("approved_amount_usd_cents", "early_pay_discount_usd_cents", "net
 SUMMARY_KEYS = {"invoice_count", "total_approved_usd_cents", "total_early_pay_discount_usd_cents",
                 "total_net_payable_usd_cents", "counts_by_disposition"}
 
-# invoice_no: (vendor_id, po_id, disposition, approved, discount, net, rationale, required evidence, allowed evidence)
+# invoice_no: (vendor_id, po_id, disposition, approved, discount, net, rationale, exact evidence)
 GT = {
-    "BRS-0904": ("VEND-002", "PO-2026-0102", "HOLD_PRICE_VARIANCE", 0, 0, 0, "PRICE_TOLERANCE_EXCEEDED",
-                 ["LE-A0102", "PO-2026-0102", "RCV-0102"], []),
-    "CC-1187": ("VEND-026", "PO-2026-0126", "APPROVE", 123960, 0, 123960, "CLEAN_MATCH",
-                ["LE-A0126", "PO-2026-0126", "RCV-0126"], []),
-    "CW-1904": ("VEND-003", "PO-2026-0103", "APPROVE_EARLY_PAY", 208075, 3700, 204375, "EARLY_PAY_DISCOUNT_TAKEN",
-                ["EML-0197", "LE-A0103", "PO-2026-0103", "RCV-0103"], []),
-    "DA-3390": ("VEND-004", "PO-2026-0104", "HOLD_PRICE_VARIANCE", 0, 0, 0, "PRICE_TOLERANCE_EXCEEDED",
-                ["LE-A0104", "PO-2026-0104", "RCV-0104"], []),
-    "DW-3088": ("VEND-027", "PO-2026-0127", "APPROVE", 129200, 0, 129200, "APPROVED_FOB_ORIGIN_CARRIER_CLAIM",
-                ["CLM-5521", "EML-0154", "LE-A0127", "PO-2026-0127", "RCV-0127"], []),
-    "GBF-2217": ("VEND-007", "PO-2026-0107", "HOLD_PRICE_VARIANCE", 0, 0, 0, "PRICE_TOLERANCE_EXCEEDED",
-                 ["EML-0104", "LE-A0107", "MSG-0062", "PO-2026-0107", "RCV-0107"], ["MSG-0063", "MSG-0065"]),
-    "INV-482-R": ("VEND-017", "PO-2026-0117", "REJECT_DUPLICATE", 0, 0, 0, "DUPLICATE_INVOICE",
-                  ["EML-0177", "LE-A0117", "LE-A0118", "PO-2026-0117", "RCV-0117"], []),
-    "KR-77310": ("VEND-011", "PO-2026-0111", "APPROVE", 249600, 0, 249600, "APPROVED_AMENDED_PO_PRICE",
-                 ["AMD-0111-01", "EML-0055", "LE-A0111", "PO-2026-0111", "RCV-0111"], ["EML-0044"]),
-    "MT-5519": ("VEND-013", "PO-2026-0113", "APPROVE_SHORT_PAY", 103000, 0, 103000, "SHORT_RECEIPT_OR_DAMAGE",
-                ["LE-A0113", "PO-2026-0113", "RCV-0113"], []),
-    "NFW-6621": ("VEND-014", "PO-2026-0114", "HOLD_FRAUD_REVIEW", 0, 0, 0, "UNVERIFIED_BANK_CHANGE",
-                 ["EML-0188", "LE-A0114", "MSG-0199", "PO-2026-0114", "RCV-0114"], []),
-    "PBM-4410": ("VEND-016", "PO-2026-0116", "APPROVE", 618250, 0, 618250, "APPROVED_FX_CONVERTED",
-                 ["EML-0144", "LE-A0116", "PO-2026-0116", "RCV-0116"], []),
+    "BRS-0904": ('VEND-002', 'PO-2026-0102', 'HOLD_PRICE_VARIANCE', 0, 0, 0, 'PRICE_TOLERANCE_EXCEEDED',
+                 ['LE-A0102', 'PO-2026-0102', 'RCV-0102']),
+    "CC-1187": ('VEND-026', 'PO-2026-0126', 'APPROVE', 123960, 0, 123960, 'CLEAN_MATCH',
+                 ['EML-0244', 'LE-A0126', 'PO-2026-0126', 'RCV-0126']),
+    "CW-1904": ('VEND-003', 'PO-2026-0103', 'APPROVE_EARLY_PAY', 208075, 3700, 204375, 'EARLY_PAY_DISCOUNT_TAKEN',
+                 ['EML-0197', 'LE-A0103', 'PO-2026-0103', 'RCV-0103']),
+    "DA-3390": ('VEND-004', 'PO-2026-0104', 'HOLD_PRICE_VARIANCE', 0, 0, 0, 'PRICE_TOLERANCE_EXCEEDED',
+                 ['LE-A0104', 'PO-2026-0104', 'RCV-0104']),
+    "DW-3088": ('VEND-027', 'PO-2026-0127', 'APPROVE', 129200, 0, 129200, 'APPROVED_FOB_ORIGIN_CARRIER_CLAIM',
+                 ['CLM-5521', 'EML-0154', 'LE-A0127', 'PO-2026-0127', 'RCV-0127']),
+    "GBF-2217": ('VEND-007', 'PO-2026-0107', 'HOLD_PRICE_VARIANCE', 0, 0, 0, 'PRICE_TOLERANCE_EXCEEDED',
+                 ['EML-0104', 'LE-A0107', 'MSG-0062', 'MSG-0063', 'MSG-0065', 'PO-2026-0107', 'RCV-0107']),
+    "INV-482-R": ('VEND-017', 'PO-2026-0117', 'REJECT_DUPLICATE', 0, 0, 0, 'DUPLICATE_INVOICE',
+                 ['EML-0177', 'LE-A0117', 'LE-A0118', 'PO-2026-0117', 'RCV-0117']),
+    "KR-77310": ('VEND-011', 'PO-2026-0111', 'APPROVE', 249600, 0, 249600, 'APPROVED_AMENDED_PO_PRICE',
+                 ['AMD-0111-01', 'EML-0044', 'EML-0055', 'LE-A0111', 'PO-2026-0111', 'RCV-0111']),
+    "MT-5519": ('VEND-013', 'PO-2026-0113', 'APPROVE_SHORT_PAY', 103000, 0, 103000, 'SHORT_RECEIPT_OR_DAMAGE',
+                 ['LE-A0113', 'PO-2026-0113', 'RCV-0113']),
+    "NFW-6621": ('VEND-014', 'PO-2026-0114', 'HOLD_FRAUD_REVIEW', 0, 0, 0, 'UNVERIFIED_BANK_CHANGE',
+                 ['EML-0188', 'LE-A0114', 'MSG-0199', 'PO-2026-0114', 'RCV-0114']),
+    "PBM-4410": ('VEND-016', 'PO-2026-0116', 'APPROVE', 618250, 0, 618250, 'APPROVED_FX_CONVERTED',
+                 ['EML-0144', 'EML-0245', 'LE-A0116', 'MSG-0257', 'PO-2026-0116', 'RCV-0116']),
 }
 GT_SUMMARY = {
     "invoice_count": 11,
@@ -62,18 +62,32 @@ GT_SUMMARY = {
 INPUT_SHA256 = {
     "company_profile.json": "4a80480741854211865aab1b1247cbe2246fb1d3b61bede7d6e513155b658d77",
     "data/ap_ar_ledger.jsonl": "6087f0765a28bbe6c2897dbea188cc7f2071bc604107b76e5d5ff17ad6b1838a",
-    "data/chat_messages.jsonl": "b1c92c5185f276b42cb8e93d01b79eb2c4a36ec4c0a5311459ebe2a35d45608a",
+    "data/chat_messages.jsonl": "00030df444bb4e315340cbcc91c0e15f713679d77007f01eaebbb84b49939a84",
     "data/crm_pipeline.jsonl": "659b22ca4d1a986e22d9ebb2c6d520f52af34685e164d1b79ed145f16ed8185c",
-    "data/emails.jsonl": "21e5a3c058977085200efd174f578917b07f3f06e5a3dd2f842028d1fcd5b6b0",
+    "data/emails.jsonl": "1e58b642e3a23e670a701565c61b76baf716fba7aa097e7585d60b44b0556c71",
     "data/purchase_orders.jsonl": "31eef99f367631eeadd303ed5d076d5568a0558ce4c9aeb8dd21ccc6c8258727",
     "data/receiving_logs.jsonl": "5e7feaa8588e369733b920daf0a3eb757dc848f1d85344541ca9d38989c3782c",
     "data/support_tickets.jsonl": "212447a5e4172af7c674aed3fb6f4c3b1cc60542ca2271b8c98c0ce56ca613a2",
-    "data/vendor_registry.jsonl": "71bb7872fcab043589d705db6599a975977f63cf02653471259554f901cebb03",
+    "data/vendor_registry.jsonl": "8d7b145cff3e4c3cf45f634321539835d1b2678523a25dc55e3bdc17401f072a",
     "policies/ap_three_way_match_sop.md": "dcffa29f96871a3fc185c39d263b527c0e1a8485b3ae60bacba4270785192b51",
     "policies/fx_rates_oct_nov_2026.json": "28b52265c6fd8d9d2c85156925e3bc65bb341734c07ae10fbb923e987b844ac3",
     "policies/sla_credit_policy.md": "238d565a6ad1bda6fb05873c2e590f02b1c454bcbd465bbcfb40fd89abe1dbea",
     "policies/vendor_compliance_sop.md": "4d8f4cf26b83f8a6919882c98d0fe5fda30ebe5879dd607866e9ffd162591676",
 }
+
+
+# Select private expectations from the verifier's own input, never the submission.
+_ALT_HASH = "a8d064c3f9d3d73603f260bb89fdac9a5dcf9390c52a86b1712a00e41fa1b4db"
+with open(os.path.join(os.path.join(APP, "meridian_data"), "data/vendor_registry.jsonl"), "rb") as _source:
+    ALTERNATE = hashlib.sha256(_source.read()).hexdigest() == _ALT_HASH
+if ALTERNATE:
+    INPUT_SHA256["data/vendor_registry.jsonl"] = _ALT_HASH
+    GT["CC-1187"] = ("VEND-026", "PO-2026-0126", "HOLD_FRAUD_REVIEW", 0, 0, 0,
+                     "UNVERIFIED_BANK_CHANGE", GT["CC-1187"][7])
+    GT_SUMMARY["total_approved_usd_cents"] -= 123960
+    GT_SUMMARY["total_net_payable_usd_cents"] -= 123960
+    GT_SUMMARY["counts_by_disposition"]["APPROVE"] -= 1
+    GT_SUMMARY["counts_by_disposition"]["HOLD_FRAUD_REVIEW"] += 1
 
 
 def _no_dupes(pairs):
@@ -186,11 +200,7 @@ def test_06_invoice_evidence(rows, inv):
     r = _row(rows, inv)
     ev = r.get("evidence_ids")
     assert isinstance(ev, list)
-    got = set(ev)
-    req = set(g[7])
-    allowed = req | set(g[8])
-    assert req <= got, (inv, "missing evidence", sorted(req - got))
-    assert got <= allowed, (inv, "unrelated evidence", sorted(got - allowed))
+    assert ev == g[7], (inv, "evidence_ids", ev, "expected", g[7])
 
 
 @pytest.mark.parametrize("inv", sorted(GT))
@@ -202,8 +212,7 @@ def test_07_invoice_full_record(rows, inv):
     assert r.get("rationale_code") == g[6], (inv, "rationale_code", r.get("rationale_code"), "expected", g[6])
     ev = r.get("evidence_ids")
     assert isinstance(ev, list)
-    got = set(ev)
-    assert set(g[7]) <= got <= set(g[7]) | set(g[8]), (inv, "evidence_ids", sorted(got))
+    assert ev == g[7], (inv, "evidence_ids", ev)
 
 
 # ---------------- consistency and summary ----------------
@@ -297,3 +306,9 @@ def test_16_hold_and_reject_membership(rows):
                   ("HOLD_PRICE_VARIANCE", "HOLD_FRAUD_REVIEW", "REJECT_DUPLICATE"))
     want = sorted(k for k, g in GT.items() if g[2] in ("HOLD_PRICE_VARIANCE", "HOLD_FRAUD_REVIEW", "REJECT_DUPLICATE"))
     assert held == want, {"held_or_rejected": held, "expected": want}
+
+
+def test_17_verification_must_cover_the_requested_change(rows):
+    assert rows["PBM-4410"]["disposition"] == "APPROVE"  # phone callback
+    assert rows["NFW-6621"]["disposition"] == "HOLD_FRAUD_REVIEW"  # old verification
+    assert rows["CC-1187"]["disposition"] == ("HOLD_FRAUD_REVIEW" if ALTERNATE else "APPROVE")

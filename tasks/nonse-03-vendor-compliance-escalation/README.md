@@ -15,7 +15,7 @@ The registry alone is not authoritative. Correct dispositions depend on:
 - spend-tiered COI minimums (SOP 2.1), the 15 calendar day COI grace period (SOP 2.3), and the W-8BEN-E three-year expiry with 30 percent withholding (SOP 3.2, 3.3),
 - the action precedence order and routing matrix (SOP 6).
 
-Eight vendors carry planted edge cases; the rest are `COMPLIANT_NO_ACTION`, including one vendor just below the USD 100,000.00 YTD spend tier boundary.
+The default corpus has eight vendors requiring action. A one-cent increase in the alternate corpus brings a ninth vendor to the split-PO threshold.
 
 ## Layout
 
@@ -34,7 +34,7 @@ verifiers_env/
   src/nonse_03_vendor_compliance_escalation/{__init__,grader,taskset}.py
   tests/test_env.py
 runs/
-  verifier-noop.log, verifier-naive.log, verifier-oracle.log, verifiers-env-pytest.log
+  hardening.log and historical logs
 ```
 
 Only `company_profile.json`, `data/`, and `policies/` from the corpus are shipped in the agent environment. Developer reference files, the corpus generator, the reference engine, and the corpus verifier are not included.
@@ -45,15 +45,20 @@ Only `company_profile.json`, `data/`, and `policies/` from the corpus are shippe
 - A symlinked `APP_DIR`, or any symlink anywhere inside `APP_DIR`, is rejected by a `python3 -I -S` scan.
 - The verifier Python must be an absolute, pytest-capable interpreter outside `APP_DIR`.
 - `test_outputs.py` is copied into a private `mktemp -d`; pytest runs with `-I -c /dev/null --noconftest -p no:cacheprovider`.
-- The private JUnit XML is cross-checked under `python3 -I -S` (`tests >= 25`, 0 failures, 0 errors, 0 skipped).
+- The private JUnit XML is cross-checked under `python3 -I -S` (`exactly 40 tests`, 0 failures, 0 errors, 0 skipped).
 - `test_outputs.py` checks the SHA256 of all 13 immutable input files and rejects a symlinked output file.
-- Reward is binary: `1.0` only when every test passes, otherwise `0.0`, written to `${LOGS_DIR}/reward.txt` (fallback `${VERIFIER_LOG_DIR}`, default `/logs/verifier`).
+- Reward is binary: `1` only when every test passes, otherwise `0`, written to `${LOGS_DIR}/reward.txt` (fallback `${VERIFIER_LOG_DIR}`, default `/logs/verifier`).
 
 ## Local reproduction
 
+Use Python 3.12 with the versions in [requirements.txt](harbor_task/environment/requirements.txt).
+Harbor starts a separate verifier with networking disabled. Build the environment with
+`--build-arg CORPUS=alternate` to select the second corpus. Use the same build for the agent and verifier.
+The local wrapper suite tests both corpora and rejects replayed reports.
+
 ```bash
-TT=/workspace/plan40-20261224/w10-datavendor-non-se/nonse-03-vendor-compliance-escalation
-PY=/workspace/plan39-20261224/06-datavendor-tasks/task-a-oauth-mcp-debug/.venv/bin/python3
+TT=$PWD
+PY=$(command -v python3)
 
 # no-op
 W=$(mktemp -d); cp -r $TT/harbor_task/environment/app/. $W/app/
@@ -67,11 +72,8 @@ APP_DIR=$W/app LOGS_DIR=$W/logs VERIFIER_PYTHON=$PY bash $TT/harbor_task/tests/t
 cd $TT/verifiers_env && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src $PY -m pytest -v -p no:cacheprovider tests/test_env.py
 ```
 
-## Results (see runs/)
+## Verification results
 
-| Run | Tests | Reward |
-|---|---|---|
-| no-op | 2 passed, 34 errors | 0.0 |
-| naive registry-only | 12 passed, 24 failed (pass ratio 0.333) | 0.0 |
-| oracle | 36 passed | 1.0 |
-| verifiers_env | 10 passed | n/a |
+[Current results](runs/hardening.log) show 40/40 oracle checks passing on each corpus,
+reward 0 for both empty submissions and all 4 targeted mutations, and 11 wrapper tests passing.
+The other logs in `runs/` predate these changes.

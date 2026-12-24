@@ -13,12 +13,15 @@ difficulty_explanation = "Accounts Payable three-way match over a 35-day synthet
 tags = ["accounts-payable", "three-way-match", "non-se", "agentic-work", "finance-operations", "multi-document", "harbor", "rl-verifier"]
 
 [verifier]
+environment_mode = "separate"
+network_mode = "no-network"
 timeout_sec = 180.0
 
 [agent]
 timeout_sec = 1800.0
 
 [environment]
+network_mode = "no-network"
 cpus = 2
 memory_mb = 2048
 storage_mb = 4096

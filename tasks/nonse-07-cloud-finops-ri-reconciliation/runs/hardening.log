@@ -1,0 +1,38 @@
+epistemedeus/nonse-07-cloud-finops-ri-reconciliation
+Local Python 3.12.13 / pytest 9.1.0 / expected 63 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                           63     1     1    61      0    1    0.429
+default    oracle                                         63    63     0     0      1    0    0.270
+alternate  noop                                           63     1     1    61      0    1    0.431
+alternate  oracle                                         63    63     0     0      1    0    0.275
+alternate  default_replay                                 63    52    11     0      0    1    0.310
+default    alternate_replay                               63    52    11     0      0    1    0.329
+default    extra_passing_test                             64    64     0     0      0    2    0.322
+default    missing_passing_test                           62    62     0     0      0    2    0.329
+default    all_873_ids_on_every_row                       63    40    23     0      0    1    0.368
+default    unrelated_invoice_on_commitments               63    62     1     0      0    1    0.295
+default    unrelated_invoice_on_cost_centers              63    62     1     0      0    1    0.281
+default    unrelated_invoice_on_invoice_adjustments       63    62     1     0      0    1    0.279
+default    omit_edp                                       63    58     5     0      0    1    0.292
+default    discount_marketplace                           63    60     3     0      0    1    0.281
+alternate  fixed_exchange                                 63    54     9     0      0    1    0.297
+default    fixed_memo                                     63    61     2     0      0    1    0.286
+
+verifiers_env/tests/test_env.py   17 passed in 4.51s
+
+SHA256
+39ae31eea0438958e12c3a9d8edcd81e9c2991bef9f3354de4b4ca27e15304a0  harbor_task/tests/test.sh
+787afd2db14eb532a5ca81736ce2313bdb067af2855b2413223eb71ff8fdb836  harbor_task/solution/solve.sh
+db171051a4e5c9cdb8a42e5f21346ce191c8d6cf23792ff37ed33926f289cded  harbor_task/task.toml
+62a51a91f0e2397f13cca5cbf04fbc2105f72655ddb73b9b3751bfe3bb3ff352  harbor_task/instruction.md
+be977da967e2518364f4aff42be7068d7a2aa997492549c59ffb507cb8ffc4cb  harbor_task/tests/test_outputs.py
+8f249b94930e346f62b9fc4f6b74c0240424025fafad77cae3644e7dabe6d431  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+c71a8100965315578566b55469ea88a52f439944c690487d8b13034224548ee2  default oracle report
+995740464c1e58b0689d1ae415f0b0de8c7e6128db8a9f489497aa6b300ac733  alternate oracle report

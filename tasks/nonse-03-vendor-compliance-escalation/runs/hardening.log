@@ -1,0 +1,34 @@
+epistemedeus/nonse-03-vendor-compliance-escalation
+Local Python 3.12.13 / pytest 9.1.0 / expected 40 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                           40     2     0    38      0    1    0.389
+default    oracle                                         40    40     0     0      1    0    0.270
+alternate  noop                                           40     2     0    38      0    1    0.389
+alternate  oracle                                         40    40     0     0      1    0    0.270
+alternate  default_replay                                 40    34     6     0      0    1    0.299
+default    alternate_replay                               40    35     5     0      0    1    0.292
+default    extra_passing_test                             41    41     0     0      0    2    0.537
+default    missing_passing_test                           39    39     0     0      0    2    0.315
+default    ignore_time_span                               40    32     8     0      0    1    0.310
+default    ignore_approval                                40    35     5     0      0    1    0.299
+default    ignore_threshold                               40    35     5     0      0    1    0.294
+default    discard_spanning_project                       40    34     6     0      0    1    0.310
+
+verifiers_env/tests/test_env.py   11 passed in 2.47s
+
+SHA256
+3285b7d2cbb1817966018c66250f2f41fd0ccfd92b1aa9bd5e3d4ee50387914b  harbor_task/tests/test.sh
+522ac7ae4d8e03ddb403d52c83dc9e20ff79f22434d3f32204923cfae72ecd6c  harbor_task/solution/solve.sh
+42a30510b2f5c6371069e8a960121ef029dcb4baf83393307843a05f48b218bf  harbor_task/task.toml
+b2b0cd159bf8ba7cbb8e032e10b9df99ba72dcb110a8ccec7df3e24c3e949779  harbor_task/instruction.md
+4a7370a28da7a0d4727b25bfb855ca8242ed6b2eddf291b9d581e5b802f0b421  harbor_task/tests/test_outputs.py
+222c035f80dbe8fcbbab86163fceba2be24f67af81257f4ef4ee20fc32ad52fd  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+678c98c89e61cf25b2c86371bc3f42b8abcd0229908635b68ad5c6139cbe7f82  default oracle report
+ad41e2b9d19dd2edb88d6044cf0f0a502abf5ffcbdea86d01b9a8b5659f7169f  alternate oracle report

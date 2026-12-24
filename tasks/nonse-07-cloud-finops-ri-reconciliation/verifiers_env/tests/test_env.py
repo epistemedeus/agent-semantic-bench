@@ -169,3 +169,31 @@ def test_candidate_pythonpath_never_exported(tmp_path: Path) -> None:
     text = (task_dir / "tests" / "test.sh").read_text(encoding="utf-8")
     assert "PYTHONPATH=" not in text.replace("unset PYTHONPATH", "")
     assert "unset PYTHONPATH PYTHONSTARTUP PYTHONUSERBASE PYTHONHOME PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONINSPECT" in text
+
+
+def test_unrelated_known_evidence_fails_on_each_row_type(tmp_path: Path) -> None:
+    import json
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    original = (work / OUT).read_text()
+    for section in ("commitments", "cost_centers", "invoice_adjustments"):
+        doc = json.loads(original)
+        evidence = doc[section][0]["evidence_ids"]
+        evidence.append("INV-GCP-04")
+        evidence.sort()
+        (work / OUT).write_text(json.dumps(doc))
+        res = grade_workspace(work, verifier_python=sys.executable)
+        assert res.reward == 0 and res.returncode == 1
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env = load_environment(verifier_python=sys.executable)
+    task, work = _starter(tmp_path)
+    _oracle(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _oracle(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

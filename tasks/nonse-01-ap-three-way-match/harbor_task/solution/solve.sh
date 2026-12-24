@@ -14,7 +14,7 @@ python3 -I - <<'PY'
 import json
 import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_EVEN
 
 APP = os.environ["APP_DIR"]
@@ -80,11 +80,25 @@ def bank_change_emails(v):
     return out
 
 
-def callback_verified(v):
+def verified_change(v, request):
+    # SOP 8.3 applies to this request, not an earlier account on file.
+    sent = datetime.fromisoformat(request["timestamp"])
+    match = re.search(r"account ending (\d{4})\b", etext(request), re.I)
+    last4 = match.group(1) if match else None
+    changed = v.get("bank_last_changed_date")
+    if (v.get("bank_verified_by") and changed and sent.date() <= d(changed) <= REVIEW
+            and last4 and last4 == v["bank_account_last4"]):
+        return True
     for m in chats:
-        if m["channel"] in ("#ap-ops", "#vendor-compliance") and v["vendor_id"] in json.dumps(m.get("refs", {})):
-            if "callback verified" in m["text"].lower():
-                return True
+        refs = m.get("refs", {})
+        when = datetime.fromisoformat(m["timestamp"])
+        if (m["channel"] not in ("#ap-ops", "#vendor-compliance")
+                or refs.get("vendor_id") != v["vendor_id"] or when < sent or when.date() > REVIEW):
+            continue
+        linked = (refs.get("email_id") == request["email_id"] if refs.get("email_id")
+                  else last4 and f"ending {last4}" in m["text"])
+        if linked and m["text"].lower().startswith("callback verified:"):
+            return True
     return False
 
 
@@ -141,7 +155,7 @@ for inv in batch:
     rationale = None
 
     # 1. Section 8 fraud hold
-    if bank_change_emails(v) and not callback_verified(v):
+    if any(not verified_change(v, request) for request in bank_change_emails(v)):
         disp, rationale = "HOLD_FRAUD_REVIEW", "UNVERIFIED_BANK_CHANGE"
 
     # 2. Section 5 duplicates

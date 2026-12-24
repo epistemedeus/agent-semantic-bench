@@ -341,9 +341,7 @@ async def _handle_client(
         headers: dict[str, str] = {}
         while True:
             line = await asyncio.wait_for(reader.readline(), timeout=10.0)
-            if not line or line in (b"
-", b"
-"):
+            if not line or line in (b"\r\n", b"\n"):
                 break
             decoded = line.decode("latin-1").strip()
             if ":" in decoded:
@@ -369,22 +367,14 @@ async def _handle_client(
         final_headers["Connection"] = "close"
         for k, v in final_headers.items():
             head_lines.append(f"{k}: {v}")
-        raw_response = ("
-".join(head_lines) + "
-
-").encode("latin-1") + payload
+        raw_response = ("\r\n".join(head_lines) + "\r\n\r\n").encode("latin-1") + payload
         writer.write(raw_response)
         await writer.drain()
     except Exception as exc:
         err = json.dumps({"error": "INTERNAL_ERROR", "message": str(exc)}).encode("utf-8")
         raw = (
-            f"HTTP/1.1 500 Internal Server Error
-Content-Type: application/json
-"
-            f"Content-Length: {len(err)}
-Connection: close
-
-"
+            f"HTTP/1.1 500 Internal Server Error\r\nContent-Type: application/json\r\n"
+            f"Content-Length: {len(err)}\r\nConnection: close\r\n\r\n"
         ).encode("latin-1") + err
         try:
             writer.write(raw)

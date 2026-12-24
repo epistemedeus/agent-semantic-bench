@@ -28,7 +28,7 @@ Normalized units = instance count x factor.
 
 ## 3. Commitment configuration changes
 
-A convertible RI exchange confirmed in correspondence takes effect at the stated UTC instant. Split the month at that instant: usage before the instant is matched against the original configuration and cost, usage from the instant onward against the new configuration and cost. For CMT-03 the exchange is effective 2026-11-16T00:00:00Z, so November 1 to 15 (360 hours) use the original configuration and November 16 to 30 (360 hours) use the exchanged configuration. The commitment cost of a changed commitment is the sum over its configuration segments of segment hours x segment effective hourly cost.
+A convertible RI exchange confirmed in correspondence takes effect at the stated UTC instant. Split the month at that instant: usage before the instant is matched against the original configuration and cost, usage from the instant onward against the new configuration and cost. The TAM confirmation supplies the effective date and revised terms. The commitment cost of a changed commitment is the sum over its configuration segments of segment hours x segment effective hourly cost.
 
 ## 4. Eligibility
 

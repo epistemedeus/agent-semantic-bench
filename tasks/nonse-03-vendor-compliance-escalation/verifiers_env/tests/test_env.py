@@ -158,3 +158,15 @@ def test_symlinked_output_file_rejected(tmp_path: Path) -> None:
     res = env.score(work)
     assert res.reward == 0.0
     assert not res.passed
+
+
+def test_alternate_corpus_rejects_default_report_and_accepts_fresh_solve(tmp_path: Path) -> None:
+    env, task, work = _fresh(tmp_path)
+    _oracle(task, work)
+    build = task.data.starter_app_dir.parent / "alternate.py"
+    subprocess.run([sys.executable, "-I", str(build)], cwd=work, check=True)
+    replay = env.score(work)
+    assert replay.returncode == 1 and replay.reward == 0
+    _oracle(task, work)
+    fresh = env.score(work)
+    assert fresh.passed and fresh.reward == 1, fresh.stdout + fresh.stderr

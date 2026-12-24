@@ -96,27 +96,27 @@ crm = jsonl("crm_pipeline")
 ledger = jsonl("ap_ar_ledger")
 
 # Scheduled maintenance windows and whether each was announced >= 48h before start.
-WINDOW_RE = re.compile(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) to (\d{2}:\d{2}) ET")
+WINDOW_RE = re.compile(r"(\d{4}-\d{2}-\d{2}) (?:from )?(\d{2}:\d{2}) to (\d{2}:\d{2}) ET")
 notices = {}
-for em in emails:
-    text = em["subject"] + " " + em["body"]
-    if "maintenance" not in em.get("tags", []) and "patch window" not in em["subject"].lower():
-        continue
-    m = WINDOW_RE.search(text)
-    if not m:
-        continue
-    s = datetime.fromisoformat(m.group(1) + "T" + m.group(2) + ":00").replace(tzinfo=ET)
-    e = datetime.fromisoformat(m.group(1) + "T" + m.group(3) + ":00").replace(tzinfo=ET)
-    mid = em.get("refs", {}).get("maintenance_id")
-    announced = dt(em["timestamp"])
-    notices.setdefault(mid or (s, e), {"id": mid, "start": s, "end": e, "announced": [announced], "notice_ids": []})
-    notices[mid or (s, e)]["notice_ids"].append(em["email_id"])
-for msg in chats:
-    mid = msg.get("refs", {}).get("maintenance_id")
-    if mid and mid in notices:
-        notices[mid]["notice_ids"].append(msg["msg_id"])
+for record in emails + chats:
+    mid = record.get("refs", {}).get("maintenance_id")
+    text = record.get("text", record.get("subject", "") + " " + record.get("body", ""))
+    match = WINDOW_RE.search(text)
+    if not mid:
+        if not match or not any(term in text.lower() for term in ("maintenance", "patch window")):
+            continue
+        mid = match.groups()
+    window = notices.setdefault(mid, {"announced": [], "notice_ids": []})
+    if match:
+        day, start, end = match.groups()
+        window["start"] = datetime.fromisoformat(day + "T" + start).replace(tzinfo=ET)
+        window["end"] = datetime.fromisoformat(day + "T" + end).replace(tzinfo=ET)
+    window["announced"].append(dt(record["timestamp"]))
+    window["notice_ids"].append(record.get("email_id") or record["msg_id"])
 windows = []
 for w in notices.values():
+    if "start" not in w:
+        continue
     first = min(w["announced"])
     w["excluded"] = (w["start"] - first) >= timedelta(hours=48)
     windows.append(w)

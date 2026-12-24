@@ -1,0 +1,36 @@
+epistemedeus/nonse-05-freight-customs-landed-cost
+Local Python 3.12.13 / pytest 9.1.0 / expected 103 tests
+Ran tests/test.sh in a fresh copy of the same corpus with only output/ transferred.
+Verified a single reward.txt containing 0 or 1 followed by one newline.
+Exit 1 denotes a rejected report. Exit 2 denotes an unexpected suite size in these runs.
+The elapsed column measures verifier wall time in seconds.
+
+corpus     case                                        tests  pass  fail error reward exit  elapsed
+default    noop                                          103     1     1   101      0    1    0.840
+default    oracle                                        103   103     0     0      1    0    0.315
+alternate  noop                                          103     1     1   101      0    1    0.805
+alternate  oracle                                        103   103     0     0      1    0    0.304
+alternate  default_replay                                103    96     7     0      0    1    0.351
+default    alternate_replay                              103    96     7     0      0    1    0.338
+default    extra_passing_test                            104   104     0     0      0    2    0.556
+default    missing_passing_test                          102   102     0     0      0    2    0.338
+default    double_threshold                              103    93    10     0      0    1    0.362
+default    exclusive_threshold                           103    96     7     0      0    1    0.340
+default    accept_pending_exam                           103    96     7     0      0    1    0.334
+default    ignore_rescission_time                        103    92    11     0      0    1    0.363
+default    round_half_up                                 103    82    21     0      0    1    0.424
+default    round_half_down                               103    98     5     0      0    1    0.324
+
+verifiers_env/tests/test_env.py   19 passed in 7.36s
+
+SHA256
+aeb0f5fdda124262f38690b7906325c7f03479618c24b0aac6334c54f457512f  harbor_task/tests/test.sh
+93afc2386f579325c840a79a7807725329048819b567f8ec52b8c06b31b83f4d  harbor_task/solution/solve.sh
+c6f8967a53ce137d178a340a806aeab2db531d5206dbe602a17e99fee1987e8c  harbor_task/task.toml
+3d872211577581a6f8ee48930186d3c815ce2cd8c59370d0a7e65aefc88d410f  harbor_task/instruction.md
+88c4d5c4d3f430e7ab73c8e12e58ea20aae7a6636bbcc32c2f4f1fc440c4751a  harbor_task/tests/test_outputs.py
+7cd5e1ec00986096a85d585bb824b63413295f3a12d9f35c8b8b803efd5e3043  harbor_task/environment/alternate.py
+6d2454db381a28b213636fe938792fb2256c33670ee24616349887ee1d1e2ae9  harbor_task/environment/Dockerfile
+48fe5fc1e720547aa39fce97fc4b49e0069a17caa086472345a83aa098a8e895  harbor_task/environment/requirements.txt
+7ff3ef03011852d65faceb0d877e2fc05ef9f77849257d022723be059b424608  default oracle report
+44d62b7a1445cd6bf6f4acfe76716d8c97bd56e494f689a3deb2adc490d0973c  alternate oracle report

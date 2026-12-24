@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/x402-facilitator-split-brain"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "distributed-systems-security-debugging"
+difficulty = "hard"
+difficulty_explanation = "12-file async Python x402 payment gateway, facilitator, and SQLite ledger with 5 coupled cross-layer defects: concurrent idempotency-key retry split-brain causing double settlement and double credit, optimistic HTTP 200 on ambiguous facilitator timeout instead of PENDING_RECONCILIATION with locked nonce and deterministic reconciliation, cross-chain and alias nonce replay across Base and Solana with weak uncanonicalized signatures, float atomic-unit rounding and blended multi-rail balances with missing payTo/contract enforcement, and retry HTTP 402 responses dropping x402 v2 PAYMENT-REQUIRED extensions.bazaar plus X-Pilot-QA metric pollution. Unit smoke tests pass out of the box."
+tags = ["x402", "bazaar", "facilitator", "split-brain", "sqlite", "asyncio", "idempotency", "base-usdc", "solana-usdc", "security", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

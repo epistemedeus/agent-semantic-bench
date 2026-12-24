@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "epistemedeus/openapi-schema-evolution-compiler"
+authors = [{ name = "Lucian Constantinescu" }]
+
+[metadata]
+category = "compiler-and-static-analysis"
+difficulty = "hard"
+difficulty_explanation = "12-file Python stdlib OpenAPI 3.1 schema migration and backwards-compatibility compiler with coupled cross-layer bugs: RFC 6901 JSON Pointer unescaping and URI fragment decoding, transitive $ref indirection with JSON Schema 2020-12 sibling keyword preservation and allOf merging, coinductive cycle termination replacing shallow depth truncation, contravariant request vs covariant response variance rules, discriminator.mapping and structural union matching, explicit additionalProperties variance plus recursive strict-gate auditing, and deterministic phased migration plan generation. Unit smoke tests pass out of the box."
+tags = ["openapi", "json-schema", "rfc6901", "variance", "discriminated-unions", "additionalProperties", "cycles", "compiler", "harbor", "rl-verifier"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

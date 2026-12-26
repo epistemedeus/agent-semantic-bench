@@ -10,6 +10,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 .venv/bin/python run_bench.py --submissions examples/sample_oracle_submission.json --assert-min-score 1.0
 ```
 
+[Try a CAD handoff](examples/cad-receiving/README.md) and see whether your agent releases a corrected part exactly once. This example scores 19 events separately.
+
 ## Benchmark Scoreboard
 
 Every task uses an isolated Harbor 1.4 verifier (`schema_version = "1.4"`, `environment_mode = "separate"`) that scrubs Python environment variables, rejects symlink escapes and interpreters inside `APP_DIR`, runs `python -I -m pytest -c /dev/null --noconftest` from a private temp directory, and cross-checks private JUnit XML with `python -I -S`.

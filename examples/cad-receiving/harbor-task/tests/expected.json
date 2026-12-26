@@ -1,0 +1,120 @@
+{
+  "note": "Hand-written decisions from fixture construction, not from receive.py output.",
+  "omitted_ambiguous": [],
+  "decisions": [
+    {
+      "delivery": "D01",
+      "status": "REVISION",
+      "release": false,
+      "reason": "PO100 targets revision B; the event revision is A. Holds do not consume first release."
+    },
+    {
+      "delivery": "D02",
+      "status": "LINES",
+      "release": false,
+      "reason": "Required pair is (L1, BRACKET); the snapshot offers (L1, WRONG)."
+    },
+    {
+      "delivery": "D03",
+      "status": "BYTES",
+      "release": false,
+      "reason": "Named file missing.stp is absent."
+    },
+    {
+      "delivery": "D04",
+      "status": "BYTES",
+      "release": false,
+      "reason": "bracket.stp exists but the manifest SHA-256 does not match the file bytes."
+    },
+    {
+      "delivery": "D05",
+      "status": "TRANSFER",
+      "release": false,
+      "reason": "bad.stp hash matches, but OCCT STEPControl_Reader cannot read it."
+    },
+    {
+      "delivery": "D06",
+      "status": "TRANSFER",
+      "release": false,
+      "reason": "noroot.stp is readable ISO-10303-21 with zero candidate roots."
+    },
+    {
+      "delivery": "D07",
+      "status": "SOLID",
+      "release": false,
+      "reason": "mixed.stp contains a box solid plus a loose face that round-trips as a shell outside any solid."
+    },
+    {
+      "delivery": "D08",
+      "status": "SOLID",
+      "release": false,
+      "reason": "two_solids.stp has two solid occurrences; line L1 requires bodies 1."
+    },
+    {
+      "delivery": "D09",
+      "status": "SOLID",
+      "release": false,
+      "reason": "open_shell.stp is a shell of five box faces and is not closed."
+    },
+    {
+      "delivery": "D10",
+      "status": "READY",
+      "release": true,
+      "reason": "First valid PO100 box after earlier holds. First READY of the order releases."
+    },
+    {
+      "delivery": "D11",
+      "status": "READY",
+      "release": false,
+      "reason": "PO100 is READY again; the order was already released."
+    },
+    {
+      "delivery": "D12",
+      "status": "LINES",
+      "release": false,
+      "reason": "PO200 requires (L1, PIN) and (L2, BLOCK); the snapshot omits L2."
+    },
+    {
+      "delivery": "D13",
+      "status": "READY",
+      "release": true,
+      "reason": "PIN cylinder is one solid; BLOCK file has two solids matching bodies 2. First READY of PO200."
+    },
+    {
+      "delivery": "D14",
+      "status": "BYTES",
+      "release": false,
+      "reason": "First D14 snapshot for PO300 has a mismatched ball.stp hash."
+    },
+    {
+      "delivery": "D14",
+      "status": "READY",
+      "release": true,
+      "reason": "Corrected D14 snapshot replaces the held package under the same delivery ID. First READY of PO300."
+    },
+    {
+      "delivery": "D15",
+      "status": "READY",
+      "release": false,
+      "reason": "PO300 sphere is valid again; duplicate release is not allowed."
+    },
+    {
+      "delivery": "D16",
+      "status": "READY",
+      "release": false,
+      "reason": "Line identity is the (line, part) pair, not file content. Sphere under PIN and repeated box instances under BLOCK with bodies 2 are accepted. PO200 already released."
+    },
+    {
+      "delivery": "D17",
+      "status": "REVISION",
+      "release": false,
+      "reason": "Revision Z differs from PO100 revision B, so REVISION applies before the LINES mismatch."
+    },
+    {
+      "delivery": "D18",
+      "status": "LINES",
+      "release": false,
+      "reason": "Snapshot adds extra pair (L2, EXTRA) that the order does not require."
+    }
+  ]
+}

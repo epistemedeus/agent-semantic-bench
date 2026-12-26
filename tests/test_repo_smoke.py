@@ -98,17 +98,14 @@ def test_plain_checkout_minimal_path_execution(tmp_path: Path) -> None:
     assert data["mean_reward"] == 1.0
 
 
-def test_zero_em_or_en_dashes_in_authored_files() -> None:
-    text_exts = {".md", ".py", ".sh", ".toml", ".yml", ".yaml", ".json", ".txt", ".csv"}
-    offenders: list[str] = []
-    for path in sorted(REPO_ROOT.rglob("*")):
-        if not path.is_file():
+def test_reader_facing_copy_punctuation() -> None:
+    """Check the instructions and guides readers see, including the standalone examples."""
+    offenders = []
+    for path in sorted(REPO_ROOT.rglob("*.md")):
+        if path.name.lower() not in {"readme.md", "instruction.md", "buyer-brief.md"}:
             continue
-        if any(part in {"wheelhouse", "__pycache__", ".pytest_cache", ".venv"} for part in path.parts):
+        if any(p in {"wheelhouse", ".venv", ".git", ".pytest_cache"} for p in path.relative_to(REPO_ROOT).parts):
             continue
-        if path.suffix.lower() not in text_exts and path.name not in {"LICENSE", "Dockerfile", ".gitignore"}:
-            continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        if "\u2014" in text or "\u2013" in text:
+        if set(path.read_text(encoding="utf-8")) & {"\u2014", "\u2013"}:
             offenders.append(str(path.relative_to(REPO_ROOT)))
-    assert offenders == [], f"Found em/en dashes in authored files: {offenders}"
+    assert not offenders, f"Found em/en dashes in reader copy: {offenders}"

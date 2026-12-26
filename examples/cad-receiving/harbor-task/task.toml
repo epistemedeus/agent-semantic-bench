@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = ["/app/receive.py"]
+
+[task]
+name = "neomorphic/receive-replacement"
+version = "1.0.0"
+authors = [{ name = "Neomorphic LLC" }]
+description = "Decide which revised CAD packages are ready for engineering review."
+keywords = ["cad", "step", "occt", "python"]
+
+[metadata]
+difficulty = "medium"
+category = "engineering"
+tags = ["cad", "step", "review-queue"]
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+
+[agent]
+timeout_sec = 180.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+workdir = "/app"
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

@@ -15,6 +15,8 @@ The test exchanged 69 pairs of equal-length episodes in memory. It used 16,798 f
 
 [See the closest miss and method](review.md) · [Inspect the per-episode counts](evidence.json) · [Download the reader](holdout.py)
 
+[Recover the T block’s pose](../pusht-pose/README.md) when the pusher and camera agree but the reward looks wrong. Two PushT datasets share every action and disagree on 21,726 rewards.
+
 ## Try this on a delivery
 
 Ask for the source episode ID, camera file and start and end frame for each segment. Keep one trusted copy of that mapping before conversion. Trace a single episode from the delivered rows back to the frames the training reader actually returns.

@@ -1,0 +1,971 @@
+{
+  "inputs": {
+    "pusht.zip": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/training/pusht.zip",
+      "bytes": 30988725,
+      "sha256": "63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9"
+    },
+    "pusht.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht/resolve/7628202a2180972f291ba1bc6723834921e72c19/data/chunk-000/file-000.parquet",
+      "bytes": 674393,
+      "sha256": "9abc0431f12d10c33b5b37b1bf1e6e557c8ae1c8c29fb86658969e48fcbbbf01",
+      "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+      "repo": "lerobot/pusht"
+    },
+    "pusht.episodes.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht/resolve/7628202a2180972f291ba1bc6723834921e72c19/meta/episodes/chunk-000/file-000.parquet",
+      "bytes": 106584,
+      "sha256": "bc1226f33d3d1635ec1954f9942073709be8e106fde5f4f16b9d52edc4e0ebc4",
+      "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+      "repo": "lerobot/pusht"
+    },
+    "pusht_image.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht_image/resolve/1b84c4882e2ab57ccfa3135e4becec6448a32f22/data/chunk-000/file-000.parquet",
+      "bytes": 31496298,
+      "sha256": "1fc5d0fe21b73c2cd4aadbb7b5584b04bd6bde3d5593277ae7ec99a85ca67dbf",
+      "revision": "1b84c4882e2ab57ccfa3135e4becec6448a32f22",
+      "repo": "lerobot/pusht_image"
+    },
+    "pusht_image.episodes.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht_image/resolve/1b84c4882e2ab57ccfa3135e4becec6448a32f22/meta/episodes/chunk-000/file-000.parquet",
+      "bytes": 110500,
+      "sha256": "7802021e7cf69e823b35e5d33e5412f4b0fd0ee6f385991cb6db937e1df9af01",
+      "revision": "1b84c4882e2ab57ccfa3135e4becec6448a32f22",
+      "repo": "lerobot/pusht_image"
+    },
+    "pusht_keypoints.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht_keypoints/resolve/ace8c161a68bc025c21a5f29f85b86a9a2c5e64b/data/chunk-000/file-000.parquet",
+      "bytes": 1979773,
+      "sha256": "8b4d978eeeb99254ddead01e79ee70d95a0416e27438ca9438c89a1682598ae0",
+      "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+      "repo": "lerobot/pusht_keypoints"
+    },
+    "pusht_keypoints.episodes.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht_keypoints/resolve/ace8c161a68bc025c21a5f29f85b86a9a2c5e64b/meta/episodes/chunk-000/file-000.parquet",
+      "bytes": 256476,
+      "sha256": "cdeb650a03b1a0e321469bbdc6749c8d9749bac2657a7bf64466e21ed40792e1",
+      "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+      "repo": "lerobot/pusht_keypoints"
+    },
+    "pusht-2024-05-02.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht/resolve/fdf9251aeeac2df13e4f421c99f92f2d771f8b9b/data/train-00000-of-00001.parquet",
+      "bytes": 736434,
+      "sha256": "125d548632fb0d9c00654921c66267417e9333adfcb99f2dca2f8f428d206c75",
+      "revision": "fdf9251aeeac2df13e4f421c99f92f2d771f8b9b",
+      "repo": "lerobot/pusht",
+      "committed": "2024-05-02T13:10:01.000Z"
+    },
+    "pusht_image-2024-05-12.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht_image/resolve/c47a58c8e397ccd0f3a3517240ac98bcea2c7a47/data/train-00000-of-00001.parquet",
+      "bytes": 31984994,
+      "sha256": "f46907501b27dd7b10024af2464afee8533904accaccd8d3525b58a41bade46f",
+      "revision": "c47a58c8e397ccd0f3a3517240ac98bcea2c7a47",
+      "repo": "lerobot/pusht_image",
+      "committed": "2024-05-12T18:03:01.000Z"
+    },
+    "pusht-2024-07-04.parquet": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht/resolve/106b72a425f992eb0e238df211ebc6cf7260133a/data/train-00000-of-00001.parquet",
+      "bytes": 740207,
+      "sha256": "7971c21bf4b64d470a4a5ecf53d07140ad383d39123b2bdf9ef64477082f1bba",
+      "revision": "106b72a425f992eb0e238df211ebc6cf7260133a",
+      "repo": "lerobot/pusht",
+      "committed": "2024-07-04T15:29:45.000Z"
+    },
+    "pusht.mp4": {
+      "url": "https://huggingface.co/datasets/lerobot/pusht/resolve/7628202a2180972f291ba1bc6723834921e72c19/videos/observation.image/chunk-000/file-000.mp4",
+      "bytes": 6890970,
+      "sha256": "f58d11857651dad5983c021b56a50a68a6ce19068834c1fb5cac099219fb3a78",
+      "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+      "repo": "lerobot/pusht"
+    }
+  },
+  "optional_input": {
+    "raw_tree.json": {
+      "url": "https://huggingface.co/api/datasets/lerobot-raw/pusht_raw/tree/f93fc57921866e96d8ae00efbe5bb146a04b088f?recursive=true",
+      "revision": "f93fc57921866e96d8ae00efbe5bb146a04b088f",
+      "check": "Git blob OIDs of every uncompressed Zarr member, excluding repository metadata"
+    }
+  },
+  "sources": {
+    "dp_training_config": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/config/task/pusht_image.yaml#L30-L37",
+      "sha256": "05feecc45a4acd0912ba1ffbb4027b702448f30a3e86e0c89b7d8fc0ba0783d9"
+    },
+    "dp_writer": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/demo_pusht.py#L82-L113",
+      "sha256": "0c2f5ff77305f29c9e547c7461b3874e8de1cfafa94f3d91d085aeeb8a713e14"
+    },
+    "dp_state": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/env/pusht/pusht_env.py#L154-L180",
+      "sha256": "759107dc0ea6017b8afe3380ce23817713edf26af725fc4f03c0416ced940bd0"
+    },
+    "dp_step": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/env/pusht/pusht_env.py#L124-L138",
+      "sha256": "759107dc0ea6017b8afe3380ce23817713edf26af725fc4f03c0416ced940bd0"
+    },
+    "dp_goal": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/env/pusht/pusht_env.py#L304-L316",
+      "sha256": "759107dc0ea6017b8afe3380ce23817713edf26af725fc4f03c0416ced940bd0"
+    },
+    "dp_shape": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/env/pusht/pusht_env.py#L342-L364",
+      "sha256": "759107dc0ea6017b8afe3380ce23817713edf26af725fc4f03c0416ced940bd0"
+    },
+    "dp_loader": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/dataset/pusht_image_dataset.py#L62-L82",
+      "sha256": "1c3cc71f10cdf71d0bfbea411068a62ef876ee7508dfd7c1d1cfbe770650b0f5"
+    },
+    "dp_eval": {
+      "url": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/env_runner/pusht_image_runner.py#L230-L249",
+      "sha256": "84faa24e803635fe1f07b1907ef04fcb74d07c6ecfce5f2ff598601019232f03"
+    },
+    "source_download": {
+      "url": "https://github.com/huggingface/lerobot/blob/89c6be84caf5a628c04adcba05821d70b054f25a/lerobot/common/datasets/push_dataset_to_hub/_download_raw.py#L54-L63",
+      "sha256": "72a71fe0e171cb45bd6d485820a26b97d55be58cdd267f0af06de2454a552d0b"
+    },
+    "may_cli": {
+      "url": "https://github.com/huggingface/lerobot/blob/89c6be84caf5a628c04adcba05821d70b054f25a/lerobot/scripts/push_dataset_to_hub.py#L69-L72",
+      "sha256": "ed1c99ce1cdedab3d92627434fd074c2313e5ea43b21d66beca080f31ea69003"
+    },
+    "may_converter": {
+      "url": "https://github.com/huggingface/lerobot/blob/89c6be84caf5a628c04adcba05821d70b054f25a/lerobot/common/datasets/push_dataset_to_hub/pusht_zarr_format.py#L89-L157",
+      "sha256": "b62d975c6c971fb2f96d6b623d65a0f38094bce6ef1898c673937a1761531320"
+    },
+    "image_cli": {
+      "url": "https://github.com/huggingface/lerobot/blob/01eae09ba6efb0a287f1da021e9a693e4905d4c7/lerobot/scripts/push_dataset_to_hub.py#L80-L83",
+      "sha256": "f01f156ad03c395625388596e4cf71b994bd27d0df5d2cad8b12259660fc188d"
+    },
+    "image_converter": {
+      "url": "https://github.com/huggingface/lerobot/blob/01eae09ba6efb0a287f1da021e9a693e4905d4c7/lerobot/common/datasets/push_dataset_to_hub/pusht_zarr_format.py#L104-L172",
+      "sha256": "6e329b761d0cad5e4ecb67ada1b95275f3a00b4aa05fc5af229945ecb24a4a90"
+    },
+    "pre_merge_july": {
+      "url": "https://github.com/huggingface/lerobot/blob/6b46e6a3a8a7a02e335abd897766c46b2bf742b6/lerobot/common/datasets/push_dataset_to_hub/pusht_zarr_format.py#L122-L198",
+      "sha256": "b508ffb7a0704cdc5bbabe5c819b769b6eb35d774a67844bca83950f8b3353d3"
+    },
+    "july_cli": {
+      "url": "https://github.com/huggingface/lerobot/blob/a4d77b99f0d731a5e82b0feab7eb8341de475fb3/lerobot/scripts/push_dataset_to_hub.py#L113-L118",
+      "sha256": "173a97f47c6401851ad77df7db991290d57200a945ed1202ff2739d23f937824"
+    },
+    "july_converter": {
+      "url": "https://github.com/huggingface/lerobot/blob/a4d77b99f0d731a5e82b0feab7eb8341de475fb3/lerobot/common/datasets/push_dataset_to_hub/pusht_zarr_format.py#L75-L198",
+      "sha256": "b508ffb7a0704cdc5bbabe5c819b769b6eb35d774a67844bca83950f8b3353d3"
+    },
+    "image_branch_lock": {
+      "url": "https://github.com/huggingface/lerobot/blob/1d9433b4113270ea3ca434b88cd9605a59cdb6e5/poetry.lock#L1052-L1053",
+      "sha256": "358325c148bf1cd58d60e45ab63409d7401ed6d1b68d480dbf9805f08233af5a"
+    },
+    "july_branch_lock": {
+      "url": "https://github.com/huggingface/lerobot/blob/6b46e6a3a8a7a02e335abd897766c46b2bf742b6/poetry.lock#L1111-L1112",
+      "sha256": "96837c0340980e57455ee4cfb9afb8894a3c53c74a4f618dc7676c9022f16f6c"
+    },
+    "july_merged_lock": {
+      "url": "https://github.com/huggingface/lerobot/blob/a4d77b99f0d731a5e82b0feab7eb8341de475fb3/poetry.lock#L1114-L1115",
+      "sha256": "621121710e7c8312bc270baac77d75695d013991afa45a65a4126f905ac89ee9"
+    },
+    "july_merged_pymunk": {
+      "url": "https://github.com/huggingface/lerobot/blob/a4d77b99f0d731a5e82b0feab7eb8341de475fb3/poetry.lock#L2916-L2917",
+      "sha256": "621121710e7c8312bc270baac77d75695d013991afa45a65a4126f905ac89ee9"
+    },
+    "v3_concat": {
+      "url": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/scripts/convert_dataset_v21_to_v30.py#L192-L210",
+      "sha256": "18e1a1188a6bec0a3ff87d00387460145310bb73bbc7a06fa5f037acda24e7a1"
+    },
+    "diffusion_loss": {
+      "url": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/policies/diffusion/modeling_diffusion.py#L354-L406",
+      "sha256": "dcb98927f1693ec8e762224232a91d460712084cf073bdd8bc25be61ed75be9c"
+    },
+    "online_eval": {
+      "url": "https://github.com/huggingface/lerobot/blob/bba596a450a12705ae1641bd7e42354af137d54f/src/lerobot/scripts/lerobot_eval.py#L356-L371",
+      "sha256": "d27e825e81e81d173946029b15aefd5ec6f1ae9ba0b74578637d78506d11a138"
+    },
+    "old_tee": {
+      "url": "https://github.com/huggingface/gym-pusht/blob/2061b8fd4be54095a5099d3b44cdd97a3855caf0/gym_pusht/envs/pusht.py#L461-L489",
+      "sha256": "4ae88c4f022ce9d521bf70680364ebbbd70735fa91742d25850c14dd7db7db5e"
+    },
+    "new_tee": {
+      "url": "https://github.com/huggingface/gym-pusht/blob/291cca77e8cca3f148628e3420f308609904a1c4/gym_pusht/envs/pusht.py#L487-L518",
+      "sha256": "d82ff093bcb01ccc21adedfb5545f435e9eb1fbdbba4f103768b0a8a23725f8f"
+    },
+    "corners": {
+      "url": "https://github.com/huggingface/gym-pusht/blob/291cca77e8cca3f148628e3420f308609904a1c4/gym_pusht/envs/pusht.py#L520-L541",
+      "sha256": "d82ff093bcb01ccc21adedfb5545f435e9eb1fbdbba4f103768b0a8a23725f8f"
+    },
+    "reset": {
+      "url": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/gym_pusht/envs/pusht.py#L456-L465",
+      "sha256": "8d3b6b7d065e46fb2bf945b196068cd6c96c107e9644b2606f5ac4d8e7452ff2"
+    },
+    "online_reward": {
+      "url": "https://github.com/huggingface/gym-pusht/blob/e49cf07fd32ad6e69443af2921dd8343b0f9ad7d/gym_pusht/envs/pusht.py#L232-L263",
+      "sha256": "8d3b6b7d065e46fb2bf945b196068cd6c96c107e9644b2606f5ac4d8e7452ff2"
+    },
+    "pymunk_6.8.0": {
+      "url": "https://github.com/viblo/pymunk/blob/ffdf84c124a77e1cc3226b4da4ab742505171b0d/pymunk/body.py#L289-L357",
+      "sha256": "3919431decb401d879e686a2506a61378a4ce0b101848628613110e2a7b59d84"
+    },
+    "pymunk_6.8.1": {
+      "url": "https://github.com/viblo/pymunk/blob/b56e6de2130095b7596d30a0cf3d39db246bda57/pymunk/body.py#L289-L357",
+      "sha256": "3919431decb401d879e686a2506a61378a4ce0b101848628613110e2a7b59d84"
+    },
+    "transform": {
+      "url": "https://github.com/slembcke/Chipmunk2D/blob/7a29dcfa49931f26632f3019582f289ba811a2b9/src/cpBody.c#L363-L456",
+      "sha256": "8ac3ccbb779da5921e0a7d06914aeefeac8e2c6d70a1cce154196a337a093027"
+    }
+  },
+  "discussion_links": [
+    "https://github.com/huggingface/gym-pusht/pull/13",
+    "https://github.com/huggingface/gym-pusht/issues/15",
+    "https://github.com/huggingface/gym-pusht/issues/16",
+    "https://github.com/huggingface/lerobot/pull/92",
+    "https://github.com/huggingface/lerobot/pull/175",
+    "https://github.com/huggingface/lerobot/pull/303",
+    "https://github.com/huggingface/lerobot/issues/470",
+    "https://github.com/huggingface/lerobot/pull/887",
+    "https://huggingface.co/datasets/lerobot/pusht/discussions/5"
+  ],
+  "chronology": {
+    "demo_first_public_commit": "https://github.com/real-stanford/diffusion_policy/commit/0d00e02b45e9e3f37f4eeb68bff076b68d9e9d44",
+    "demo_author_time": "2023-06-07T04:00:04Z",
+    "gym_fix_commit_time": "2024-07-03T13:46:55Z",
+    "july_converter_branch_time": "2024-07-04T14:23:50Z",
+    "gym13_merge": "2024-07-04T15:31:22Z",
+    "lerobot303_merge": "2024-07-09T07:27:40Z"
+  },
+  "unchanged_historical_payloads": [
+    {
+      "url": "https://huggingface.co/api/datasets/lerobot/pusht/tree/861df14c5369d1cca6f054d2fa8eefb03f4a9f20/data",
+      "date": "2024-05-04T09:41:01.000Z",
+      "path": "data/train-00000-of-00001.parquet",
+      "lfs_sha256": "125d548632fb0d9c00654921c66267417e9333adfcb99f2dca2f8f428d206c75"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/lerobot/pusht_image/tree/e9cbd95c4375cd3a75956b65933ebf2c3050644d/data",
+      "date": "2024-05-17T13:52:40.000Z",
+      "path": "data/train-00000-of-00001.parquet",
+      "lfs_sha256": "f46907501b27dd7b10024af2464afee8533904accaccd8d3525b58a41bade46f"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/lerobot/pusht_image/tree/571dd02989774fbb93d30fa3a3af94e7295a10df/data",
+      "date": "2024-07-22T07:22:47.000Z",
+      "path": "data/train-00000-of-00001.parquet",
+      "lfs_sha256": "f46907501b27dd7b10024af2464afee8533904accaccd8d3525b58a41bade46f"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/lerobot/pusht/tree/5c397095241b8ebd4906f5228c45b066e220ca20/data",
+      "date": "2024-07-19T16:25:30.000Z",
+      "path": "data/train-00000-of-00001.parquet",
+      "lfs_sha256": "7971c21bf4b64d470a4a5ecf53d07140ad383d39123b2bdf9ef64477082f1bba"
+    }
+  ],
+  "method": {
+    "comparison": "Exact numeric equality after rounding rewards to float32. MAE uses float64 differences. Labels use episode-clamped successor indices unless a control says otherwise.",
+    "direct": "Local vertices rotated around the recorded origin then translated to the stored position.",
+    "position_first": "Same shape, same rotation. Origin displaced by (I - R) times (0,45).",
+    "controls": "Shifts clamp to both ends of each episode. Scale controls divide coverage by the named value. The default is 0.95 clipped to [0,1].",
+    "pixels": "Pairs are direct then position_first. Mean across frames of exact grey pixel centers inside shape. This is a diagnostic, not measured coverage.",
+    "video": "RGB errors in byte units averaged over 25444 valid frame pairs. Compare decoded video i to raw i versus raw i+1 or i-1 with matching support.",
+    "source_hashes": "SHA256 of full source files read as bytes through GitHub CLI. Links highlight relevant ranges. Lock versions describe source snapshots only."
+  },
+  "measurements": {
+    "rows": 25650,
+    "episodes": 206,
+    "distinct_agent_action_pairs": 25650,
+    "observed_successors": 25444,
+    "repeats": 206,
+    "expected_next_done": 412,
+    "common_checks": [
+      "index",
+      "episode_index",
+      "frame_index",
+      "timestamp_10hz",
+      "observation.state",
+      "action",
+      "next.done"
+    ],
+    "all_common_checks_pass": true,
+    "files": {
+      "pusht.parquet": {
+        "success_rows": [],
+        "exact_one_rows": [],
+        "reward_mean": 0.2914402436316888,
+        "mean_episode_max": 0.8922999316048854,
+        "max": 0.9488797187805176,
+        "episodes_max_reward_ge_090": 92,
+        "episodes_max_reward_ge_095": 0,
+        "episode_metadata_verified": [
+          "episode_index",
+          "dataset_from_index",
+          "dataset_to_index",
+          "length",
+          "data/chunk_index",
+          "data/file_index",
+          "stats/next.reward/max",
+          "stats/next.success/max",
+          "stats/next.done/max"
+        ],
+        "direct": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "position_first": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "match": "direct"
+      },
+      "pusht_image.parquet": {
+        "success_rows": [
+          7389
+        ],
+        "exact_one_rows": [
+          7389
+        ],
+        "reward_mean": 0.1776121835552417,
+        "mean_episode_max": 0.453766790842547,
+        "max": 1.0,
+        "episodes_max_reward_ge_090": 4,
+        "episodes_max_reward_ge_095": 2,
+        "episode_metadata_verified": [
+          "episode_index",
+          "dataset_from_index",
+          "dataset_to_index",
+          "length",
+          "data/chunk_index",
+          "data/file_index",
+          "stats/next.reward/max",
+          "stats/next.success/max",
+          "stats/next.done/max"
+        ],
+        "direct": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "position_first": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "match": "position_first"
+      },
+      "pusht_keypoints.parquet": {
+        "success_rows": [],
+        "exact_one_rows": [],
+        "reward_mean": 0.2914402436316888,
+        "mean_episode_max": 0.8922999316048854,
+        "max": 0.9488797187805176,
+        "episodes_max_reward_ge_090": 92,
+        "episodes_max_reward_ge_095": 0,
+        "episode_metadata_verified": [
+          "episode_index",
+          "dataset_from_index",
+          "dataset_to_index",
+          "length",
+          "data/chunk_index",
+          "data/file_index",
+          "stats/next.reward/max",
+          "stats/next.success/max",
+          "stats/next.done/max"
+        ],
+        "direct": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "position_first": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "match": "direct"
+      },
+      "pusht-2024-05-02.parquet": {
+        "success_rows": [
+          7389
+        ],
+        "exact_one_rows": [
+          7389
+        ],
+        "reward_mean": 0.1776121835552417,
+        "mean_episode_max": 0.453766790842547,
+        "max": 1.0,
+        "episodes_max_reward_ge_090": 4,
+        "episodes_max_reward_ge_095": 2,
+        "direct": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "position_first": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "match": "position_first"
+      },
+      "pusht_image-2024-05-12.parquet": {
+        "success_rows": [
+          7389
+        ],
+        "exact_one_rows": [
+          7389
+        ],
+        "reward_mean": 0.1776121835552417,
+        "mean_episode_max": 0.453766790842547,
+        "max": 1.0,
+        "episodes_max_reward_ge_090": 4,
+        "episodes_max_reward_ge_095": 2,
+        "direct": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "position_first": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "match": "position_first"
+      },
+      "pusht-2024-07-04.parquet": {
+        "success_rows": [],
+        "exact_one_rows": [],
+        "reward_mean": 0.2914402436316888,
+        "mean_episode_max": 0.8922999316048854,
+        "max": 0.9488797187805176,
+        "episodes_max_reward_ge_090": 92,
+        "episodes_max_reward_ge_095": 0,
+        "direct": {
+          "unequal": 0,
+          "mae": 0.0,
+          "maximum": 0.0,
+          "success_disagreements": 0
+        },
+        "position_first": {
+          "unequal": 21726,
+          "mae": 0.16345967345818624,
+          "maximum": 0.6933919489383698,
+          "success_disagreements": 1
+        },
+        "match": "direct"
+      }
+    },
+    "controls": {
+      "pusht": {
+        "direct": {
+          "shift_-3": {
+            "unequal": 11989,
+            "mae": 0.03228628491918419,
+            "maximum": 0.513175368309021
+          },
+          "shift_-2": {
+            "unequal": 11507,
+            "mae": 0.02506745545050381,
+            "maximum": 0.4719405770301819
+          },
+          "shift_-1": {
+            "unequal": 11020,
+            "mae": 0.017233229684602246,
+            "maximum": 0.4068354368209839
+          },
+          "shift_+0": {
+            "unequal": 10330,
+            "mae": 0.008718265277811757,
+            "maximum": 0.25564098358154297
+          },
+          "shift_+1": {
+            "unequal": 0,
+            "mae": 0.0,
+            "maximum": 0.0
+          },
+          "shift_+2": {
+            "unequal": 10321,
+            "mae": 0.00871522642997622,
+            "maximum": 0.25564098358154297
+          },
+          "shift_+3": {
+            "unequal": 11002,
+            "mae": 0.017225823604653252,
+            "maximum": 0.4068354368209839
+          },
+          "scale_0.9_clipped": {
+            "unequal": 20725,
+            "mae": 0.016190909028124912,
+            "maximum": 0.05224794149398804
+          },
+          "scale_0.95_clipped": {
+            "unequal": 0,
+            "mae": 0.0,
+            "maximum": 0.0
+          },
+          "scale_0.98_clipped": {
+            "unequal": 20725,
+            "mae": 0.008921639865285078,
+            "maximum": 0.029047369956970215
+          },
+          "scale_1.0_clipped": {
+            "unequal": 20725,
+            "mae": 0.014572012100800488,
+            "maximum": 0.04744398593902588
+          },
+          "scale_0.95_unclipped": {
+            "unequal": 0,
+            "mae": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "position_first": {
+          "shift_-3": {
+            "unequal": 21684,
+            "mae": 0.16722861630360314,
+            "maximum": 0.7868415713310242
+          },
+          "shift_-2": {
+            "unequal": 21689,
+            "mae": 0.1660239981720801,
+            "maximum": 0.7799737602472305
+          },
+          "shift_-1": {
+            "unequal": 21696,
+            "mae": 0.16493923460027118,
+            "maximum": 0.7735011875629425
+          },
+          "shift_+0": {
+            "unequal": 21708,
+            "mae": 0.1640673007194792,
+            "maximum": 0.7311359643936157
+          },
+          "shift_+1": {
+            "unequal": 21726,
+            "mae": 0.16345967345818624,
+            "maximum": 0.6933919489383698
+          },
+          "shift_+2": {
+            "unequal": 21754,
+            "mae": 0.16324137898397184,
+            "maximum": 0.7080408036708832
+          },
+          "shift_+3": {
+            "unequal": 21791,
+            "mae": 0.16326770437884044,
+            "maximum": 0.72801074385643
+          },
+          "scale_0.9_clipped": {
+            "unequal": 21726,
+            "mae": 0.16035370613586394,
+            "maximum": 0.7197476029396057
+          },
+          "scale_0.95_clipped": {
+            "unequal": 21726,
+            "mae": 0.16345967345818624,
+            "maximum": 0.6933919489383698
+          },
+          "scale_0.98_clipped": {
+            "unequal": 21726,
+            "mae": 0.16542838978775432,
+            "maximum": 0.6956909894943237
+          },
+          "scale_1.0_clipped": {
+            "unequal": 21726,
+            "mae": 0.16675537422450357,
+            "maximum": 0.7007467150688171
+          },
+          "scale_0.95_unclipped": {
+            "unequal": 21726,
+            "mae": 0.1634608054119704,
+            "maximum": 0.7165946960449219
+          }
+        }
+      },
+      "pusht_image": {
+        "direct": {
+          "shift_-3": {
+            "unequal": 21553,
+            "mae": 0.14948590963928227,
+            "maximum": 0.7704143673181534
+          },
+          "shift_-2": {
+            "unequal": 21585,
+            "mae": 0.15217056710664423,
+            "maximum": 0.7499116957187653
+          },
+          "shift_-1": {
+            "unequal": 21625,
+            "mae": 0.15539527164050057,
+            "maximum": 0.72801074385643
+          },
+          "shift_+0": {
+            "unequal": 21671,
+            "mae": 0.15930503263187118,
+            "maximum": 0.7080408036708832
+          },
+          "shift_+1": {
+            "unequal": 21726,
+            "mae": 0.16345967345818624,
+            "maximum": 0.6933919489383698
+          },
+          "shift_+2": {
+            "unequal": 21791,
+            "mae": 0.16800378115349754,
+            "maximum": 0.7311359643936157
+          },
+          "shift_+3": {
+            "unequal": 21862,
+            "mae": 0.1728123491664541,
+            "maximum": 0.7735011875629425
+          },
+          "scale_0.9_clipped": {
+            "unequal": 21726,
+            "mae": 0.17621445054299223,
+            "maximum": 0.7392314374446869
+          },
+          "scale_0.95_clipped": {
+            "unequal": 21726,
+            "mae": 0.16345967345818624,
+            "maximum": 0.6933919489383698
+          },
+          "scale_0.98_clipped": {
+            "unequal": 21726,
+            "mae": 0.15669530358787578,
+            "maximum": 0.7022037506103516
+          },
+          "scale_1.0_clipped": {
+            "unequal": 21726,
+            "mae": 0.15248742868914728,
+            "maximum": 0.7077845931053162
+          },
+          "scale_0.95_unclipped": {
+            "unequal": 21726,
+            "mae": 0.16345967345818624,
+            "maximum": 0.6933919489383698
+          }
+        },
+        "position_first": {
+          "shift_-3": {
+            "unequal": 11250,
+            "mae": 0.02114801756253233,
+            "maximum": 0.40390845015645027
+          },
+          "shift_-2": {
+            "unequal": 10774,
+            "mae": 0.016410151701206594,
+            "maximum": 0.3795133978128433
+          },
+          "shift_-1": {
+            "unequal": 10288,
+            "mae": 0.011315070228758122,
+            "maximum": 0.2643744647502899
+          },
+          "shift_+0": {
+            "unequal": 9604,
+            "mae": 0.005766976093602129,
+            "maximum": 0.14307373762130737
+          },
+          "shift_+1": {
+            "unequal": 0,
+            "mae": 0.0,
+            "maximum": 0.0
+          },
+          "shift_+2": {
+            "unequal": 9599,
+            "mae": 0.00576540941957193,
+            "maximum": 0.14307373762130737
+          },
+          "shift_+3": {
+            "unequal": 10278,
+            "mae": 0.011311675134249109,
+            "maximum": 0.2643744647502899
+          },
+          "scale_0.9_clipped": {
+            "unequal": 19407,
+            "mae": 0.009859974509393871,
+            "maximum": 0.051907122135162354
+          },
+          "scale_0.95_clipped": {
+            "unequal": 0,
+            "mae": 0.0,
+            "maximum": 0.0
+          },
+          "scale_0.98_clipped": {
+            "unequal": 19408,
+            "mae": 0.005436010598992077,
+            "maximum": 0.030045628547668457
+          },
+          "scale_1.0_clipped": {
+            "unequal": 19408,
+            "mae": 0.008879533779998436,
+            "maximum": 0.049074530601501465
+          },
+          "scale_0.95_unclipped": {
+            "unequal": 1,
+            "mae": 1.1319537841320967e-06,
+            "maximum": 0.02903461456298828
+          }
+        }
+      }
+    },
+    "versions": {
+      "numpy": "2.2.6",
+      "pyarrow": "27.0.0",
+      "numcodecs": "0.18.0",
+      "shapely": "2.2.0",
+      "Pillow": "13.0.0",
+      "python": "3.12.3",
+      "GEOS": "3.14.1"
+    },
+    "keypoints": {
+      "exact_float32_scalars": 410400,
+      "max_xy_euclidean": 1.52587890625e-05,
+      "max_abs_angle_rad": 3.343651115983448e-07
+    },
+    "difference": {
+      "all": {
+        "unequal": 21726,
+        "mae": 0.16345967345818624,
+        "maximum": 0.6933919489383698
+      },
+      "observed_only": {
+        "unequal": 21520,
+        "mae": 0.16025888168967295,
+        "maximum": 0.6933919489383698
+      },
+      "direct_higher": 16263,
+      "old_higher": 5463,
+      "equal_both_zero": 3924,
+      "episodes_with_difference": 206,
+      "exactly_one_zero": 3319,
+      "equal_nonzero": 0
+    },
+    "coverage": {
+      "direct": {
+        "maximum": 0.9014357066416434,
+        "maximum_state": 4123,
+        "episodes_max_next_coverage_ge_090": 2,
+        "above_095": [],
+        "at_095": 0,
+        "closest_to_threshold": 0.04856429335835655
+      },
+      "position_first": {
+        "maximum": 0.9775829295218196,
+        "maximum_state": 7390,
+        "episodes_max_next_coverage_ge_090": 2,
+        "above_095": [
+          7390
+        ],
+        "at_095": 0,
+        "closest_to_threshold": 0.017583454974381407
+      }
+    },
+    "shift_image_labels_vs_pusht": {
+      "interior_rows": 23590,
+      "offsets": {
+        "-5": {
+          "unequal": 20041,
+          "mae": 0.15739425241429025,
+          "maximum": 0.7634967863559723
+        },
+        "-4": {
+          "unequal": 20042,
+          "mae": 0.15634732641414884,
+          "maximum": 0.7634967863559723
+        },
+        "-3": {
+          "unequal": 20047,
+          "mae": 0.1553424318471612,
+          "maximum": 0.7543541491031647
+        },
+        "-2": {
+          "unequal": 20053,
+          "mae": 0.15441970569497449,
+          "maximum": 0.7059153169393539
+        },
+        "-1": {
+          "unequal": 20064,
+          "mae": 0.1536161231414298,
+          "maximum": 0.6822675466537476
+        },
+        "0": {
+          "unequal": 20081,
+          "mae": 0.153035482091622,
+          "maximum": 0.6933919489383698
+        },
+        "1": {
+          "unequal": 20109,
+          "mae": 0.1528090184683631,
+          "maximum": 0.7080408036708832
+        },
+        "2": {
+          "unequal": 20146,
+          "mae": 0.1528005842763403,
+          "maximum": 0.72801074385643
+        },
+        "3": {
+          "unequal": 20189,
+          "mae": 0.15304207687129268,
+          "maximum": 0.7499116957187653
+        },
+        "4": {
+          "unequal": 20239,
+          "mae": 0.153511919846099,
+          "maximum": 0.7704143673181534
+        },
+        "5": {
+          "unequal": 20294,
+          "mae": 0.1541327522285884,
+          "maximum": 0.7819827944040298
+        }
+      }
+    },
+    "cases": {
+      "7389": {
+        "episode": 59,
+        "frame": 86,
+        "target": 7390,
+        "next_done": false,
+        "direct_coverage": 0.2968179282264593,
+        "old_coverage": 0.9775829295218196,
+        "direct_reward": 0.3124399185180664,
+        "old_reward": 1.0
+      },
+      "4122": {
+        "episode": 32,
+        "frame": 146,
+        "target": 4123,
+        "next_done": true,
+        "direct_coverage": 0.9014357066416434,
+        "old_coverage": 0.2532999185346781,
+        "direct_reward": 0.9488797187805176,
+        "old_reward": 0.26663148403167725
+      },
+      "7142": {
+        "episode": 57,
+        "frame": 40,
+        "target": 7143,
+        "next_done": false,
+        "direct_coverage": 0.2734602174594032,
+        "old_coverage": 0.9321825478981114,
+        "direct_reward": 0.28785285353660583,
+        "old_reward": 0.9812448024749756
+      },
+      "159": {
+        "episode": 0,
+        "frame": 159,
+        "target": 160,
+        "next_done": true,
+        "direct_coverage": 0.8295938590016257,
+        "old_coverage": 0.3540576746220291,
+        "direct_reward": 0.8732566833496094,
+        "old_reward": 0.3726922869682312
+      },
+      "160": {
+        "episode": 0,
+        "frame": 160,
+        "target": 160,
+        "next_done": true,
+        "direct_coverage": 0.8295938590016257,
+        "old_coverage": 0.3540576746220291,
+        "direct_reward": 0.8732566833496094,
+        "old_reward": 0.3726922869682312
+      }
+    },
+    "video": {
+      "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "pts_10hz_verified": 25650,
+      "verified_episode_ranges": 206,
+      "comparisons_per_direction": 25444,
+      "rgb_mae_same_vs_next": [
+        0.6922966147834823,
+        1.0696283640848712
+      ],
+      "rgb_mae_same_vs_previous": [
+        0.6916118121786697,
+        1.0114611362730317
+      ],
+      "episodes_same_lower_than_next": 206,
+      "episodes_same_lower_than_previous": 206
+    },
+    "pixels": {
+      "frames_rgb_identical": 25650,
+      "mean_fraction_of_gray_centers_inside": [
+        0.8939509138005275,
+        0.33156628867565874
+      ],
+      "direct_more": 25343,
+      "old_more": 210,
+      "tied": 97,
+      "target_7390": [
+        0.9305555555555556,
+        0.2638888888888889
+      ]
+    },
+    "mirror_zarr_members_matching_git_oid": 819
+  },
+  "tests": {
+    "pusht.parquet": {
+      "rectangle_clip_exact_rows": 25650,
+      "pusht.zip": {
+        "csv_rows": 25650,
+        "blank_tails": 206,
+        "max_abs_error_x_y_angle_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pusht_keypoints.parquet": {
+        "csv_rows": 25650,
+        "blank_tails": 206,
+        "max_abs_error_x_y_angle_rad": [
+          7.62939453125e-06,
+          1.52587890625e-05,
+          3.343651115983448e-07
+        ]
+      }
+    },
+    "pusht_image.parquet": {
+      "rectangle_clip_exact_rows": 25650,
+      "pusht.zip": {
+        "csv_rows": 25650,
+        "blank_tails": 206,
+        "max_abs_error_x_y_angle_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pusht_keypoints.parquet": {
+        "csv_rows": 25650,
+        "blank_tails": 206,
+        "max_abs_error_x_y_angle_rad": [
+          7.62939453125e-06,
+          1.52587890625e-05,
+          3.343651115983448e-07
+        ]
+      }
+    },
+    "synthetic_threshold_and_clip": "pass",
+    "refused": [
+      "index",
+      "episode_index",
+      "frame_index",
+      "timestamp",
+      "observation.state",
+      "action",
+      "next.done",
+      "unknown file digest",
+      "overwrite"
+    ]
+  }
+}

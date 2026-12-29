@@ -12,6 +12,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Try a CAD handoff](examples/cad-receiving/README.md) and see whether your agent releases a corrected part exactly once. This example scores 19 events separately.
 
+[Run the standalone Appstle example](examples/recovery-report/README.md) to see which December recovery counts a Shopify agent should keep when reports arrive out of order.
+
 ## Benchmark Scoreboard
 
 Every task uses an isolated Harbor 1.4 verifier (`schema_version = "1.4"`, `environment_mode = "separate"`) that scrubs Python environment variables, rejects symlink escapes and interpreters inside `APP_DIR`, runs `python -I -m pytest -c /dev/null --noconftest` from a private temp directory, and cross-checks private JUnit XML with `python -I -S`.

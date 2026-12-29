@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Royalty report check | SameDayDesk</title>
+<style>
+:root{--ink:#20223b;--teal:#00615a;--rule:#d6d7ce;--paper:#fffefa;font:17px/1.48 system-ui,sans-serif;color:var(--ink);background:#f4f3ed}
+*{box-sizing:border-box}
+body{max-width:55rem;margin:0 auto;padding:2rem 5% 4rem}
+header{padding-bottom:.7rem;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.78rem;letter-spacing:.05em}
+header b{font-weight:850}header span{color:var(--teal);font-weight:700}
+h1{font:650 clamp(2rem,6vw,3rem)/1.09 Georgia,serif;letter-spacing:-.04em;margin:.6em 0 .35em;max-width:21ch}
+p{margin:0 0 .9em}label{display:block;font-size:.93rem;font-weight:620;margin:1rem 0 .75rem}
+small{color:#4e5555}section{margin:1.1rem 0;border-top:1px solid var(--rule);padding-top:1.1rem}
+input,select,button{font:inherit;font-weight:470;border:1px solid #8d9691;border-radius:.34rem;padding:.55rem;background:var(--paper);color:inherit;max-width:100%}
+input,select{display:block;width:100%;margin-top:.35rem}input{font-variant-numeric:tabular-nums}
+input:focus,select:focus,button:focus-visible{outline:3px solid #007972;outline-offset:2px}
+button{cursor:pointer;margin:2px 3px 2px 0;font-size:.92rem;color:var(--teal);border-color:#00615a;font-weight:620}
+button:hover,button:focus-visible{background:#deefe9}
+.example{display:flex;flex-wrap:wrap;gap:.3rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.9rem 0}
+.grid label{display:flex;flex-direction:column;justify-content:space-between;margin:0}
+output{display:block;white-space:pre-line;background:#def0e8;border-left:5px solid var(--teal);padding:1rem;margin:1.2rem 0;font-weight:580;overflow-wrap:anywhere}
+output::first-line{font-weight:780;color:#064d48}footer{margin-top:1rem}
+@media(max-width:610px){.grid{grid-template-columns:1fr}body{padding-top:1rem}select{white-space:normal;font-size:1rem}input{font-size:1rem}}
+</style>
+<body>
+<header><b>SameDayDesk</b><span>OFFLINE WORKSHEET</span></header>
+<main>
+<h1>Where did the rest of the payment go?</h1>
+<p>Choose a report and try a fictional example. Use one currency and one reporting cutoff. Blank amounts stay unknown.</p>
+<label>Report type<select id="mode"><option value="dk">DistroKid · Release earnings</option><option value="sy">Symphonic · SplitShare transfers</option><option value="direct">Label · Direct payments</option></select></label>
+<section id="dk">
+<p>Did earnings reach the split? Assume one single with an unchanged recoupment from the start and a collaborator expecting a share after that target.</p>
+<div class="example"><button id="mixed">Mixed releases</button><button id="gap">One release</button><button id="limited">My view only</button></div>
+<div class="grid">
+<label>Recoupment target<input id="target" inputmode="decimal" autocomplete="off"></label>
+<label>Total initially counted<input id="all" inputmode="decimal" autocomplete="off"></label>
+<label>Other releases (0 if none)<input id="other" inputmode="decimal" autocomplete="off"></label>
+</div>
+<label>Does the remainder cover the entire single once, on the same basis as the target?
+<select id="scope"><option value="?">Unknown, personal share or adjustments</option><option value="yes">Yes, through the cutoff</option></select></label>
+<label>Invitation for this split version
+<select id="invite"><option value="?">Unknown or only current status known</option><option value="pending">Pending</option><option value="recent">Accepted and set up within 24 hours</option><option value="yes">Accepted and set up over 24 hours ago</option></select></label>
+<small>Use processed earnings. A history entry showing 0% alone cannot establish what reached the collaborator’s account.</small>
+</section>
+<section id="sy" hidden>
+<p>Check one contributor over one royalty period. Use the three SplitShare columns for that contributor.</p>
+<button id="transfer">Example transfer</button>
+<div class="grid">
+<label>Artist Earnings<input id="earned" inputmode="decimal" autocomplete="off"></label>
+<label>Recouped Earnings<input id="taken" inputmode="decimal" autocomplete="off"></label>
+<label>Transferred via SplitShare<input id="sent" inputmode="decimal" autocomplete="off"></label>
+</div>
+<label>Enrollment during this period
+<select id="enrolled"><option value="?">Unknown or partial</option><option value="yes">Enrolled throughout</option><option value="no">Never enrolled</option></select></label>
+</section>
+<section id="direct" hidden>
+<p>Did the distributor already send part of the artist’s allocation? Match one track, agreement and period. Assume a single direct payment to this artist and no other deductions or adjustments.</p>
+<button id="allocation">Example allocation</button>
+<div class="grid">
+<label>Full amount before the split<input id="gross" inputmode="decimal" autocomplete="off"></label>
+<label>Artist allocation before payment<input id="share" inputmode="decimal" autocomplete="off"></label>
+<label>Already sent directly<input id="paid" inputmode="decimal" autocomplete="off"></label>
+</div>
+<small>Enter amounts, not percentages. If you have only the label’s net report, leave unknown inputs blank.</small>
+</section>
+<output id="result" aria-live="polite"></output>
+<button id="clear">Clear all figures</button>
+<footer><small>Use fictional figures. No uploads, account changes or app storage. Enter nonnegative decimals with up to 12 fractional digits. Check corrections separately.</small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+function amount(id){
+ const s=val(id).trim();
+ if(!s)return null;
+ if(!/^\d{1,15}(\.\d{1,12})?$/.test(s))throw Error('Use nonnegative plain numbers with up to 15 whole and 12 fractional digits. Separate corrections need review.');
+ const [a,b='']=s.split('.');
+ return BigInt(a+b.padEnd(12,'0'));
+}
+function fmt(n){
+ const s=n.toString().padStart(13,'0');
+ return s.slice(0,-12)+'.'+s.slice(-12).replace(/0+$/,'').padEnd(2,'0');
+}
+function compare(){
+ if(val('mode')==='direct'){
+  const [g,a,p]=['gross','share','paid'].map(amount);
+  if([g,a,p].includes(null))return 'Unknown. Match the full amount, allocation and direct transfer before using the label’s net report.';
+  if(a>g||p>a)return 'Amounts conflict. Check the track, period, split version and direct payment.';
+  return 'Artist allocation remaining '+fmt(a-p)+'\nLabel report after direct payment '+fmt(g-p)+'. Check this against the report before allocating the balance.';
+ }
+ if(val('mode')==='sy'){
+  const [e,r,t]=['earned','taken','sent'].map(amount);
+  if([e,r,t].includes(null)||val('enrolled')==='?')return 'Need all three columns and full-period enrollment status. Isolate partial periods first.';
+  if(r>e)return 'Check scope or adjustments. Recouped exceeds artist earnings.';
+  const x=val('enrolled')==='yes'?e-r:0n;
+  return 'Expected transfer '+fmt(x)+' · shown '+fmt(t)+'\n'+(x===t?'Matches this transfer rule.':'Unresolved. Verify enrollment dates and period detail.')+(val('enrolled')==='no'?' Without enrollment even a positive remainder can stay with the originating account.':'');
+ }
+ const [a,b,c]=['target','all','other'].map(amount);
+ if(a===0n||c!==null&&b!==null&&c>b)return 'Check the target and exclusions. Target must be positive and exclusions cannot exceed the total.';
+ const status=val('invite');
+ const note={pending:'Assigned earnings may be held pending acceptance.',recent:'Allow the documented 24 hours for held earnings after acceptance and setup.',yes:'Check the matching Bank entry for this version.','?':'Verify acceptance for this version. A later save alone tells us too little.'}[status];
+ const q='Did any earnings in this report reach the post-recoupment split?';
+ if([a,b,c].includes(null)||val('scope')!=='yes')return 'Unknown. A personal share or incomplete release total cannot establish the threshold.\n'+note+'\n'+q;
+ const n=b-c;
+ const head='Release subtotal '+fmt(n)+' · target '+fmt(a)+'\n';
+ if(n<=a)return head+(n===a?'Exactly at target. No excess here.':'Below by '+fmt(a-n)+'. No apparent excess remains.')+' Check the release subtotal before tracing any payment.';
+ return head+'Apparent excess '+fmt(n-a)+'. This amount comes before any share calculation.\n'+note+'\n'+q;
+}
+function update(){
+ el('dk').hidden=val('mode')!=='dk';el('sy').hidden=val('mode')!=='sy';el('direct').hidden=val('mode')!=='direct';
+ try{el('result').textContent=compare()}catch(e){el('result').textContent=e.message}
+}
+function fill(values){
+ const section = el(val('mode'));
+ const root = Object.keys(values).length ? section : document;
+ root.querySelectorAll('input,select:not(#mode)').forEach(f=>f.value=values[f.id]??(f.tagName==='SELECT'?'?':''));
+ update();
+}
+el('mixed').onclick=()=>fill({target:100,all:130,other:45,scope:'yes',invite:'yes'});
+el('gap').onclick=()=>fill({target:100,all:130,other:0,scope:'yes',invite:'yes'});
+el('limited').onclick=()=>fill({invite:'yes'});
+el('transfer').onclick=()=>fill({earned:40,taken:30,sent:10,enrolled:'yes'});
+el('allocation').onclick=()=>fill({gross:100,share:50,paid:20});
+el('clear').onclick=()=>fill({});
+document.addEventListener('input',update);el('mixed').onclick();
+</script></body></html>

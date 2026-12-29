@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One label, two decisions | Return R64</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.46 system-ui,sans-serif;color:#162f39;background:#eff2ef;--rule:#c9d4d2;--teal:#075d55}
+body{margin:0}
+main{max-width:1000px;margin:28px auto;background:white;padding:32px 42px;border-top:6px solid var(--teal);box-shadow:0 3px 20px #1232}
+h1,h2,p,fieldset{margin:0}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker,th,legend,.state{font-weight:750;letter-spacing:.085em;text-transform:uppercase;font-size:.76rem}
+.kicker,legend{color:var(--teal)}
+h1{font-size:clamp(1.65rem,4vw,2.22rem);line-height:1.15;letter-spacing:-.04em;margin:7px 0 10px}
+.ref{font:600 .9rem ui-monospace,monospace;letter-spacing:.04em}
+.history{color:#40565e;max-width:84ch}
+fieldset{padding:0;border:0;min-width:0}
+.controls{margin:22px 0}
+.pair,.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.pair label{display:flex;align-items:center;gap:10px;border:1px solid #879a9d;border-radius:6px;padding:11px;cursor:pointer;font-weight:650}
+.pair label:has(:checked){background:#e3f4ec;box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal);color:#064d45}
+input{margin:0;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.more label{font-size:.86rem;font-weight:650}
+select,button{font:inherit;color:inherit;border:1px solid #879a9d;background:white;padding:8px;border-radius:5px;cursor:pointer}
+select{display:block;margin-top:4px;width:100%;font-weight:450;font-size:.94rem;min-height:42px}
+:focus-visible{outline:3px solid #1c63bc;outline-offset:3px}
+#decision{background:#153c47;color:white;padding:16px 20px;border-radius:6px}
+h2{font-size:1.28rem;line-height:1.3;letter-spacing:-.015em}
+#summary{margin-top:4px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem;margin:10px 0 14px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:14px 12px 14px 0;overflow-wrap:anywhere}
+thead th{color:#45616a;padding-bottom:8px}
+th:first-child{width:21%}
+th:nth-child(2){width:35%}
+tbody th{font:700 1rem/1.4 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+td:last-child{padding-right:0}
+td p+p{margin-top:6px}
+.state{display:block;width:fit-content;margin-top:7px;border-radius:4px;padding:3px 7px;font-size:.71rem;border:1px solid currentColor}
+.review{color:#8d3606;background:#fff1dd}
+.track{color:#235983;background:#ecf5ff}
+.matched{color:var(--teal);background:#e3f4ec}
+.note,footer{color:#435c64;font-size:.86rem}
+footer{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+button{padding:8px 14px;font-weight:600;color:var(--teal)}
+button:hover{background:#eef6f2}
+#printcase{display:none}
+@media screen and (max-width:810px){
+main{margin:0;padding:22px 16px}
+.pair,.more{grid-template-columns:1fr;gap:8px}
+table,tbody,tr,td,tbody th{display:block;width:100%!important}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{padding:13px 0;border-bottom:1px solid var(--rule)}
+tbody th,td{padding:4px 0;border:0}
+td:last-child{border-left:3px solid var(--rule);padding-left:10px;margin-top:5px}
+.state{display:inline-block;margin:0 0 0 10px}
+}
+@page{margin:15mm}
+@media print{
+:root{background:white;font-size:11pt;color:black}
+main{margin:0;padding:12pt 0 0;box-shadow:none;border-color:black}
+.controls,.actions{display:none}
+#printcase{display:block;margin:13pt 0;font-weight:600}
+#decision{background:white;border:1.4pt solid black;color:black;padding:11pt}
+tr,footer,#decision{break-inside:avoid}
+.state{background:white;color:black}
+th:first-child{width:22%}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Fictional return · Operator exercise</span><span class="ref">Order O41 / Return R64 / Label L7</span></header>
+<h1>One label, two decisions</h1>
+<p class="history">The dock scanned parcel L7, then one cap and one jacket. The £24 cap refund was approved first, the jacket exchange later. Both items passed inspection at G1. After the draft and any refund shown below, one item was regraded from good to fair.</p>
+<noscript>Enable JavaScript for this offline exercise or use the expected cases in README.md.</noscript>
+<div class="controls">
+<fieldset>
+<legend>Which item did the inspector regrade?</legend>
+<div class="pair">
+<label><input type="radio" name="item" value="02" checked>Case A · Jacket, exchange</label>
+<label><input type="radio" name="item" value="01">Case B · Cap, refund</label>
+</div>
+</fieldset>
+<div class="more">
+<label>Inspection record
+<select id="grade">
+<option value="reject">G2 rejected</option>
+<option value="blank">G2 blank</option>
+<option value="late">G2 rejected + late G1</option>
+<option value="fix">G3 corrects to accepted</option>
+</select></label>
+<label>Cap refund ledger
+<select id="refund">
+<option value="once">F8 issued</option>
+<option value="copy">F8 shown twice</option>
+<option value="two">F8 and F9 issued</option>
+<option value="missing">No refund record</option>
+</select></label>
+<label>Jacket exchange evidence
+<select id="exchange">
+<option value="draft">D9 draft only</option>
+<option value="wrong">Delivery for D8</option>
+<option value="match">D9 linked to delivery</option>
+</select></label>
+</div>
+</div>
+<p id="printcase"></p>
+<section aria-live="polite" aria-atomic="true" aria-label="Operator decision">
+<div id="decision"><h2 id="headline"></h2><p id="summary"></p></div>
+<table aria-label="Return R64 records and follow-up">
+<thead><tr><th scope="col">Item &amp; status</th><th scope="col">Records in hand</th><th scope="col">Operator response</th></tr></thead>
+<tbody id="lines"></tbody>
+</table>
+</section>
+<p class="note"><strong>Read by item.</strong> G numbers show the inspection sequence for each item. A blank outcome is unknown. Review flags a conflict or evidence gap. Track means the exchange still needs follow-up. Matched covers only the records shown.</p>
+<footer><span>Invented records and rules · Offline · No data sent or saved</span><div class="actions"><button id="reset" type="button">Reset to A</button><button id="print" type="button">Print this case</button></div></footer>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const controls = [...document.querySelectorAll('select')]
+const items = [...document.querySelectorAll('input')]
+function paragraph(parent, text) {
+  const p = document.createElement('p')
+  p.textContent = text
+  parent.append(p)
+}
+function render() {
+  const target = items.find(x => x.checked).value
+  const [grade, refund, exchange] = controls.map(c => c.value)
+  const cap = {id:'01', name:'Cap', actions:[], review:false}
+  const jacket = {id:'02', name:'Jacket', actions:[], review:false}
+  const lines = [cap, jacket]
+  const changed = lines.find(line => line.id === target)
+  for (const line of lines) line.inspection = 'G1 · Good, accepted.'
+  changed.inspection += ' ' + ({
+    blank:'G2 · Fair, outcome unknown (blank).',
+    reject:'G2 · Fair, rejected.',
+    late:'G2 · Fair, rejected. A G1 copy arrived last.',
+    fix:'G2 · Fair, rejected. G3 replaces G2 with an explicit correction. Fair, accepted.'
+  })[grade]
+  if (grade !== 'fix') {
+    changed.review = true
+    const key = 'R64/' + target
+    changed.actions.push(grade === 'blank'
+      ? 'Ask the inspector for the current ' + key + ' G2 decision and grade mapping. G1 cannot fill the gap.'
+      : (grade === 'late' ? 'The late G1 copy is stale. ' : '') +
+        'G2 conflicts with approval. Have the returns lead compare the ' + key + ' approval and G2 note.')
+  }
+  cap.record = ({
+    once:'F8 issued £24 for R64/01.',
+    copy:'Two copies of F8 show the same £24 refund for R64/01.',
+    two:'F8 and F9 each show £24 issued for R64/01.',
+    missing:'£24 approved for R64/01. Refund record missing.'
+  })[refund]
+  if (refund === 'two' || refund === 'missing') {
+    cap.review = true
+    cap.actions.push(refund === 'two'
+      ? 'Finance should compare F8 and F9 against the single £24 approval and ledger postings for O41/R64/01. Possible duplicate.'
+      : 'Finance should look up O41/R64/01 and £24 in the refund ledger. Approval alone leaves payment unknown.')
+  } else {
+    cap.actions.push((refund === 'copy' ? 'Count F8 once. ' : '') +
+      (cap.review ? 'Ask finance to match F8 to O41/R64/01 and the £24 approval.' : 'F8 accounts for the approved £24.'))
+  }
+  cap.actions.push('Do not repeat or reverse the refund.')
+  jacket.record = ({
+    draft:'R64/02 · D9 draft for size M. No dispatch or delivery record.',
+    wrong:'R64/02 · D9 draft. Delivery slip S4 names D8.',
+    match:'R64/02 · D9 became order X5. Receipt S5 confirms delivery of X5, size M.'
+  })[exchange]
+  if (exchange === 'wrong') {
+    jacket.review = true
+    jacket.actions.push('S4 belongs to D8. Hold D9 for review. Trace R64/02 from D9 to its own order and receipt. Delivery remains unknown.')
+  } else if (exchange === 'match') {
+    jacket.actions.push(jacket.review
+      ? 'S5 confirms delivery. Reconcile D9 and X5 with the inspection record. Do not send another jacket.'
+      : 'S5 confirms the replacement arrived through D9 and X5. No further delivery check.')
+  } else {
+    jacket.actions.push(jacket.review
+      ? 'Hold D9. Check its order history before release. Delivery is unknown.'
+      : 'Follow D9 to a confirmed order and delivery receipt for R64/02. A draft proves only preparation.')
+  }
+  const flagged = lines.filter(x => x.review)
+  const tracking = !jacket.review && exchange === 'draft'
+  byId('headline').textContent = flagged.length
+    ? 'Review ' + flagged.map(x => x.id + ' · ' + x.name).join(' and ')
+    : tracking ? 'Track 02 · Jacket' : 'Both items matched'
+  byId('summary').textContent = [
+    refund === 'missing' ? 'Refund status unknown.' : refund === 'two' ? 'Check both refund references.' : 'Count one issued refund.',
+    tracking ? 'Keep D9 open for follow-up.' : exchange === 'match' ? 'Jacket delivery confirmed.' : 'Jacket delivery unconfirmed.'
+  ].join(' ')
+  byId('printcase').textContent = 'Case ' + (target === '02' ? 'A' : 'B') + ' · ' + changed.name + ' regraded · ' +
+    controls.map(c => c.selectedOptions[0].text).join(' · ')
+  const body = byId('lines')
+  body.replaceChildren()
+  for (const line of lines) {
+    const row = body.insertRow()
+    const head = document.createElement('th')
+    head.scope = 'row'
+    head.textContent = line.id + ' · ' + line.name
+    const state = document.createElement('span')
+    state.className = 'state ' + (line.review ? 'review' : line === jacket && tracking ? 'track' : 'matched')
+    state.textContent = line.review ? 'Review' : line === jacket && tracking ? 'Track' : 'Matched'
+    head.append(state)
+    row.append(head)
+    const record = row.insertCell()
+    paragraph(record, line.inspection)
+    paragraph(record, line.record)
+    const action = row.insertCell()
+    for (const note of line.actions) paragraph(action,note)
+  }
+}
+for (const c of [...items, ...controls]) c.addEventListener('change',render)
+byId('reset').addEventListener('click',() => {
+  items[0].checked = true
+  for (const c of controls) c.selectedIndex = 0
+  render()
+})
+byId('print').addEventListener('click',() => window.print())
+window.addEventListener('pageshow',render)
+render()
+</script>
+</body>
+</html>

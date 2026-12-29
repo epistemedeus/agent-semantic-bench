@@ -2,7 +2,7 @@
 
 Try three fictional reports before asking for a corrected statement. The first two have the same total. The third has a zero transfer that can be correct.
 
-**[Download the offline worksheet](https://github.com/epistemedeus/agent-semantic-bench/raw/refs/heads/main/examples/royalty-report/compare.html)** and open it in a browser. Or [inspect the file](compare.html). You can change any amount without uploading a statement. There are no accounts, external libraries or network requests.
+**[Open the worksheet file](compare.html)**, click **Download raw file** in the file toolbar, then open the saved `compare.html` in a browser. You can change any amount without uploading a statement. There are no accounts, external libraries or network requests.
 
 ## One release or two?
 

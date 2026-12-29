@@ -1,0 +1,24 @@
+version: 1
+environment: test
+entities:
+  - name: lot
+    key: id
+    sources:
+      production:
+        type: csv
+        file: ./production.csv
+        fields: { id: id, stage: abcde_stage, updated: _updatedAt }
+      warehouse:
+        type: csv
+        file: ./warehouse.csv
+        fields: { id: id, stage: stage__abcde_stage, updated: _updatedAt }
+    compare:
+      id: { type: string }
+      stage: { type: enum }
+      updated: { type: datetime, toleranceSeconds: 0 }
+    aggregates:
+      - { name: lots, type: count }
+      - { name: done, type: count, where: { stage: Done } }
+report:
+  outputs: [console, json, markdown]
+  dir: ./report

@@ -20,6 +20,8 @@ The [Tulip example for Fivetran](https://github.com/fivetran/community_connector
 
 In the replay, the pages, saved checkpoints and emitted records are identical in A and B. Even a retry leaves the same 101 IDs. **Read lot 1 again at the source.** That is the first observation that distinguishes the histories in this test.
 
+**[Try it with four CSV files](warehouse/).** Keep the export fixed. Did the source change before the cutoff or one second after it? Compare one row in a spreadsheet or run the same test with LogiParity.
+
 ### Try the boundary
 
 Change the gap between the two edits. The connector saves the largest update timestamp and subtracts 60 seconds for the next request. It uses a strict comparison. An edit exactly on the lower bound is out.

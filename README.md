@@ -14,6 +14,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Run the standalone Appstle example](examples/recovery-report/README.md) to see which December recovery counts a Shopify agent should keep when reports arrive out of order.
 
+[Check a robot’s camera against its actions](examples/robot-camera/README.md). A controlled swap preserved every timestamp and row count. A source-order check found all 16,798 misplaced frames.
+
 ## Benchmark Scoreboard
 
 Every task uses an isolated Harbor 1.4 verifier (`schema_version = "1.4"`, `environment_mode = "separate"`) that scrubs Python environment variables, rejects symlink escapes and interpreters inside `APP_DIR`, runs `python -I -m pytest -c /dev/null --noconftest` from a private temp directory, and cross-checks private JUnit XML with `python -I -S`.

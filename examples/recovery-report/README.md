@@ -25,6 +25,10 @@ Sorting raw text puts `.120Z` last because `Z` sorts after `0`. Truncating both 
 
 For this exercise the caller has checked that both reports cover the complete month in UTC with matching boundary strings. The reader accepts UTC times ending in `Z`, with up to nine fractional digits. Appstle uses nine digits in the shared metadata of its revenue example.
 
+## Who belongs in a recovery audience?
+
+[Five equal payments, five different histories](audience.md) shows what to check before using a revenue report to select customers. Run the example locally or give the rows to your agent.
+
 ## Compare your handler
 
 Send the reports in reverse order, then repeat the newer one. Where does your saved result first differ? For a [comparison of one Shopify handler](https://github.com/epistemedeus/shopify-revision-id-guard/blob/v1.0.2/README.md#compare-handlers), SameDayDesk charges 300 USD and returns a test you can rerun, with the first disagreement marked if one occurs.

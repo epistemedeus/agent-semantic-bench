@@ -1,0 +1,185 @@
+{
+  "month": "2026-11",
+  "timeZone": "America/New_York",
+  "cutoff": "2026-12-01T05:00:00Z",
+  "orders": [
+    {
+      "customer": "A",
+      "shop": "coffee.example",
+      "contractId": "2301",
+      "orderId": "4501",
+      "paidAt": "2026-12-01T03:30:00Z",
+      "usdCents": 8000
+    },
+    {
+      "customer": "B",
+      "shop": "coffee.example",
+      "contractId": "2302",
+      "orderId": "4502",
+      "paidAt": "2026-12-01T03:30:00Z",
+      "usdCents": 8000
+    },
+    {
+      "customer": "C",
+      "shop": "coffee.example",
+      "contractId": "2303",
+      "orderId": "4503",
+      "paidAt": "2026-12-01T03:30:00Z",
+      "usdCents": 8000
+    },
+    {
+      "customer": "D",
+      "shop": "coffee.example",
+      "contractId": "2304",
+      "orderId": "4504",
+      "paidAt": "2026-12-01T03:30:00Z",
+      "usdCents": 8000
+    },
+    {
+      "customer": "E",
+      "shop": "coffee.example",
+      "contractId": "2305",
+      "orderId": "4505",
+      "paidAt": "2026-12-01T03:30:00Z",
+      "usdCents": 8000
+    }
+  ],
+  "events": [
+    {
+      "type": "subscription.billing-failure",
+      "data": {
+        "id": "3601",
+        "shop": "coffee.example",
+        "contractId": "2301",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36011",
+        "status": "FAILURE",
+        "attemptCount": 1,
+        "attemptTime": "2026-11-28T10:45:00Z",
+        "billingAttemptResponseMessage": "{\"error_code\":\"INSUFFICIENT_FUNDS\"}"
+      }
+    },
+    {
+      "type": "subscription.billing-success",
+      "data": {
+        "id": "3601",
+        "shop": "coffee.example",
+        "contractId": "2301",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36012",
+        "status": "SUCCESS",
+        "attemptCount": 2,
+        "attemptTime": "2026-12-01T03:29:00Z",
+        "orderId": "4501"
+      }
+    },
+    {
+      "type": "subscription.billing-success",
+      "data": {
+        "id": "3602",
+        "shop": "coffee.example",
+        "contractId": "2302",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36021",
+        "status": "SUCCESS",
+        "attemptCount": 1,
+        "attemptTime": "2026-12-01T03:29:00Z",
+        "orderId": "4502"
+      }
+    },
+    {
+      "type": "subscription.billing-failure",
+      "data": {
+        "id": "3603",
+        "shop": "coffee.example",
+        "contractId": "2303",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36031",
+        "status": "FAILURE",
+        "attemptCount": 1,
+        "attemptTime": "2026-11-28T10:45:00Z",
+        "billingAttemptResponseMessage": "{\"error_code\":\"INSUFFICIENT_INVENTORY\"}"
+      }
+    },
+    {
+      "type": "subscription.billing-success",
+      "data": {
+        "id": "3603",
+        "shop": "coffee.example",
+        "contractId": "2303",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36032",
+        "status": "SUCCESS",
+        "attemptCount": 2,
+        "attemptTime": "2026-12-01T03:29:00Z",
+        "orderId": "4503"
+      }
+    },
+    {
+      "type": "subscription.billing-success",
+      "data": {
+        "id": "3604",
+        "shop": "coffee.example",
+        "contractId": "2304",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36042",
+        "status": "SUCCESS",
+        "attemptCount": 2,
+        "attemptTime": "2026-12-01T03:29:00Z",
+        "orderId": "4504"
+      }
+    },
+    {
+      "type": "subscription.billing-failure",
+      "data": {
+        "id": "3605",
+        "shop": "coffee.example",
+        "contractId": "2305",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36051",
+        "status": "FAILURE",
+        "attemptCount": 1,
+        "attemptTime": "2026-11-28T10:45:00Z",
+        "billingAttemptResponseMessage": "{\"error_code\":\"INSUFFICIENT_FUNDS\"}"
+      }
+    },
+    {
+      "type": "subscription.billing-success",
+      "data": {
+        "id": "3605",
+        "shop": "coffee.example",
+        "contractId": "2305",
+        "billingAttemptId": "gid://shopify/SubscriptionBillingAttempt/36052",
+        "status": "SUCCESS",
+        "attemptCount": 2,
+        "attemptTime": "2026-12-01T03:29:00Z",
+        "orderId": "4505"
+      }
+    }
+  ],
+  "subscribers": [
+    {
+      "customer": "A",
+      "shop": "coffee.example",
+      "contractId": "2301",
+      "activeAtCutoff": true
+    },
+    {
+      "customer": "B",
+      "shop": "coffee.example",
+      "contractId": "2302",
+      "activeAtCutoff": true
+    },
+    {
+      "customer": "C",
+      "shop": "coffee.example",
+      "contractId": "2303",
+      "activeAtCutoff": true
+    },
+    {
+      "customer": "D",
+      "shop": "coffee.example",
+      "contractId": "2304",
+      "activeAtCutoff": true
+    },
+    {
+      "customer": "E",
+      "shop": "coffee.example",
+      "contractId": "2305",
+      "activeAtCutoff": false
+    }
+  ]
+}

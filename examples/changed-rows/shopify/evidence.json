@@ -1,0 +1,633 @@
+{
+  "capture": {
+    "before": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-11T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ],
+        [
+          "shop-b",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "33"
+        ]
+      ],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "requests": {
+        "shop-a": {
+          "job": 1,
+          "lines": 2,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        },
+        "shop-b": {
+          "job": 2,
+          "lines": 1,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 1
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "forced_late": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-12-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ]
+      ],
+      "committed_windows": [
+        "shop-a"
+      ],
+      "forced_response": "forced_late",
+      "requests": {
+        "shop-a": {
+          "job": 16,
+          "lines": 1,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-21T00:00:00Z' AND updated_at:<='2026-12-01T00:00:00Z'",
+          "selected": 1
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "fresh_ordinary": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-12-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [
+        "shop-a"
+      ],
+      "requests": {
+        "shop-a": {
+          "job": 15,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-21T00:00:00Z' AND updated_at:<='2026-12-01T00:00:00Z'",
+          "selected": 0
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "fresh_repeat": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-11T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "CANCELLED",
+          "2026-11-15T00:00:00Z",
+          "7"
+        ],
+        [
+          "shop-b",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "33"
+        ]
+      ],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "initial_checkpoint": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-01T00:00:00Z"
+        }
+      },
+      "requests": {
+        "shop-a": {
+          "job": 17,
+          "lines": 2,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        },
+        "shop-b": {
+          "job": 18,
+          "lines": 1,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 1
+        }
+      },
+      "scheduled": true,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "miss": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-21T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "requests": {
+        "shop-a": {
+          "job": 3,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        },
+        "shop-b": {
+          "job": 4,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "recovered": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-11T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "CANCELLED",
+          "2026-11-15T00:00:00Z",
+          "7"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ],
+        [
+          "shop-b",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "33"
+        ]
+      ],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "initial_checkpoint": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-01T00:00:00Z"
+        }
+      },
+      "requests": {
+        "shop-a": {
+          "job": 11,
+          "lines": 2,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        },
+        "shop-b": {
+          "job": 12,
+          "lines": 1,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 1
+        }
+      },
+      "scheduled": true,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "resume_after_recovery": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-21T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "requests": {
+        "shop-a": {
+          "job": 13,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        },
+        "shop-b": {
+          "job": 14,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "retry_cut": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "CANCELLED",
+          "2026-11-15T00:00:00Z",
+          "7"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ]
+      ],
+      "committed_windows": [
+        "shop-a"
+      ],
+      "requests": {
+        "shop-a": {
+          "job": 9,
+          "lines": 2,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "too_recent": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-21T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [
+        "shop-a",
+        "shop-b"
+      ],
+      "initial_checkpoint": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-11T00:00:00Z"
+        }
+      },
+      "requests": {
+        "shop-a": {
+          "job": 5,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        },
+        "shop-b": {
+          "job": 6,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z'",
+          "selected": 0
+        }
+      },
+      "scheduled": true,
+      "start": "2026-11-11T00:00:00Z"
+    }
+  },
+  "connector_api": "2026-01",
+  "consumer": {
+    "old_active": {
+      "buffered": true,
+      "commits": 0,
+      "current": "2026-11-21T00:00:00Z",
+      "input": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ]
+      ],
+      "new_jobs": 0,
+      "result": "RuntimeError: cursor not greater",
+      "saved_end": "2026-11-11T00:00:00Z"
+    },
+    "same_correction": {
+      "buffered": true,
+      "commits": 0,
+      "current": "2026-11-11T00:00:00Z",
+      "input": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          "CANCELLED",
+          "2026-11-15T00:00:00Z",
+          "7"
+        ],
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/42",
+          "ACTIVE",
+          "2026-11-05T00:00:00Z",
+          "90"
+        ]
+      ],
+      "new_jobs": 0,
+      "result": "RuntimeError: cursor not greater",
+      "saved_end": "2026-11-11T00:00:00Z"
+    }
+  },
+  "diagnostic": {
+    "query": "{ shop { id } subscriptionContract(id: \"gid://shopify/SubscriptionContract/41\") { id status updatedAt revisionId originOrder { id } } }",
+    "read": [
+      "CANCELLED",
+      "2026-11-15T00:00:00Z",
+      "7"
+    ],
+    "unbound_id_connection": {
+      "fragment_builder_search": "updated_at:>='2026-11-11T00:00:00Z' AND updated_at:<='2026-11-21T00:00:00Z' AND id:41",
+      "incremental_by_cursor": {
+        "2026-11-21T00:00:00Z": []
+      },
+      "page_result": [
+        "shop-a",
+        "gid://shopify/SubscriptionContract/41",
+        "CANCELLED"
+      ],
+      "query": "{ subscriptionContracts(first: 10, query: \"id:41\") { edges { node { id status updatedAt revisionId originOrder { id } } } pageInfo { hasNextPage endCursor } } }"
+    },
+    "unbound_status_helper": {
+      "by_cursor": {
+        "2026-11-11T00:00:00Z": [
+          [
+            "shop-a",
+            "gid://shopify/SubscriptionContract/41",
+            "CANCELLED"
+          ],
+          "2026-11-15T00:00:00+00:00"
+        ],
+        "2026-11-21T00:00:00Z": []
+      },
+      "query": "{ subscriptionContracts(first: 10, query: \"status:CANCELLED\") { edges { node { id status updatedAt revisionId originOrder { id } } } pageInfo { hasNextPage endCursor } } }"
+    }
+  },
+  "illustration": {
+    "changes": {
+      "conflict_after_recheck": 0,
+      "miss": 0,
+      "recovery": 1,
+      "repeat": 0
+    },
+    "final": [
+      [
+        "shop-a",
+        "gid://shopify/SubscriptionContract/41",
+        "CANCELLED",
+        "2026-11-15T00:00:00Z",
+        "7"
+      ],
+      [
+        "shop-a",
+        "gid://shopify/SubscriptionContract/42",
+        "ACTIVE",
+        "2026-11-05T00:00:00Z",
+        "90"
+      ],
+      [
+        "shop-b",
+        "gid://shopify/SubscriptionContract/41",
+        "ACTIVE",
+        "2026-11-05T00:00:00Z",
+        "33"
+      ]
+    ],
+    "repeated_point": [
+      "CANCELLED",
+      "2026-11-15T00:00:00Z",
+      "7"
+    ]
+  },
+  "indexed_at": "2026-11-05T00:00:00Z",
+  "negative": {
+    "cut": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [],
+      "error": "OSError",
+      "initial_checkpoint": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        }
+      },
+      "requests": {
+        "shop-a": {
+          "job": 8,
+          "lines": 2,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        }
+      },
+      "scheduled": true,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "failed": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [],
+      "committed_windows": [],
+      "error": "BulkJobError",
+      "initial_checkpoint": {
+        "shop-a": {
+          "cursor": "2026-11-01T00:00:00Z"
+        }
+      },
+      "requests": {
+        "shop-a": {
+          "job": 7,
+          "poll": "FAILED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 2
+        }
+      },
+      "scheduled": true,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "id_only": {
+      "after": {
+        "shop-a": {
+          "cursor": "2026-11-11T00:00:00Z"
+        },
+        "shop-b": {
+          "cursor": "2026-11-21T00:00:00Z"
+        }
+      },
+      "captured": [
+        [
+          "shop-a",
+          "gid://shopify/SubscriptionContract/41",
+          null,
+          null,
+          null
+        ]
+      ],
+      "committed_windows": [
+        "shop-a"
+      ],
+      "forced_response": "id_only",
+      "requests": {
+        "shop-a": {
+          "job": 10,
+          "lines": 1,
+          "poll": "COMPLETED",
+          "search": "updated_at:>='2026-11-01T00:00:00Z' AND updated_at:<='2026-11-11T00:00:00Z'",
+          "selected": 1
+        }
+      },
+      "scheduled": false,
+      "start": "2026-11-01T00:00:00Z"
+    },
+    "page_fetch_pageInfo": [
+      "data",
+      "subscriptionContracts",
+      "pageInfo"
+    ],
+    "page_fetch_subscriptionContracts": [
+      "data",
+      "subscriptionContracts"
+    ],
+    "point": {
+      "data_and_error": "GraphQL error",
+      "incomplete": "unresolved",
+      "null": "unresolved",
+      "wrong_contract": "identity mismatch",
+      "wrong_order": "identity mismatch",
+      "wrong_shop": "identity mismatch"
+    },
+    "point_envelope_in_bulk_parser": "RuntimeError",
+    "point_in_paged_helper_missing": [
+      [
+        "data",
+        "subscriptionContracts"
+      ]
+    ]
+  },
+  "pin": "4c39b0864b3668e7fde62634833aa4ab25a8a43f",
+  "python": "3.14",
+  "synthetic": true,
+  "target": [
+    "shop-a",
+    "gid://shopify/Shop/11",
+    "gid://shopify/Order/71",
+    "gid://shopify/SubscriptionContract/41"
+  ],
+  "uv_lock_sha256": "699213fd1fea463c31b3659e460e15d944a6c269c760e5388fb529023e81549e"
+}

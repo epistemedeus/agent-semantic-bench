@@ -1,0 +1,1254 @@
+{
+  "59": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:00:59Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:00:59Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "e01f0c87231476ec7921c9dae608debb3f1115d45f85a0852c1b41c54585ff89",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:00:59Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:59:59Z"
+            }
+          ],
+          "count": 2,
+          "endpoints": [
+            "1",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T12:00:00Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Hold"
+            },
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:00:59Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:00:59Z"
+      },
+      "ids_present": 101,
+      "upserts": 2,
+      "writes_sha256": "c5a1de966dfa6e768998c9d11754e576ded6f325245f8f21be2a9f5eea10666a",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:00:59Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:59:59Z"
+            }
+          ],
+          "count": 2,
+          "endpoints": [
+            "1",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T12:00:00Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Hold"
+            },
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:00:59Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:00:59Z"
+      },
+      "ids_present": 101,
+      "upserts": 2,
+      "writes_sha256": "c5a1de966dfa6e768998c9d11754e576ded6f325245f8f21be2a9f5eea10666a",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    }
+  },
+  "60": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:00Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:00Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "331bb2f7216d3e85498b41c7090f2015754fcfac92a467ade0508280f80fa75b",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:00Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:00Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:00Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:00Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "352490ceac9ce1ad87740e0e20a68f176bc1a73afabc95d6194260521e63d77e",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:00Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:00Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:00Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:00Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "352490ceac9ce1ad87740e0e20a68f176bc1a73afabc95d6194260521e63d77e",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    }
+  },
+  "61": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "eae3b347f647e461b2e3bc938beeca8857532fc7cd9ac699dc60710475c692bd",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "a8e267555b5fe0143cce1c86f806d2d4fdee10f7bdac79dccce115f7bdc217a7",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "a8e267555b5fe0143cce1c86f806d2d4fdee10f7bdac79dccce115f7bdc217a7",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1"
+      ]
+    }
+  },
+  "fixed": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Ready"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "d93df463619aa728ccf7037f5683b9cd67f8f2bbf837938411ede099b0f9e0b1",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1",
+        "101"
+      ]
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T12:00:00Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Hold"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "37890b0ed2093a6dd74fd4b0d752416614d5d32268b54c90f54093bf25da9156",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "a8e267555b5fe0143cce1c86f806d2d4fdee10f7bdac79dccce115f7bdc217a7",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    }
+  },
+  "no_hold": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 101,
+      "writes_sha256": "eae3b347f647e461b2e3bc938beeca8857532fc7cd9ac699dc60710475c692bd",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "abcde_stage": "Ready"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": []
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "a8e267555b5fe0143cce1c86f806d2d4fdee10f7bdac79dccce115f7bdc217a7",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "abcde_stage": "Ready"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": []
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "101",
+            "101"
+          ],
+          "witnesses": [
+            {
+              "id": "101",
+              "_createdAt": "2026-01-01T11:53:21Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 101,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 101,
+      "upserts": 1,
+      "writes_sha256": "a8e267555b5fe0143cce1c86f806d2d4fdee10f7bdac79dccce115f7bdc217a7",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "abcde_stage": "Ready"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": []
+    }
+  },
+  "both_behind": {
+    "scan": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Ready"
+            },
+            {
+              "id": "100",
+              "_createdAt": "2026-01-01T11:53:20Z",
+              "_updatedAt": "2026-01-01T11:59:50Z",
+              "_sequenceNumber": 100,
+              "abcde_stage": "Ready"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 0,
+          "endpoints": [],
+          "witnesses": []
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "ids_present": 100,
+      "upserts": 100,
+      "writes_sha256": "54ff62e690622727d64e9744ea1af8b5f07bbf2b14104297d7489918341c1910",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T11:59:50Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Ready"
+      },
+      "different_ids": [
+        "1",
+        "100"
+      ]
+    },
+    "next": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T11:59:50Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            }
+          ],
+          "count": 100,
+          "endpoints": [
+            "1",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "1",
+              "_createdAt": "2026-01-01T11:51:41Z",
+              "_updatedAt": "2026-01-01T12:00:00Z",
+              "_sequenceNumber": 1,
+              "abcde_stage": "Hold"
+            },
+            {
+              "id": "100",
+              "_createdAt": "2026-01-01T11:53:20Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 100,
+              "abcde_stage": "Done"
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T11:58:50Z"
+            },
+            {
+              "field": "_sequenceNumber",
+              "functionType": "greaterThan",
+              "arg": 100
+            }
+          ],
+          "count": 0,
+          "endpoints": [],
+          "witnesses": []
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 100,
+      "upserts": 100,
+      "writes_sha256": "689a6d492690ac64fe5e85b1e4bde133f1b20d4d1c5add672ce9c2c9baeddae5",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    },
+    "retry": {
+      "input": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "pages": [
+        {
+          "filters": [
+            {
+              "field": "_updatedAt",
+              "functionType": "greaterThan",
+              "arg": "2026-01-01T12:00:01Z"
+            }
+          ],
+          "count": 1,
+          "endpoints": [
+            "100",
+            "100"
+          ],
+          "witnesses": [
+            {
+              "id": "100",
+              "_createdAt": "2026-01-01T11:53:20Z",
+              "_updatedAt": "2026-01-01T12:01:01Z",
+              "_sequenceNumber": 100,
+              "abcde_stage": "Done"
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "cursor_mode": "INCREMENTAL",
+        "last_sequence": 0,
+        "last_updated_at": "2026-01-01T12:01:01Z"
+      },
+      "ids_present": 100,
+      "upserts": 1,
+      "writes_sha256": "483cac238fb578d8cc05e216c3f59c7fa7f79e70f6a680743d166492a6a9dd33",
+      "source1": {
+        "id": "1",
+        "_sequenceNumber": 1,
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "abcde_stage": "Hold"
+      },
+      "sink1": {
+        "id": "1",
+        "_createdAt": "2026-01-01T11:51:41Z",
+        "_updatedAt": "2026-01-01T12:00:00Z",
+        "_sequenceNumber": 1,
+        "stage__abcde_stage": "Hold"
+      },
+      "different_ids": []
+    }
+  }
+}

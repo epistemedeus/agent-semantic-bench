@@ -16,6 +16,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Check a robot’s camera against its actions](examples/robot-camera/README.md). A controlled swap preserved every timestamp and row count. A source-order check found all 16,798 misplaced frames.
 
+[Find a missed edit](examples/changed-rows/README.md) when a factory export has every lot or a subscription search omits a cancellation. Compare two successful syncs with different outcomes at the source.
+
 ## Benchmark Scoreboard
 
 Every task uses an isolated Harbor 1.4 verifier (`schema_version = "1.4"`, `environment_mode = "separate"`) that scrubs Python environment variables, rejects symlink escapes and interpreters inside `APP_DIR`, runs `python -I -m pytest -c /dev/null --noconftest` from a private temp directory, and cross-checks private JUnit XML with `python -I -S`.
@@ -67,7 +69,7 @@ Each package exposes a `verifiers.environments` entry point (`load_environment`)
 ## Related Tools and Custom Evals
 
 - Open-source MCP OAuth and metadata conformance checker: [epistemedeus/mcp-store-gate](https://github.com/epistemedeus/mcp-store-gate)
-- Custom semantic-integrity evals and Store-Gate audits: [SameDayDesk First-Use & Store-Gate Audit ($49) / Fix-to-Pass Conformance Pack ($490)](https://samedaydesk.com/first-use-report) (pricing in USD).
+- [SameDayDesk first-use report](https://samedaydesk.com/first-use-report) for one task on your public tool.
 
 ## License
 

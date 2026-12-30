@@ -1,0 +1,6 @@
+settlement-id,settlement-start-date,settlement-end-date,deposit-date,total-amount,currency,transaction-type,order-id,amount-type,amount-description,amount,fulfillment-id,posted-date,sku,quantity-purchased
+STL-1,2026-12-01,2026-12-14,2026-12-16,39.99,USD,,,,,,,,,
+STL-1,,,,,USD,Order,A,ItemPrice,Principal,10.00,AFN,2026-12-05,BOOK,1
+STL-1,,,,,USD,Order,A,ItemFees,Commission,-1.50,AFN,2026-12-05,BOOK,
+STL-1,,,,,USD,Order,B,ItemFees,FBAPerUnitFulfillmentFee,-8.51,AFN,2026-12-05,BOOK,
+STL-1,,,,,USD,Order,B,ItemPrice,Principal,40.00,AFN,2026-12-05,BOOK,1

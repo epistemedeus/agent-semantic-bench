@@ -16,6 +16,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Reopen a linked checkout](examples/linked-quote/README.md) with two different accepted prices. Six replays show which amount the buyer sees on returning.
 
+[Test a subscription pause](examples/pause-window/README.md). Four handlers finish at active revision 101. Which ones missed the pause at the packing cutoff?
+
 [Try a first-renewal check](examples/first-renewal/README.md) where a one-time gift hides a missing refill. Edit two cells and see the result change while the order count stays the same.
 
 [Find the one changed order](examples/settlement-pair/README.md) in two $39.99 deposits. Swap the source and saved files to see whether an agent can distinguish a real loss from a misassigned fee.

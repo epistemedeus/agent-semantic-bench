@@ -1,0 +1,960 @@
+{
+  "engine": "SaxonC-HE 12.9 from Saxonica",
+  "lxml": [
+    5,
+    4,
+    0,
+    0
+  ],
+  "libxml": [
+    2,
+    13,
+    8
+  ],
+  "php": "8.3.6",
+  "pins": {
+    "ConnectingEurope/eInvoicing-EN16931": "d0dea7300c2ad60d50af4a4f31e122fdbf7c0ed3",
+    "wpovernight/woocommerce-pdf-invoices-packing-slips": "dff4490264d440ec326dfc5f02f83415dbc24ec5",
+    "woocommerce/woocommerce": "1a45846da638c3de37a684554d5331a704df73e1"
+  },
+  "inputs": {
+    "cii.jar": "96de61ced70a5ceb1bcc97dc54f5bb102c3527d7bc27abd1e6a507ed6ade64d5",
+    "oasis.zip": "60b80d76394a8a2add90723ecb8e0e2e9d826775de9749df37a72d60703f86ed",
+    "ubl.xslt": "60341f616c6e716dd43a1c5270d26bb2e532e4fe56b073162cca7477780993b6",
+    "cii.xslt": "0757f07909938b1b297b8356ab7b66406c89f1b342325385d6a2def998c817f0",
+    "HandlerInterface.php": "9dc17b09b20aa95c14c212a65be15c00fa47213383992ac756474931ea8b6e66",
+    "AbstractHandler.php": "3c84428479101f5dfba390dfb03aa9a8bc116ece0f9483eb9e785169111c270e",
+    "AbstractUblHandler.php": "4ebe2370d637ada886c96f6af7e8a7ef72965eee9a36e4caae903136febd7e66",
+    "AbstractCiiHandler.php": "d3c5e4efaa0cf9d8a86c5f4d1ca2788fba2220e0e7a44ecc7cfaff9484baff70",
+    "TaxTotalHandler.php": "470ce38bcb69218e914c042f03965622e3d67bdd4feaec35ce87f6fc30e9b67c",
+    "LegalMonetaryTotalHandler.php": "3abf549bd8c29ec746d79c982e7e04925fcad928249ee33344b7575f1b4fbad1",
+    "ApplicableHeaderTradeSettlementHandler.php": "27282b61ecdf8ccbbe0c30013b7ad2e683841a7afb6f2209290e7696ccf352cb",
+    "class-wc-order-item-product.php": "e4ae0e6aea2bbe98e1ae250f60a1241c11afe3bb44588ba0b467a6e003f154fe",
+    "class-wc-order-item-shipping.php": "b5a6f9d062690f255fd5cb8cd9dd7e103b18d793f467f922a8699a9f712a6e5c",
+    "wc-formatting-functions.php": "008afbde72310baa7348f2174b9ce7c7ae6325116786046f6a27bd4748111365",
+    "NumberUtil.php": "238df72809f8bb8d05cc4f0e68b2b6267e4df529ada2608d1deb34f833806024"
+  },
+  "paths": {
+    "oasis.zip": "https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.zip",
+    "cii.jar": "https://repo.maven.apache.org/maven2/com/helger/cii/ph-cii-d16b/10.1.0/ph-cii-d16b-10.1.0.jar",
+    "ubl.xslt": [
+      "ConnectingEurope/eInvoicing-EN16931",
+      "ubl/xslt/EN16931-UBL-validation.xslt"
+    ],
+    "cii.xslt": [
+      "ConnectingEurope/eInvoicing-EN16931",
+      "cii/xslt/EN16931-CII-validation.xslt"
+    ],
+    "HandlerInterface.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Interfaces/HandlerInterface.php"
+    ],
+    "AbstractHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Abstracts/AbstractHandler.php"
+    ],
+    "AbstractUblHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Syntaxes/Ubl/Abstracts/AbstractUblHandler.php"
+    ],
+    "AbstractCiiHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Syntaxes/Cii/Abstracts/AbstractCiiHandler.php"
+    ],
+    "TaxTotalHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Syntaxes/Ubl/Handlers/TaxTotalHandler.php"
+    ],
+    "LegalMonetaryTotalHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Syntaxes/Ubl/Handlers/LegalMonetaryTotalHandler.php"
+    ],
+    "ApplicableHeaderTradeSettlementHandler.php": [
+      "wpovernight/woocommerce-pdf-invoices-packing-slips",
+      "edi/Syntaxes/Cii/Handlers/SupplyChainTradeTransaction/ApplicableHeaderTradeSettlementHandler.php"
+    ],
+    "class-wc-order-item-product.php": [
+      "woocommerce/woocommerce",
+      "plugins/woocommerce/includes/class-wc-order-item-product.php"
+    ],
+    "class-wc-order-item-shipping.php": [
+      "woocommerce/woocommerce",
+      "plugins/woocommerce/includes/class-wc-order-item-shipping.php"
+    ],
+    "wc-formatting-functions.php": [
+      "woocommerce/woocommerce",
+      "plugins/woocommerce/includes/wc-formatting-functions.php"
+    ],
+    "NumberUtil.php": [
+      "woocommerce/woocommerce",
+      "plugins/woocommerce/src/Utilities/NumberUtil.php"
+    ]
+  },
+  "release": "validation-1.3.17",
+  "fixture_settings": "EUR, tax inclusive, two decimals, half down tax, round at subtotal off, fully prepaid",
+  "rate_order": [
+    7,
+    19
+  ],
+  "reference_cents": {
+    "mixed": [
+      401,
+      128
+    ],
+    "single": [
+      340
+    ]
+  },
+  "line_fields": [
+    "net_2dp",
+    "rate",
+    "get_taxes_total",
+    "get_total_tax"
+  ],
+  "stock": {
+    "whole": {
+      "lines": [
+        [
+          "17.48",
+          7,
+          {
+            "2": "1.223365"
+          },
+          "1.22"
+        ],
+        [
+          "6.30",
+          19,
+          {
+            "1": "1.197479"
+          },
+          "1.2"
+        ],
+        [
+          "19.35",
+          7,
+          {
+            "2": "1.354206"
+          },
+          "1.35"
+        ],
+        [
+          "16.92",
+          7,
+          {
+            "2": "1.184112"
+          },
+          "1.18"
+        ],
+        [
+          "4.15",
+          7,
+          {
+            "2": "0.262669",
+            "1": "0.075185"
+          },
+          "0.34"
+        ]
+      ],
+      "groups": [
+        {
+          "total_ex": 57.9,
+          "total_tax": 4.099537,
+          "percentage": 7,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        },
+        {
+          "total_ex": 6.3,
+          "total_tax": 1.197479,
+          "percentage": 19,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        }
+      ]
+    },
+    "reverse": {
+      "lines": [
+        [
+          "17.48",
+          7,
+          {
+            "2": "1.223365"
+          },
+          "1.22"
+        ],
+        [
+          "6.30",
+          19,
+          {
+            "1": "1.197479"
+          },
+          "1.2"
+        ],
+        [
+          "19.35",
+          7,
+          {
+            "2": "1.354206"
+          },
+          "1.35"
+        ],
+        [
+          "16.92",
+          7,
+          {
+            "2": "1.184112"
+          },
+          "1.18"
+        ],
+        [
+          "4.15",
+          19,
+          {
+            "1": "0.075185",
+            "2": "0.262669"
+          },
+          "0.34"
+        ]
+      ],
+      "groups": [
+        {
+          "total_ex": 53.75,
+          "total_tax": 3.7616829999999997,
+          "percentage": 7,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        },
+        {
+          "total_ex": 10.45,
+          "total_tax": 1.535333,
+          "percentage": 19,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        }
+      ]
+    },
+    "split": {
+      "lines": [
+        [
+          "17.48",
+          7,
+          {
+            "2": "1.223365"
+          },
+          "1.22"
+        ],
+        [
+          "6.30",
+          19,
+          {
+            "1": "1.197479"
+          },
+          "1.2"
+        ],
+        [
+          "19.35",
+          7,
+          {
+            "2": "1.354206"
+          },
+          "1.35"
+        ],
+        [
+          "16.92",
+          7,
+          {
+            "2": "1.184112"
+          },
+          "1.18"
+        ],
+        [
+          "3.75",
+          7,
+          {
+            "2": "0.262669"
+          },
+          "0.26"
+        ],
+        [
+          "0.40",
+          19,
+          {
+            "1": "0.075185"
+          },
+          "0.08"
+        ]
+      ],
+      "groups": [
+        {
+          "total_ex": 57.5,
+          "total_tax": 4.0243519999999995,
+          "percentage": 7,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        },
+        {
+          "total_ex": 6.7,
+          "total_tax": 1.272664,
+          "percentage": 19,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        }
+      ]
+    },
+    "single": {
+      "lines": [
+        [
+          "11.30",
+          7,
+          {
+            "2": "0.790935"
+          },
+          "0.79"
+        ],
+        [
+          "12.36",
+          7,
+          {
+            "2": "0.864860"
+          },
+          "0.86"
+        ],
+        [
+          "13.21",
+          7,
+          {
+            "2": "0.924393"
+          },
+          "0.92"
+        ],
+        [
+          "11.93",
+          7,
+          {
+            "2": "0.834766"
+          },
+          "0.83"
+        ]
+      ],
+      "groups": [
+        {
+          "total_ex": 48.800000000000004,
+          "total_tax": 3.414954,
+          "percentage": 7,
+          "category": "S",
+          "reason": "NONE",
+          "scheme": "VAT",
+          "name": ""
+        }
+      ]
+    }
+  },
+  "results": {
+    "ubl.whole": {
+      "sha256": "099c6f05d3e30a19d9d40e8a61c8ccc85928792383eaf2356ec1e26dbbdaa44b",
+      "vat_by_rate": [
+        "4.05",
+        "1.20"
+      ],
+      "vat": "5.25",
+      "gross": "69.45",
+      "rounding": "0.04",
+      "errors": [],
+      "delta_cents": [
+        4,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.whole_raw": {
+      "sha256": "c7ec779d11ac0a3f7cae95fcddc1c91a665cc41f7597c4c1d664ec4c77a8d302",
+      "vat_by_rate": [
+        "4.10",
+        "1.20"
+      ],
+      "vat": "5.30",
+      "gross": "69.50",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        9,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.reverse_raw": {
+      "sha256": "947454ce772d3405370ecf3f11458ca13ca3f270ce417de7043f1a6fe1e40123",
+      "vat_by_rate": [
+        "3.76",
+        "1.54"
+      ],
+      "vat": "5.30",
+      "gross": "69.50",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        -25,
+        26
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.split_partial": {
+      "sha256": "56fd81f73831786ade0ec583e4912a438a1c9f50856f76301427264051c1db6c",
+      "vat_by_rate": [
+        "4.02",
+        "1.27"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        1,
+        -1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.split": {
+      "sha256": "56fd81f73831786ade0ec583e4912a438a1c9f50856f76301427264051c1db6c",
+      "vat_by_rate": [
+        "4.02",
+        "1.27"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        1,
+        -1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.split_raw": {
+      "sha256": "56fd81f73831786ade0ec583e4912a438a1c9f50856f76301427264051c1db6c",
+      "vat_by_rate": [
+        "4.02",
+        "1.27"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        1,
+        -1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.split_source": {
+      "sha256": "60d64a16871fd9c7f471676eda89aba7afa28fc848cff0b7e1ee64ee8846159f",
+      "vat_by_rate": [
+        "4.01",
+        "1.28"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0,
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.whole_rows": {
+      "sha256": "c5244040012f46c4922c6df6fa7267d46c5b0c73d8f047a008f7797ef1cc0efd",
+      "vat_by_rate": [
+        "4.09",
+        "1.20"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        8,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.inside": {
+      "sha256": "131646ac62b613030be303ecfa665ad3caf54e0ae46ca0a5217872894ce72206",
+      "vat_by_rate": [
+        "3.04",
+        "2.25"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        -97,
+        97
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.boundary": {
+      "sha256": "00dcc9b573887035ae5758fc1f0b22eefaa05e3232e7bf869a6a9473f83c4cb7",
+      "vat_by_rate": [
+        "3.03",
+        "2.26"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [
+        {
+          "id": "BR-CO-17",
+          "flag": "fatal",
+          "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]/*:TaxTotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]/*:TaxSubtotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]"
+        },
+        {
+          "id": "BR-S-09",
+          "flag": "fatal",
+          "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]/*:TaxTotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]/*:TaxSubtotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]/*:TaxCategory[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]"
+        }
+      ],
+      "delta_cents": [
+        -98,
+        98
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "ubl.single": {
+      "sha256": "75a7f35e9b09486f5212c44c05eba413a39b09be37d78c8f18bcfd703f94b5c1",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.42",
+      "gross": "52.22",
+      "rounding": "-0.02",
+      "errors": [],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.single_raw": {
+      "sha256": "bd29033531312e1768e6c94cee4fb16768f95428365b06d1244049e401981243",
+      "vat_by_rate": [
+        "3.41"
+      ],
+      "vat": "3.41",
+      "gross": "52.21",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.partial": {
+      "sha256": "5ad334929cbcb1ea1e97bdcaf44ebe930d3f3448f2141043aab4961392372bcd",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.42",
+      "gross": "52.21",
+      "rounding": "-0.01",
+      "errors": [
+        {
+          "id": "BR-CO-15",
+          "flag": "fatal",
+          "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]"
+        }
+      ],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "ubl.stale_detail": {
+      "sha256": "f741f3bd4f9a1e9a0bd8da42f997a9b2a80e3cf9406cb43c7fcacaf9018fd20f",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.40",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [
+        {
+          "id": "BR-CO-14",
+          "flag": "fatal",
+          "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]/*:TaxTotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]"
+        }
+      ],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "ubl.single_source": {
+      "sha256": "f58a491a93237ccd7d715eeaa5a543a2337b4d7d7ce470cf693def1469fb6576",
+      "vat_by_rate": [
+        "3.40"
+      ],
+      "vat": "3.40",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "ubl.partial_rows": {
+      "sha256": "0eb0f9822fdebfcc9c1f968813ed9c3c1cc373fc4f146b8313bdf043a353e9f4",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.42",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [
+        {
+          "id": "BR-CO-15",
+          "flag": "fatal",
+          "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]"
+        }
+      ],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "cii.whole": {
+      "sha256": "c1f1449b8d8d972d7c2c8d17a3049928840c269629da36f9b590c8766529840b",
+      "vat_by_rate": [
+        "4.05",
+        "1.20"
+      ],
+      "vat": "5.25",
+      "gross": "69.45",
+      "rounding": "0.04",
+      "errors": [],
+      "delta_cents": [
+        4,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.whole_raw": {
+      "sha256": "8e924c10f0eb8488b040f9757e76a39221b69b8c504e1f1d8f505e85c35801de",
+      "vat_by_rate": [
+        "4.10",
+        "1.20"
+      ],
+      "vat": "5.30",
+      "gross": "69.50",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        9,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.reverse_raw": {
+      "sha256": "4fbafe7d9ebfa3dc86e32d2ca2b952305bde612a04f0e633e53cadbe9dfd4abe",
+      "vat_by_rate": [
+        "3.76",
+        "1.54"
+      ],
+      "vat": "5.30",
+      "gross": "69.50",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        -25,
+        26
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.split_partial": {
+      "sha256": "9b3a7ec6cf6db63f35b26006032fa661bf344b8dc54c3bb3627b64aba19dafcd",
+      "vat_by_rate": [
+        "4.01",
+        "1.28"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0,
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.split": {
+      "sha256": "6ec9f16546a9ea3ffd3788ad11a5e1f60a2bba9fcc5c44e7f6b0f3c300d11fe1",
+      "vat_by_rate": [
+        "4.02",
+        "1.27"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        1,
+        -1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.split_raw": {
+      "sha256": "6ec9f16546a9ea3ffd3788ad11a5e1f60a2bba9fcc5c44e7f6b0f3c300d11fe1",
+      "vat_by_rate": [
+        "4.02",
+        "1.27"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        1,
+        -1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.split_source": {
+      "sha256": "9b3a7ec6cf6db63f35b26006032fa661bf344b8dc54c3bb3627b64aba19dafcd",
+      "vat_by_rate": [
+        "4.01",
+        "1.28"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0,
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.whole_rows": {
+      "sha256": "9e67409c4d7234cbc84fbf7bbbb4ea8f083e1f54c242b0885fd60fb479740a75",
+      "vat_by_rate": [
+        "4.09",
+        "1.20"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        8,
+        -8
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.inside": {
+      "sha256": "e339a0f928a1230de5480eadd380881745dc19fce3f9f55a2b6f53acd378dba7",
+      "vat_by_rate": [
+        "3.04",
+        "2.25"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        -97,
+        97
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.boundary": {
+      "sha256": "bdf2ba6862fc87f931c25a490aad11f5ebd36b3e6531c3e29103e599bcfd290b",
+      "vat_by_rate": [
+        "3.03",
+        "2.26"
+      ],
+      "vat": "5.29",
+      "gross": "69.49",
+      "rounding": null,
+      "errors": [
+        {
+          "id": "BR-S-09",
+          "flag": "fatal",
+          "location": "/*:CrossIndustryInvoice[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:ApplicableHeaderTradeSettlement[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:ApplicableTradeTax[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:CategoryCode[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]"
+        }
+      ],
+      "delta_cents": [
+        -98,
+        98
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "cii.single": {
+      "sha256": "8fb376f3874236bce51525a967c10d6103ec344645e274cdefaadd94380d8d9c",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.42",
+      "gross": "52.22",
+      "rounding": "-0.02",
+      "errors": [],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.single_raw": {
+      "sha256": "afca793dd5f6e1ec70e20e5cc32ac1d18e98012a85cb56ff8b2f5c544969c6e2",
+      "vat_by_rate": [
+        "3.41"
+      ],
+      "vat": "3.41",
+      "gross": "52.21",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.partial": {
+      "sha256": "afca793dd5f6e1ec70e20e5cc32ac1d18e98012a85cb56ff8b2f5c544969c6e2",
+      "vat_by_rate": [
+        "3.41"
+      ],
+      "vat": "3.41",
+      "gross": "52.21",
+      "rounding": "-0.01",
+      "errors": [],
+      "delta_cents": [
+        1
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.stale_detail": {
+      "sha256": "db5256976952928c83cbec9ce1f6ff0f40ae7d60c733878c8f13f353be101fae",
+      "vat_by_rate": [
+        "3.42"
+      ],
+      "vat": "3.40",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [
+        {
+          "id": "BR-CO-14",
+          "flag": "fatal",
+          "location": "/*:CrossIndustryInvoice[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:ApplicableHeaderTradeSettlement[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:SpecifiedTradeSettlementHeaderMonetarySummation[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:TaxTotalAmount[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]"
+        }
+      ],
+      "delta_cents": [
+        2
+      ],
+      "source_vat_match": false,
+      "xsd": "pass",
+      "schematron": "fail"
+    },
+    "cii.single_source": {
+      "sha256": "4d2688ac8495c62ab7856abc2a31034e1a102837941693dba9eaae3cee5109b9",
+      "vat_by_rate": [
+        "3.40"
+      ],
+      "vat": "3.40",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    },
+    "cii.partial_rows": {
+      "sha256": "4d2688ac8495c62ab7856abc2a31034e1a102837941693dba9eaae3cee5109b9",
+      "vat_by_rate": [
+        "3.40"
+      ],
+      "vat": "3.40",
+      "gross": "52.20",
+      "rounding": null,
+      "errors": [],
+      "delta_cents": [
+        0
+      ],
+      "source_vat_match": true,
+      "xsd": "pass",
+      "schematron": "pass"
+    }
+  }
+}

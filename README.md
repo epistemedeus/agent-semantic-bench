@@ -14,6 +14,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Find the one changed order](examples/settlement-pair/README.md) in two $39.99 deposits. Swap the source and saved files to see whether an agent can distinguish a real loss from a misassigned fee.
 
+[Compare two €69.49 invoices](examples/invoice-breakdown/README.md) that pass the same checks. Find which tax amounts disagree with the order, then verify a two-line correction.
+
 [Run the standalone Appstle example](examples/recovery-report/README.md) to see which December recovery counts a Shopify agent should keep when reports arrive out of order.
 
 [Check a robot’s camera against its actions](examples/robot-camera/README.md). A controlled swap preserved every timestamp and row count. A source-order check found all 16,798 misplaced frames.

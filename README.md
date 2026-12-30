@@ -26,6 +26,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Check a robot’s camera against its actions](examples/robot-camera/README.md). A controlled swap preserved every timestamp and row count. A source-order check found all 16,798 misplaced frames.
 
+[Which sensor reading was reused?](examples/held-sample/README.md) Three different MCAPs yield the same five files. Recover the difference with a tagged second reading.
+
 [Find a missed edit](examples/changed-rows/README.md) when a factory export has every lot or a subscription search omits a cancellation. Compare two successful syncs with different outcomes at the source.
 
 ## Benchmark Scoreboard
@@ -84,4 +86,3 @@ Each package exposes a `verifiers.environments` entry point (`load_environment`)
 ## License
 
 MIT License. See `LICENSE`.
-

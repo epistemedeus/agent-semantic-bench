@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "seed": 0,
+    "trainable": 1319784,
+    "kept": 659892,
+    "plan_shape": [
+      20605,
+      64
+    ],
+    "plan_entries_matched": 1318720,
+    "tag_entries_matched": 1906469,
+    "methods_separate": true
+  },
+  "example": "Published run vs first three positive anchors mapped to the render grid, one episode at a time. Holding the latest anchor flags gives the same boundaries here. Released scales fixed.",
+  "pinned_source": "c4ac736a09e6d910639395fffcd7f7d5aa64c518",
+  "pinned_data": "8ee6724591070dd57f5eff75f4357978e42fdc05",
+  "credit": "Axis Robotics and community contributors, CC BY 4.0. Derived comparison.",
+  "attempts": [
+    {
+      "task": 880,
+      "episode": 0,
+      "attempt": 814253,
+      "render_run": [
+        96,
+        97,
+        98
+      ],
+      "anchor_run": [
+        98,
+        101,
+        104
+      ],
+      "changed_trainable_weights": 105,
+      "decisions": {
+        "keep": 4,
+        "bins": 12,
+        "tag": 11
+      },
+      "frames": [
+        {
+          "frame": 93,
+          "flat": 174375,
+          "anchor": false,
+          "reward_valid": true,
+          "published": {
+            "window_end": 95,
+            "span": 2,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 4,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0.08085376068924309,
+            "weight": 2,
+            "keep": true,
+            "bin": 5,
+            "tag": 5,
+            "draws": 2
+          }
+        },
+        {
+          "frame": 94,
+          "flat": 174376,
+          "anchor": false,
+          "reward_valid": true,
+          "published": {
+            "window_end": 95,
+            "span": 1,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 3,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0.07289292127094757,
+            "weight": 2,
+            "keep": true,
+            "bin": 5,
+            "tag": 5,
+            "draws": 2
+          }
+        },
+        {
+          "frame": 95,
+          "flat": 174377,
+          "anchor": true,
+          "reward_valid": true,
+          "published": {
+            "window_end": 95,
+            "span": 0,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 2,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          }
+        }
+      ]
+    },
+    {
+      "task": 815,
+      "episode": 0,
+      "attempt": 1004160,
+      "render_run": [
+        98,
+        99,
+        100
+      ],
+      "anchor_run": [
+        98,
+        101,
+        104
+      ],
+      "changed_trainable_weights": 0,
+      "decisions": {
+        "keep": 0,
+        "bins": 0,
+        "tag": 0
+      },
+      "frames": [
+        {
+          "frame": 93,
+          "flat": 48723,
+          "anchor": false,
+          "reward_valid": true,
+          "published": {
+            "window_end": 97,
+            "span": 4,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 4,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          }
+        },
+        {
+          "frame": 94,
+          "flat": 48724,
+          "anchor": false,
+          "reward_valid": true,
+          "published": {
+            "window_end": 97,
+            "span": 3,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 3,
+            "fit_ok": true,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          }
+        },
+        {
+          "frame": 95,
+          "flat": 48725,
+          "anchor": true,
+          "reward_valid": true,
+          "published": {
+            "window_end": 97,
+            "span": 2,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          },
+          "alternative": {
+            "window_end": 97,
+            "span": 2,
+            "fit_ok": false,
+            "validity_masked": false,
+            "delta_scaled": 0,
+            "weight": 1,
+            "keep": false,
+            "bin": 1,
+            "tag": 1,
+            "draws": 0
+          }
+        }
+      ]
+    }
+  ]
+}

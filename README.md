@@ -12,6 +12,10 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Try a CAD handoff](examples/cad-receiving/README.md) and see whether your agent releases a corrected part exactly once. This example scores 19 events separately.
 
+[Choose the dimension](examples/edge-length/README.md) for a 13 mm edge. Read the DXF and the actual LibreCAD print to distinguish width from length.
+
+[Reopen a linked checkout](examples/linked-quote/README.md) with two different accepted prices. Six replays show which amount the buyer sees on returning.
+
 [Find the one changed order](examples/settlement-pair/README.md) in two $39.99 deposits. Swap the source and saved files to see whether an agent can distinguish a real loss from a misassigned fee.
 
 [Compare two €69.49 invoices](examples/invoice-breakdown/README.md) that pass the same checks. Find which tax amounts disagree with the order, then verify a two-line correction.

@@ -1,0 +1,1598 @@
+{
+  "gateway": "05b2d7fe882269067122da9d8f626b2f11cbdece",
+  "ucp": "2026-08-25",
+  "currency": "USD",
+  "unit": 4800,
+  "line_items": [
+    {
+      "item": {
+        "id": "SG-220"
+      },
+      "quantity": 10
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "checkout",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "checkout-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {}
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "checkout-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": "checkout-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": [
+            {
+              "type": "warning",
+              "code": "payment_term_changed",
+              "content": "The amount due under Net 30 on account changed to 47000 (minor units) because the checkout total changed.",
+              "path": "$.payment.selected_term_id"
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "checkout-6",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        }
+      ]
+    },
+    {
+      "scenario": "cart",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "cart-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {}
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "cart-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/carts/Cart",
+          "key": "cart-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "cart-6",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        }
+      ]
+    },
+    {
+      "scenario": "cart-get",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "cart-get-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {}
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "cart-get-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/carts/Cart",
+          "key": "cart-get-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        }
+      ]
+    },
+    {
+      "scenario": "old-id",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "old-id-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {}
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "old-id-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": "old-id-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": [
+            {
+              "type": "warning",
+              "code": "payment_term_changed",
+              "content": "The amount due under Net 30 on account changed to 47000 (minor units) because the checkout total changed.",
+              "path": "$.payment.selected_term_id"
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/carts/Cart",
+          "key": "old-id-6",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "accepted_id": "A"
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": [
+            {
+              "type": "warning",
+              "code": "quote_changed",
+              "content": "Quotation A can't be accepted: it is unknown, superseded, expired or for different line items.",
+              "path": "$.quote"
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "old-id-8",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        }
+      ]
+    },
+    {
+      "scenario": "pending",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "pending-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {}
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "pending-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "quoted",
+            "id": "A",
+            "subtotal": 48000,
+            "expires_at": "2026-12-02T12:00:00.000Z",
+            "message": "Firm price for these line items until the quotation expires.",
+            "proposal": {}
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": "pending-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 45000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/carts/Cart",
+          "key": "pending-6",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "accepted_id": "A"
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": [
+            {
+              "type": "warning",
+              "code": "quote_changed",
+              "content": "Quotation A can't be accepted: it is unknown, superseded, expired or for different line items.",
+              "path": "$.quote"
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "pending-8",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "pending",
+            "message": "Your proposal is with our sales team for review.",
+            "proposal": {
+              "subtotal": 45000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "total": 48000
+          },
+          "messages": []
+        }
+      ]
+    },
+    {
+      "scenario": "both-accepted",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/ucp/carts",
+          "key": "both-accepted-1",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47500
+              }
+            }
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "both-accepted-2",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 201,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "PUT",
+          "path": "/ucp/carts/Cart",
+          "key": "both-accepted-4",
+          "body": {
+            "line_items": [
+              {
+                "item": {
+                  "id": "SG-220"
+                },
+                "quantity": 10
+              }
+            ],
+            "quote": {
+              "proposal": {
+                "subtotal": 47000
+              }
+            }
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "B",
+            "subtotal": 47000,
+            "proposal": {
+              "subtotal": 47000
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -1000,
+            "total": 47000
+          },
+          "messages": []
+        },
+        {
+          "method": "POST",
+          "path": "/ucp/checkout-sessions",
+          "key": "both-accepted-6",
+          "body": {
+            "cart_id": "Cart"
+          },
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/checkout-sessions/Checkout",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Checkout",
+          "status": "ready_for_complete",
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        },
+        {
+          "method": "GET",
+          "path": "/ucp/carts/Cart",
+          "key": null,
+          "http": 200,
+          "replay": null,
+          "id": "Cart",
+          "status": null,
+          "quote": {
+            "status": "accepted",
+            "id": "A",
+            "subtotal": 47500,
+            "proposal": {
+              "subtotal": 47500
+            }
+          },
+          "totals": {
+            "subtotal": 48000,
+            "quote": -500,
+            "total": 47500
+          },
+          "messages": []
+        }
+      ]
+    }
+  ]
+}

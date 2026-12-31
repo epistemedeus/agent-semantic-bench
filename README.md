@@ -24,6 +24,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Check a Shopify widget before its old loader goes away](examples/script-tag-handoff/README.md). The app reports an active embed and one offer is visible. Can your agent tell which loader put it there?
 
+[Check the actual cart line](examples/cart-stamp/README.md). A shopper selects Clay and enters LYN. Can your agent catch a stamped Moss journal behind the same confirmation?
+
 [Test a subscription pause](examples/pause-window/README.md). Four handlers finish at active revision 101. Which ones missed the pause at the packing cutoff?
 
 [Try a first-renewal check](examples/first-renewal/README.md) where a one-time gift hides a missing refill. Edit two cells and see the result change while the order count stays the same.

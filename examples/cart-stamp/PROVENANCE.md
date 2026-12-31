@@ -1,0 +1,25 @@
+# Design inputs and limits
+
+Public references checked 2026-12-31. The example contains original fixtures, code and browser output. No copied store pages, external script bodies, logos, fonts, analytics, live integrations or bundled dependencies.
+
+## Why this action
+
+[Tripster's worked inventory](https://tripsterdevelopers.com/blog/shopify-script-tags-deprecation/) reported 27 script entries across 8 of 10 readable stores and discussed product customizers and checking the cart. That is their sample, not a market estimate. It led to testing a shopper's submitted customization. [Arm Logic](https://www.arm-logic.com/services/white-label-shopify-development) advertises preview testing and live rechecks from $190 per store for batches starting at five. Neither page establishes the producer of a given action in this example.
+
+The [announcement discussion](https://community.shopify.dev/t/deprecation-script-tags-will-stop-running-on-march-1-2027/37108) and [notification dispute](https://community.shopify.dev/t/bug-script-tag-deprecation-on-liquid-storefronts-email-is-wrong/37965) describe hard-to-reach installs and leftover records. A notice, domain list or unreachable store cannot supply feature evidence. A [developer's lost listeners](https://community.shopify.dev/t/event-listener-is-removing-after-first-click/2224) and [variant discussion](https://community.shopify.dev/t/issues-with-implementing-app-blocks-that-depend-on-variant-changes/8885) motivated replacing the product section in a second journey. The original reported listener failure involved a cart drawer.
+
+A [personalization discussion](https://community.shopify.com/t/personalized-product-sellers-how-do-you-catch-orders-that-arrive-without-the-custom-details/695977) recommends checking the correct line after variant changes. A [wrong variant report](https://community.shopify.com/t/why-does-the-wrong-variant-get-added-to-my-cart/186460) describes a hidden ID that stayed on the previous choice. These motivate comparing the buyer selection with the form and actual cart body. Neither establishes incident rates.
+
+## Platform contracts
+
+[Shopify's storefront migration guidance](https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront) distinguishes a storefront feature from analytics and warns of duplicate effects and theme changes. [Migration guidance](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/migrate) and the [App Home App API v2.0](https://shopify.dev/docs/api/app-home/latest/apis/authentication-and-data/app-api) describe the admin-side extension check. Match the extension, block handle, target, active status and nested published theme placement. A string match to an extension name is insufficient. This is an admin context signal, not a background browser API.
+
+[Configuration](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration) explains template constraints, disabled records and schema asset deduplication among blocks. That does not guarantee a single effect across independent loaders. [Admin themes](https://shopify.dev/docs/api/admin-graphql/latest/queries/themes) and [theme fields](https://shopify.dev/docs/api/admin-graphql/latest/objects/OnlineStoreTheme) distinguish MAIN and revision metadata. [Script tags](https://shopify.dev/docs/api/admin-graphql/latest/queries/scriptTags) identify app records. Existing authorized theme reads can help with activation where available. No API calls were made. The [Liquid theme object](https://shopify.dev/docs/api/liquid/objects/theme) is deprecated.
+
+The mock covers only an [Ajax cart add](https://shopify.dev/docs/api/ajax/reference/cart) and one HTML [section response](https://shopify.dev/docs/api/ajax/section-rendering). It echoes payloads without persistence. It exercises browser handoff, not server acceptance, inventory, payments, tracking or downstream fulfillment.
+
+## Measurement
+
+[Playwright isolation](https://playwright.dev/docs/browser-contexts), [mock routing](https://playwright.dev/docs/mock), [action checks](https://playwright.dev/docs/actionability), [coverage](https://playwright.dev/docs/api/class-coverage), [Chrome logpoints](https://developer.chrome.com/docs/devtools/javascript/breakpoints), [network initiators](https://developer.chrome.com/docs/devtools/network/reference) and [currentScript](https://developer.mozilla.org/en-US/docs/Web/API/Document/currentScript) informed the design.
+
+The fixture uses classic scripts and synchronous handlers that call fetch. One browser, fixed script order, one locale, one viewport, one action per fresh context. Observation includes 500 ms after the click plus readback. Late retries, alternate markup, cached clients, dynamic imports, module scripts, sandboxed pixels, asynchronous queues and other browsers need separate evidence. An absent stack is inconclusive. A theme ID alone cannot establish the served version. Identical local snapshots cannot detect unrecorded changes. Rebind after publish, template edits, app builds, settings changes or scope changes.

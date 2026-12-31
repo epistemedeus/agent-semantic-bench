@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cover stamp | Browser evidence</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f9f7;color:#192f31;font:15px/1.4 Arial,sans-serif;margin:0}
+main{max-width:1032px;margin:auto;padding:28px 24px 42px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bbc8c7;padding-bottom:12px}
+header b,label,small{font:bold 12px/1.4 Arial;letter-spacing:1.3px;text-transform:uppercase}
+header span,footer{color:#475e5e;font-size:13px}
+h1{font:normal 35px/1.12 Georgia,serif;letter-spacing:-.8px;margin:20px 0 10px}
+p{margin:6px 0 13px;color:#445857}
+button,select{font:14px Arial;border:1px solid #b3c0bd;color:#15393a;background:white;border-radius:5px;padding:8px 9px;cursor:pointer}
+button[aria-pressed=true]{background:#194d48;color:white;border-color:#194d48}
+nav{margin:18px 0 14px}
+#cases{display:flex;gap:5px;flex-wrap:wrap}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+article{border-radius:9px;border:1px solid #c5cfcb;overflow:hidden;background:white}
+.line{padding:12px 16px;font-size:17px;font-weight:bold}
+.line strong{font:13px monospace}
+img{width:100%;height:auto;display:block;border-block:1px solid #deded9}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;padding:12px 14px;gap:7px}
+.stats b{font-size:21px;display:block}
+small{letter-spacing:.5px;font-size:11px;color:#506462}
+.good{color:#106448;background:#e2f2eb}
+.control{color:#253f58;background:#e3eef9}
+.bad{color:#913414;background:#fce6da}
+.trace{padding:10px 15px;font:14px/1.5 monospace;overflow-wrap:anywhere}
+details,footer{margin-top:14px}
+summary{cursor:pointer;font-weight:bold}
+pre{padding:10px;background:white;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+footer{border-top:1px solid #bbc8c7;padding-top:12px}
+#judgment{font-size:13px;padding:3px 7px;border-radius:4px;margin-right:6px;vertical-align:2px}
+@media(max-width:720px){main{padding:14px}#pair{grid-template-columns:1fr}h1{font-size:29px}nav{gap:14px}}
+</style>
+<main>
+<header><b>Cover stamp &nbsp; / &nbsp; Browser evidence</b><span id="meta"></span></header>
+<nav><div id="cases"></div><div><label for="mode">Compare with &nbsp;</label><select id="mode">
+<option value="1">Cut legacy entry</option><option value="2">Legacy alone</option>
+<option value="3">Neither loader</option><option value="4">Block shared URL</option>
+</select></div></nav>
+<h1 id="title"></h1>
+<p><b id="judgment"></b><span id="reason"></span></p>
+<div id="pair"></div>
+<details><summary>Inspect cart requests and execution records</summary><pre id="raw"></pre></details>
+<footer id="foot"></footer>
+</main>
+<script>
+const {data,asset,version} = /*DATA*/
+const el=id=>document.getElementById(id)
+const names={fit:'Fit',stale:'Stale selector',twice:'Two handlers',overlap:'Overlap',native:'Theme fallback',swap:'Swap',stable:'Stable parent'}
+const modes=['Both loaders','Legacy entry cut','Legacy alone','Neither loader','Shared URL blocked']
+let at=Math.max(0,data.findIndex(c=>c.name==='stale'))
+for(const [i,c] of data.entries()){
+ const button=document.createElement('button')
+ button.textContent=names[c.name]||c.name
+ button.onclick=()=>{at=i;render()}
+ el('cases').appendChild(button)
+}
+el('mode').onchange=render
+function part(parent,type,content,cls){
+ const item=document.createElement(type)
+ item.textContent=content
+ if(cls)item.className=cls
+ parent.append(item)
+ return item
+}
+function panel(r,i){
+ const box=part(el('pair'),'article','')
+ const heading=part(box,'div',modes[i],'line')
+ part(heading,'strong',r.clicks+' click')
+ const image=part(box,'img','')
+ image.alt=modes[i]+'. '+r.receipt
+ image.src=r.file
+ const stats=part(box,'div','','stats')
+ for(const [title,n] of [['Executions',r.executions],['Cart POSTs',r.posts.length],['Matching lines',r.counts.stamped]]){
+   const item=part(stats,'div','')
+   part(item,'small',title)
+   part(item,'b',n)
+ }
+ const origin=r.callers.map(x=>x.via+' #'+x.id).join(' + ')||'no initiator'
+ const s=r.submits?.[0]
+ const lines=r.posts.flatMap(x=>Array.isArray(x?.items)?x.items:[])
+ const sent=lines.map(x=>x?.quantity+' x '+x?.id+' '+JSON.stringify(x?.properties)).join(', ')
+ part(box,'div',s?'Selected '+s.selection+' / form '+s.form+' / entered '+s.input:'No form snapshot in this capture.','trace')
+ part(box,'div',origin+' / sent '+(sent||'no lines'),'trace '+(r.counts.exact?'good':'bad'))
+}
+function render(){
+ const c=data[at], i=Number(el('mode').value), a=c.rows[0], b=c.rows[i]
+ Array.from(el('cases').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',at===j))
+ el('meta').textContent='Fictional MAIN '+c.recipe.theme.split('/').at(-1)+'   /   Chrome '+version.split('.')[0]
+ const hasForm=c.rows.every(row=>row.submits?.length===1)
+ el('title').textContent= i!==1 ? modes[i]+' compared with both loaders' :
+ !hasForm?'The form snapshot is missing.' :
+ c.verdict==='HOLD' && !b.errors.length && b.counts.exact && a.counts.exact && b.callers[0]?.via==='embed'?'A control needs investigation.' :
+ b.submits?.[0]?.form!==b.submits?.[0]?.selection?'The form and the selected finish disagree.' :
+ b.counts.plain?'The journal made it into the bag. The stamp did not.' :
+ b.counts.units>1?'One click added '+b.counts.units+' journals.' :
+ !b.counts.exact?'The cart result differs from the expected line.' :
+ b.callers[0]?.via==='theme'?'The theme carried the stamp on its own.' :
+ a.counts.units>1?'The cut worked. Coexistence doubled the add.' :
+ 'The embed carried the stamp exactly once.'
+ el('judgment').textContent=i!==1 ? 'Control' : hasForm ? c.verdict : 'Check form'
+ el('judgment').className=i!==1 ? 'control' : !hasForm||c.verdict==='HOLD'?'bad':'good'
+ const compare=data.find(d=>d.name==='fit')?.rows[0]
+ const same=compare && a.screen===compare.screen && c.name!=='fit'
+ const summary=c.verdict==='EXACT'?'The embed sent one correct line before and after the cut.':
+  c.rows[3].counts.stamped?'Even without either loader, the theme sent a stamped line.':
+  c.rows[1].counts.units>1?'The embed still sent multiple units with the legacy entry gone.':
+  a.counts.units>1?'Both loaders added a journal on the same click.':
+  a.callers[0]?.via==='legacy' && a.counts.exact?'Only the legacy script sent the original stamped line.':
+  'Expected one '+c.recipe.variant+' with only Stamp='+c.recipe.input+'. Inspect the records below.'
+ const observed=modes[i]+' · '+b.counts.stamped+' matching '+(b.counts.stamped===1?'line':'lines')+
+  ' in '+b.posts.length+' cart '+(b.posts.length===1?'request':'requests')+'.'
+ const explain=hasForm ? summary : 'Replay this case to verify the selected finish against the submitted form.'
+ el('reason').textContent=c.recipe.scope+'   /   '+(i===1 ? explain : observed)+
+  (same?' The left panel matches Fit pixel for pixel.':'')
+ el('pair').replaceChildren()
+ panel(a,0);panel(b,i)
+ el('raw').textContent=JSON.stringify({fullCaseFindings:c.reasons,shown:[a,b]},null,2)
+ el('foot').textContent='Offline product fixture. Each panel is a fresh browser context. The number after each caller is a page-local script ID. Green indicates one matching cart result. The case verdict also checks ownership and controls. Shared stamp.js SHA256 starts '+asset.slice(0,16)+'.'
+}
+render()
+</script>
+</html>

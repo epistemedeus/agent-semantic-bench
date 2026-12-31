@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field journal | Reed Bindery</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#243934;font:15px Arial,sans-serif}
+main{width:480px;padding:20px 24px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c6cbbd;padding-bottom:13px}
+b{font:bold 13px Arial;letter-spacing:2px}
+select{font:13px Arial;background:transparent;color:inherit;border:1px solid #97a498;border-radius:4px;padding:3px}
+small{font:12px Arial;color:#526156}
+section{display:grid;grid-template-columns:132px 1fr;gap:28px;margin-top:20px}
+figure{margin:0;background:#e6ba8d;height:177px;padding:16px 14px}
+article{height:100%;background:#20453f;border-radius:3px 9px 9px 3px;box-shadow:3px 3px #fff0d6,5px 5px #ac724c;
+border-left:9px double #17342e;border-right:8px solid #193a35;color:#f7cf91;text-align:center;padding-top:40px;font:27px Georgia,serif}
+article span{display:block;font:11px Georgia,serif;letter-spacing:2px;margin-top:6px}
+h1{font:29px/1.1 Georgia,serif;margin:0 0 3px}
+label{display:flex;justify-content:space-between;margin:14px 0 5px}
+input,button{width:100%;font:15px Arial;border-radius:5px;height:36px}
+input{background:white;border:1px solid #97a498;color:inherit;padding:0 12px;letter-spacing:3px}
+button{margin-top:9px;background:#20453f;color:#fff;border:0;cursor:pointer}
+output{display:block;margin-top:17px;border-left:4px solid #427a59;background:#e4ecdf;padding:11px 14px;font-weight:bold}
+output:empty{visibility:hidden}
+output.plain{background:#f6e2ce;color:#833b1e;border-color:#bd5429}
+</style>
+<script async data-scope="{{scope}}" src="/assets/stamp.js"></script>
+<script type="application/json" id="legacy-list">["/assets/ruler.js","/assets/stamp.js"]</script>
+<script>
+window.addEventListener('load', function asyncLoad() {
+  for (const url of JSON.parse(document.getElementById('legacy-list').textContent)) {
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = url
+    document.head.appendChild(tag)
+  }
+})
+</script>
+<main class="station" id="counter">
+<header><b>REED BINDERY</b><select aria-label="Finish"><option value="4107">Moss linen</option><option value="4108">Clay linen</option></select></header>
+<section class="station" id="sheet">
+<figure><article>✳<span>FIELD</span></article></figure>
+<form action="/en/cart/add.js" method="post">
+<h1>Field journal</h1>
+<small>Moss linen &nbsp; / &nbsp; 96 pages</small>
+<input type="hidden" name="id" value="4107">
+<label for="mark">Cover stamp <small id="ruler"></small></label>
+<input type="text" name="{{field}}" id="mark" required maxlength="3" autocomplete="off">
+<button type="submit">Add to bag</button>
+</form>
+</section>
+<output aria-live="polite"></output>
+</main>
+<script>
+document.querySelector('select').addEventListener('change', async event => {
+  const response = await fetch(location.pathname+'?variant='+event.target.value+'&section_id=sheet')
+  document.querySelector('#sheet').outerHTML = await response.text()
+})
+async function addLine(form, properties) {
+  const item = {id:Number(form.elements.id.value),quantity:1,properties}
+  const response = await fetch(form.action, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items:[item]})
+  })
+  const [added] = (await response.json()).items
+  const receipt = document.querySelector('output')
+  receipt.classList.toggle('plain', !added.properties.Stamp)
+  receipt.textContent = 'In bag   /   ' + (added.properties.Stamp ? 'Cover stamped ' + added.properties.Stamp : 'No cover stamp')
+}
+document.addEventListener('submit', function themeAdd(event) {
+  if (event.defaultPrevented) return
+  event.preventDefault()
+  const props = {}
+  for (const [key,value] of new FormData(event.target)) {
+    const name = key.match(/^properties\[(.+)\]$/)
+    if (name) props[name[1]] = value
+  }
+  addLine(event.target,props)
+})
+</script>
+</html>

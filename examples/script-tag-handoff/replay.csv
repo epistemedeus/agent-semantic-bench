@@ -1,0 +1,10 @@
+case,exit,source_row,owner_row,registration,published_embed,sample,next_owner,next_check
+report_only,1,1,,unresolved,unknown,unknown,agency,request creator-scoped evidence
+other_app,1,1,,no_exact_match,unknown,unknown,agency,request creator-scoped evidence
+app_only,1,1,1,exact_match,active,need_unique_sample,theme_QA,match app tag theme template and capture
+overlap,1,1,1,exact_match,active,mixed_loaders,theme_QA,repeat in an isolated embed-only fixture
+broken,1,1,1,exact_match,active,missing_slot,theme_QA,compare the embed mount ID with the product template
+fixed,0,1,1,exact_match,active,one_in_slot,agency,record sample only and recheck on theme change
+duplicate,1,1,1,exact_match,active,multiple,theme_QA,check repeated mounts or widget instances
+hidden,1,1,1,exact_match,active,hidden,theme_QA,check visibility and theme styles
+misplaced,1,1,1,exact_match,active,misplaced,theme_QA,check product template placement

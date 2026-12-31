@@ -1,0 +1,19 @@
+[
+  {
+    "app": "app-b",
+    "targetDomain": "sample.invalid",
+    "scannedAt": "2026-12-31T12:00:00.000Z",
+    "themeId": "701",
+    "pages": [
+      {
+        "after": null,
+        "data": {
+          "scriptTags": {
+            "edges": [],
+            "pageInfo": {"hasNextPage": false, "endCursor": null}
+          }
+        }
+      }
+    ]
+  }
+]

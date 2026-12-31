@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "deadline": "2027-03-01",
+  "scannedAt": "2026-12-31T12:00:00.000Z",
+  "targetDomain": "sample.invalid",
+  "finalUrl": "https://sample.invalid/",
+  "fetch": {"statusCode": 200, "blockedReason": null},
+  "shopify": {
+    "isShopify": true,
+    "themeId": "701",
+    "informational": {"usesAppEmbeds": true, "usesWebPixels": false}
+  },
+  "asyncLoadDetected": true,
+  "summary": {"thirdPartyAtRiskCount": 1},
+  "thirdPartyScripts": [
+    {
+      "mapped": false,
+      "vendor": "Unknown Third-Party",
+      "category": "Unmapped Script",
+      "riskLevel": "high",
+      "migrationAction": "Unmapped Third-Party Script - Audit Owner & Delete if Orphaned",
+      "host": "static.invalid",
+      "normalizedUrl": "https://static.invalid/load.js?slot=offer",
+      "rawUrl": "https://static.invalid/load.js?slot=offer"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Product placement test fixture</title>
+<h1>Product placement test fixture</h1>
+<p>Invented product. Each row samples a fresh placement. No store connection.</p>
+<main></main>
+<pre id="measurements"></pre>
+<script src="probe.js"></script>
+<script>
+'use strict';
+const context = {
+  app: 'app-a', targetDomain: 'sample.invalid', scannedAt: '2026-12-31T12:00:00.000Z',
+  themeId: '701', tagId: 'gid://shopify/ScriptTag/92', extension: 'offers',
+  embed: 'inline-offer', feature: 'offer', template: 'product.standard', mountId: 'offer_slot1'
+};
+const results = {};
+const main = document.querySelector('main');
+function run(name, mountId, legacy, copies = 1, hidden = false, misplaced = false) {
+  main.replaceChildren();
+  const slot = document.createElement('div');
+  slot.id = mountId;
+  main.append(slot);
+  function render(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Example extra';
+    button.dataset.feature = 'offer';
+    button.hidden = hidden;
+    (misplaced ? main : target).append(button);
+  }
+  if (legacy) render('offer_slot');
+  for (let i = 0; i < copies; i++) render('offer_slot1');
+  results[name] = {
+    ...context, eligible: true, legacyWithheld: !legacy,
+    ...samplePlacement(main, '[data-feature="offer"]', context.mountId)
+  };
+}
+run('overlap', 'offer_slot', true);
+run('broken', 'offer_slot', false);
+run('fixed', 'offer_slot1', false);
+run('duplicate', 'offer_slot1', false, 2);
+run('hidden', 'offer_slot1', false, 1, true);
+run('misplaced', 'offer_slot1', false, 1, false, true);
+main.replaceChildren();
+document.getElementById('measurements').textContent = JSON.stringify(results, null, 2);
+</script>
+</html>

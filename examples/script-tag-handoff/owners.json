@@ -1,0 +1,52 @@
+[
+  {
+    "app": "app-a",
+    "targetDomain": "sample.invalid",
+    "scannedAt": "2026-12-31T12:00:00.000Z",
+    "themeId": "701",
+    "pages": [
+      {
+        "after": null,
+        "data": {
+          "scriptTags": {
+            "edges": [
+              {"node": {"id": "gid://shopify/ScriptTag/91", "src": "https://static.invalid/load.js?slot=timer", "displayScope": "ONLINE_STORE"}}
+            ],
+            "pageInfo": {"hasNextPage": true, "endCursor": "next-page"}
+          }
+        }
+      },
+      {
+        "after": "next-page",
+        "data": {
+          "scriptTags": {
+            "edges": [
+              {"node": {"id": "gid://shopify/ScriptTag/92", "src": "https://static.invalid/load.js?slot=offer", "displayScope": "ONLINE_STORE"}}
+            ],
+            "pageInfo": {"hasNextPage": false, "endCursor": "last-page"}
+          }
+        }
+      }
+    ],
+    "extensions": [
+      {
+        "type": "theme_app_extension",
+        "handle": "offers",
+        "activations": [
+          {"handle": "inline-offer", "name": "Example offer", "target": "body", "status": "active",
+           "activations": [{"target": "theme", "themeId": "gid://shopify/OnlineStoreTheme/701"}]}
+        ]
+      }
+    ],
+    "mapping": [
+      {
+        "tagId": "gid://shopify/ScriptTag/92",
+        "extension": "offers",
+        "embed": "inline-offer",
+        "feature": "offer",
+        "template": "product.standard",
+        "mountId": "offer_slot1"
+      }
+    ]
+  }
+]

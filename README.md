@@ -16,6 +16,8 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Reopen a linked checkout](examples/linked-quote/README.md) with two different accepted prices. Six replays show which amount the buyer sees on returning.
 
+[Check a September time report after an October entry](examples/worklog-cut/README.md). Two rows and one hour survive, but the wrong client gets both half-hours.
+
 [Find the job both Exchange reports missed](examples/ews-usage/README.md). Two application IDs and 21 calls in each export. Who needs a follow-up? Bring the runbook before comparing the totals.
 
 [Check a Shopify widget before its old loader goes away](examples/script-tag-handoff/README.md). The app reports an active embed and one offer is visible. Can your agent tell which loader put it there?

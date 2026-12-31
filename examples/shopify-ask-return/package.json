@@ -1,0 +1,16 @@
+{
+  "name": "ask-return-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline Shopify Ask regression check for return answers and citations",
+  "type": "module",
+  "exports": {
+    ".": "./check.mjs",
+    "./examples": "./examples.mjs"
+  },
+  "bin": { "ask-return-check": "./cli.mjs" },
+  "files": ["*.mjs", "shopify.json"],
+  "scripts": { "test": "node --test --test-concurrency=1 check.test.mjs" },
+  "engines": { "node": ">=22.14" },
+  "license": "MIT"
+}

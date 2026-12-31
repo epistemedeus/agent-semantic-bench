@@ -1,0 +1,86 @@
+{
+  "source": "https://shopify.dev/docs/agents/ask",
+  "agent": {
+    "ucp": {
+      "version": "draft",
+      "services": {
+        "dev.ucp.common": [
+          {
+            "version": "draft",
+            "spec": "https://ucp.dev/draft/specification/overview/",
+            "transport": "mcp",
+            "schema": "https://ucp.dev/draft/services/common/mcp.openrpc.json"
+          }
+        ]
+      },
+      "capabilities": {
+        "dev.ucp.common.ask": [
+          {
+            "version": "draft"
+          }
+        ]
+      },
+      "payment_handlers": {}
+    }
+  },
+  "list": {
+    "jsonrpc": "2.0",
+    "method": "tools/list",
+    "id": 1,
+    "params": {
+      "arguments": {
+        "meta": {
+          "ucp-agent": {
+            "profile": "https://shopify.dev/ucp/agent-profiles/examples/draft/ask.json"
+          }
+        }
+      }
+    }
+  },
+  "call": {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "id": 2,
+    "params": {
+      "name": "ask_business",
+      "arguments": {
+        "meta": {
+          "ucp-agent": {
+            "profile": "https://shopify.dev/ucp/agent-profiles/examples/draft/ask.json"
+          }
+        },
+        "ask": {
+          "query": "What is the return policy for this product?",
+          "ids": [
+            "gid://shopify/ProductVariant/456"
+          ],
+          "context": {
+            "address_country": "US",
+            "language": "en"
+          }
+        }
+      }
+    }
+  },
+  "structuredContent": {
+    "ucp": {
+      "version": "draft"
+    },
+    "answer": {
+      "plain": "You can return eligible items within 30 days of delivery. Items must be unused and in their original packaging."
+    },
+    "links": [
+      {
+        "type": "product",
+        "url": "https://store.example.com/products/example-product?variant=456",
+        "title": "Example product - Blue / Large",
+        "id": "gid://shopify/ProductVariant/456"
+      },
+      {
+        "type": "refund_policy",
+        "url": "https://store.example.com/policies/refund-policy",
+        "title": "Refund policy"
+      }
+    ]
+  }
+}

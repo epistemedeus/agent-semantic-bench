@@ -1,0 +1,10 @@
+case,basis,possibility,accepted_value,paid_above_support_A,supported_B,unsupported_B
+initial,receipt,1,50000,0,20000,0
+initial,pool,1,50000,0,20000,0
+correct_first,receipt,1,45000,5000,20000,0
+correct_first,pool,1,45000,0,15000,5000
+correct_second,receipt,1,45000,0,15000,5000
+correct_second,pool,1,45000,0,15000,5000
+unallocated,receipt,1,45000,5000,20000,0
+unallocated,receipt,2,45000,0,15000,5000
+unallocated,pool,1,45000,0,15000,5000

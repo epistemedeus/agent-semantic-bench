@@ -1,0 +1,20 @@
+{
+  "order_line": "L",
+  "ordered_units": 10,
+  "currency": "USD",
+  "cents_per_unit": 5000,
+  "receipts": [
+    {"id": "R1", "accepted": 6},
+    {"id": "R2", "accepted": 4}
+  ],
+  "invoices": [
+    {"id": "A", "receipt": "R1", "units": 6, "paid_cents": 30000},
+    {"id": "B", "receipt": "R2", "units": 4, "paid_cents": 0}
+  ],
+  "cases": [
+    {"id": "initial", "decrease_by": 0, "receipt": null},
+    {"id": "correct_first", "decrease_by": 1, "receipt": "R1"},
+    {"id": "correct_second", "decrease_by": 1, "receipt": "R2"},
+    {"id": "unallocated", "decrease_by": 1, "receipt": null}
+  ]
+}

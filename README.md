@@ -28,6 +28,10 @@ python3 -m venv .venv && .venv/bin/pip install pytest wheelhouse/*.whl
 
 [Check the actual cart line](examples/cart-stamp/README.md). A shopper selects Clay and enters LYN. Can your agent catch a stamped Moss journal behind the same confirmation?
 
+[Check two engravings on one Shopify variant](skills/shopify-cart-lines/SKILL.md) · [中文示例](skills/shopify-cart-lines/references/inputs.md). The shopper wants one LYN journal and one 玥 journal. The cart says two. Run the local check to see which engraving went missing, then replay the same shopping list after a fix. Python 3.10+, no store connection.
+
+[Try the browser example](https://tradeoff.epistemedeus.workers.dev/shopify-cart#order-check) to trace a different mistake back to the Add to Cart button.
+
 [Test a subscription pause](examples/pause-window/README.md). Four handlers finish at active revision 101. Which ones missed the pause at the packing cutoff?
 
 [Try a first-renewal check](examples/first-renewal/README.md) where a one-time gift hides a missing refill. Edit two cells and see the result change while the order count stays the same.
@@ -99,4 +103,4 @@ Each package exposes a `verifiers.environments` entry point (`load_environment`)
 
 ## License
 
-MIT License. See `LICENSE`.
+MIT License. See `LICENSE`. The standalone [Shopify cart skill](skills/shopify-cart-lines/LICENSE.txt) uses MIT-0.
